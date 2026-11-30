@@ -25,6 +25,7 @@ export async function GET(req: NextRequest) {
   const pendingFees = await db.membershipFee.findMany({
     where: {
       year: campaign.year,
+      status: "NOT_PAID",
       playerIntent: null,
       OR: [{ reminderLastSentAt: null }, { reminderLastSentAt: { lt: cutoff } }],
     },
