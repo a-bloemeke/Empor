@@ -73,7 +73,7 @@ function IntentBadge({ intent }: { intent: string | null }) {
   return <Badge variant="outline" className="border-red-400 text-red-600 text-xs">❌ Kein Interesse</Badge>
 }
 
-function CampaignPanel({ year, campaign, playerCount }: { year: number; campaign: Campaign | null; playerCount: number }) {
+function CampaignPanel({ year, campaign, playerCount, unpaidPlayers }: { year: number; campaign: Campaign | null; playerCount: number; unpaidPlayers: { id: string; name: string }[] }) {
   const [pending, startTransition] = useTransition()
   const [formOpen, setFormOpen] = useState(false)
   const [amount, setAmount] = useState("12")
@@ -81,6 +81,8 @@ function CampaignPanel({ year, campaign, playerCount }: { year: number; campaign
   const [iban, setIban] = useState("")
   const [bic, setBic] = useState("")
   const [paypalHandle, setPaypalHandle] = useState("")
+  const [reminderOpen, setReminderOpen] = useState(false)
+  const [reminderSelected, setReminderSelected] = useState<Set<string>>(new Set())
 
   function handleCreate() {
     const amountNum = parseFloat(amount.replace(",", "."))
@@ -129,12 +131,26 @@ function CampaignPanel({ year, campaign, playerCount }: { year: number; campaign
   }
 
   function handleSendReminder() {
-    if (!window.confirm(`Erinnerung an alle Spieler mit offenem Beitrag senden?`)) return
     startTransition(async () => {
-      const res = await sendMembershipReminder(year)
+      const ids = [...reminderSelected]
+      const res = await sendMembershipReminder(year, ids)
       if ("error" in res) { toast.error(res.error); return }
       toast.success(`${res.sent} Erinnerungen versendet.`)
+      setReminderOpen(false)
     })
+  }
+
+  function openReminderDialog() {
+    setReminderSelected(new Set(unpaidPlayers.map((p) => p.id)))
+    setReminderOpen(true)
+  }
+
+  function toggleReminderPlayer(id: string) {
+    setReminderSelected((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })
+  }
+
+  function toggleAllReminder() {
+    setReminderSelected((s) => s.size === unpaidPlayers.length ? new Set() : new Set(unpaidPlayers.map((p) => p.id)))
   }
 
   if (!campaign) {
@@ -223,15 +239,46 @@ function CampaignPanel({ year, campaign, playerCount }: { year: number; campaign
               <SendIcon className="size-3.5" />
               Einladungen senden
             </Button>
-            <Button
-              size="sm"
-              onClick={handleSendReminder}
-              disabled={pending}
-              className="bg-amber-600 hover:bg-amber-700 text-white gap-1.5"
-            >
-              <SendIcon className="size-3.5" />
-              Erinnerung senden
-            </Button>
+            <Dialog open={reminderOpen} onOpenChange={(o) => { if (!o) setReminderOpen(false) }}>
+              <DialogTrigger render={
+                <Button size="sm" disabled={pending || unpaidPlayers.length === 0} className="bg-amber-600 hover:bg-amber-700 text-white gap-1.5" onClick={openReminderDialog} />
+              }>
+                <SendIcon className="size-3.5" />
+                Erinnerung senden
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-sm">
+                <DialogHeader>
+                  <DialogTitle>Erinnerung senden</DialogTitle>
+                </DialogHeader>
+                <div className="space-y-1 max-h-72 overflow-y-auto pr-1">
+                  <label className="flex items-center gap-2 text-sm py-1 cursor-pointer select-none border-b pb-2 mb-1">
+                    <input
+                      type="checkbox"
+                      checked={reminderSelected.size === unpaidPlayers.length && unpaidPlayers.length > 0}
+                      onChange={toggleAllReminder}
+                      className="h-4 w-4 rounded border"
+                    />
+                    <span className="font-medium">Alle auswählen ({unpaidPlayers.length})</span>
+                  </label>
+                  {unpaidPlayers.map((p) => (
+                    <label key={p.id} className="flex items-center gap-2 text-sm py-1 cursor-pointer select-none hover:bg-muted/50 rounded px-1">
+                      <input
+                        type="checkbox"
+                        checked={reminderSelected.has(p.id)}
+                        onChange={() => toggleReminderPlayer(p.id)}
+                        className="h-4 w-4 rounded border"
+                      />
+                      {p.name}
+                    </label>
+                  ))}
+                </div>
+                <DialogFooter>
+                  <Button onClick={handleSendReminder} disabled={pending || reminderSelected.size === 0}>
+                    {pending ? "Wird gesendet…" : `${reminderSelected.size} Erinnerung${reminderSelected.size !== 1 ? "en" : ""} senden`}
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
             <Button
               size="sm"
               variant="outline"
@@ -415,7 +462,7 @@ export function MembershipClient({
         </p>
       </div>
 
-      <CampaignPanel year={year} campaign={campaign} playerCount={visiblePlayers.length} />
+      <CampaignPanel year={year} campaign={campaign} playerCount={visiblePlayers.length} unpaidPlayers={visiblePlayers.filter((p) => getStatus(p) === "NOT_PAID").map((p) => ({ id: p.id, name: p.name }))} />
 
       <div className="flex items-center gap-3 flex-wrap">
         <Select value={String(year)} onValueChange={handleYearChange}>
