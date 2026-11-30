@@ -133,7 +133,7 @@ export async function deleteCampaign(year: number): Promise<{ ok: true; removedF
   return { ok: true, removedFees: count }
 }
 
-export async function sendMembershipReminder(year: number): Promise<{ ok: true; sent: number } | { error: string }> {
+export async function sendMembershipReminder(year: number, playerIds: string[]): Promise<{ ok: true; sent: number } | { error: string }> {
   const authSession = await auth()
   if (authSession?.user?.role !== "ORGANIZER") return { error: "Nicht autorisiert." }
 
@@ -146,7 +146,7 @@ export async function sendMembershipReminder(year: number): Promise<{ ok: true; 
   if (campaign.status !== "ACTIVE") return { error: "Die Kampagne ist bereits geschlossen." }
 
   const unpaidFees = await db.membershipFee.findMany({
-    where: { year, status: "NOT_PAID" },
+    where: { year, status: "NOT_PAID", playerId: { in: playerIds } },
     include: {
       player: { select: { id: true, email: true, firstName: true, emailNotifications: true, passwordHash: true, active: true } },
     },
