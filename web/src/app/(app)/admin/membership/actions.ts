@@ -3,7 +3,7 @@
 import { auth } from "@/auth"
 import { db } from "@/lib/db"
 import { revalidatePath } from "next/cache"
-import { sendMembershipInvitationEmail } from "@/lib/email"
+import { sendMembershipInvitationEmail, sendMembershipReminderEmail } from "@/lib/email"
 
 function revalidate() {
   revalidatePath("/admin/membership")
@@ -131,6 +131,45 @@ export async function deleteCampaign(year: number): Promise<{ ok: true; removedF
   await db.membershipCampaign.delete({ where: { year } })
   revalidate()
   return { ok: true, removedFees: count }
+}
+
+export async function sendMembershipReminder(year: number): Promise<{ ok: true; sent: number } | { error: string }> {
+  const authSession = await auth()
+  if (authSession?.user?.role !== "ORGANIZER") return { error: "Nicht autorisiert." }
+
+  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    return { error: "SMTP ist nicht konfiguriert." }
+  }
+
+  const campaign = await db.membershipCampaign.findUnique({ where: { year } })
+  if (!campaign) return { error: "Kampagne nicht gefunden." }
+  if (campaign.status !== "ACTIVE") return { error: "Die Kampagne ist bereits geschlossen." }
+
+  const unpaidFees = await db.membershipFee.findMany({
+    where: { year, status: "NOT_PAID" },
+    include: {
+      player: { select: { id: true, email: true, firstName: true, emailNotifications: true, passwordHash: true, active: true } },
+    },
+  })
+
+  const recipients = unpaidFees
+    .filter((f) => f.player.active && f.player.passwordHash !== null && f.player.emailNotifications && f.player.email)
+    .map((f) => ({ id: f.player.id, email: f.player.email!, firstName: f.player.firstName }))
+
+  if (recipients.length === 0) {
+    return { error: "Keine Empfänger mit offenen Beiträgen und aktivierten E-Mail-Benachrichtigungen gefunden." }
+  }
+
+  try {
+    const sent = await sendMembershipReminderEmail(
+      { year: campaign.year, amount: campaign.amount, bankName: campaign.bankName, iban: campaign.iban, bic: campaign.bic, paypalHandle: campaign.paypalHandle },
+      recipients,
+    )
+    revalidate()
+    return { ok: true, sent }
+  } catch (e) {
+    return { error: (e as Error).message }
+  }
 }
 
 export async function sendMembershipInvitation(year: number): Promise<{ ok: true; sent: number } | { error: string }> {

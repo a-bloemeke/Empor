@@ -32,7 +32,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { setFeeStatus, addPlayersToYear, removePlayerFromYear, createCampaign, closeCampaign, reopenCampaign, deleteCampaign, sendMembershipInvitation } from "./actions"
+import { setFeeStatus, addPlayersToYear, removePlayerFromYear, createCampaign, closeCampaign, reopenCampaign, deleteCampaign, sendMembershipInvitation, sendMembershipReminder } from "./actions"
 import { toast } from "sonner"
 import Link from "next/link"
 import { SportsTable } from "@/components/app/sports-table"
@@ -128,6 +128,15 @@ function CampaignPanel({ year, campaign, playerCount }: { year: number; campaign
     })
   }
 
+  function handleSendReminder() {
+    if (!window.confirm(`Erinnerung an alle Spieler mit offenem Beitrag senden?`)) return
+    startTransition(async () => {
+      const res = await sendMembershipReminder(year)
+      if ("error" in res) { toast.error(res.error); return }
+      toast.success(`${res.sent} Erinnerungen versendet.`)
+    })
+  }
+
   if (!campaign) {
     return (
       <div className="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/30 dark:border-amber-700 p-5">
@@ -213,6 +222,15 @@ function CampaignPanel({ year, campaign, playerCount }: { year: number; campaign
             >
               <SendIcon className="size-3.5" />
               Einladungen senden
+            </Button>
+            <Button
+              size="sm"
+              onClick={handleSendReminder}
+              disabled={pending}
+              className="bg-amber-600 hover:bg-amber-700 text-white gap-1.5"
+            >
+              <SendIcon className="size-3.5" />
+              Erinnerung senden
             </Button>
             <Button
               size="sm"
