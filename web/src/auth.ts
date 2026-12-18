@@ -56,7 +56,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         pathname.startsWith("/register") ||
         pathname.startsWith("/leaderboard") ||
         pathname.startsWith("/anleitung") ||
-        pathname.startsWith("/schedule")
+        pathname.startsWith("/schedule") ||
+        pathname.startsWith("/forgot-password") ||
+        pathname.startsWith("/reset-password")
       if (isPublicPage) return true
       return isLoggedIn
     },

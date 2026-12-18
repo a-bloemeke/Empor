@@ -157,3 +157,8 @@ export type EventDateVote = Prisma.EventDateVoteModel
  * 
  */
 export type EventAnswer = Prisma.EventAnswerModel
+/**
+ * Model PasswordResetToken
+ * 
+ */
+export type PasswordResetToken = Prisma.PasswordResetTokenModel

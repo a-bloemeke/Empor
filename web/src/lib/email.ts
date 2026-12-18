@@ -826,3 +826,25 @@ export async function sendMembershipReminderEmail(
 
   return recipients.length
 }
+
+export async function sendPasswordResetEmail(to: string, firstName: string, resetLink: string): Promise<void> {
+  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) return
+
+  const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
+  const from = config?.value ?? process.env.SMTP_USER!
+  const transporter = createTransport()
+
+  const subject = "Passwort zurücksetzen – Empor"
+  const plain = `Hey ${firstName},\n\ndu hast eine Passwort-Zurücksetzen-Anfrage gestellt. Klicke auf den folgenden Link, um ein neues Passwort zu setzen (gültig für 1 Stunde):\n\n${resetLink}\n\nFalls du diese Anfrage nicht gestellt hast, kannst du diese E-Mail ignorieren.`
+  const html = `<!DOCTYPE html>
+<html lang="de">
+<body style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1a1a1a">
+  <p style="margin:0 0 8px">Hey ${firstName},</p>
+  <p style="margin:0 0 16px">du hast eine Passwort-Zurücksetzen-Anfrage gestellt. Klicke auf den folgenden Link, um ein neues Passwort zu setzen. Der Link ist <strong>1 Stunde</strong> gültig.</p>
+  <a href="${resetLink}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">Passwort zurücksetzen →</a>
+  <p style="margin:24px 0 0;font-size:13px;color:#6b7280">Falls du diese Anfrage nicht gestellt hast, kannst du diese E-Mail ignorieren.</p>
+</body>
+</html>`
+
+  await transporter.sendMail({ from, to, subject, text: plain, html })
+}

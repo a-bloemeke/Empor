@@ -61,6 +61,9 @@ export default function LoginPage() {
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? t("signingIn") : t("signIn")}
             </Button>
+            <Link href="/forgot-password" className="text-sm text-muted-foreground underline underline-offset-4">
+              Passwort vergessen?
+            </Link>
             <p className="text-sm text-muted-foreground">
               {t("noAccount")}{" "}
               <Link href="/register" className="underline underline-offset-4">

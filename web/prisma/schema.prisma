@@ -137,6 +137,7 @@ model Player {
 
   accounts          Account[]
   authSessions      AuthSession[]
+  passwordResetTokens PasswordResetToken[]
   registrations     SessionRegistration[]
   teamPlayers       TeamPlayer[]
   organizedSessions Session[]
@@ -447,4 +448,14 @@ model EventAnswer {
   option   EventQuestionOption? @relation(fields: [optionId], references: [id])
 
   @@unique([responseId, questionId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  playerId  String
+  token     String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  player    Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
 }

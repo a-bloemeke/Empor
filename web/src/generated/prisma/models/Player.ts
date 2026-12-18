@@ -272,6 +272,7 @@ export type PlayerWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Player"> | Date | string
   accounts?: Prisma.AccountListRelationFilter
   authSessions?: Prisma.AuthSessionListRelationFilter
+  passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
   registrations?: Prisma.SessionRegistrationListRelationFilter
   teamPlayers?: Prisma.TeamPlayerListRelationFilter
   organizedSessions?: Prisma.SessionListRelationFilter
@@ -305,6 +306,7 @@ export type PlayerOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   accounts?: Prisma.AccountOrderByRelationAggregateInput
   authSessions?: Prisma.AuthSessionOrderByRelationAggregateInput
+  passwordResetTokens?: Prisma.PasswordResetTokenOrderByRelationAggregateInput
   registrations?: Prisma.SessionRegistrationOrderByRelationAggregateInput
   teamPlayers?: Prisma.TeamPlayerOrderByRelationAggregateInput
   organizedSessions?: Prisma.SessionOrderByRelationAggregateInput
@@ -341,6 +343,7 @@ export type PlayerWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Player"> | Date | string
   accounts?: Prisma.AccountListRelationFilter
   authSessions?: Prisma.AuthSessionListRelationFilter
+  passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
   registrations?: Prisma.SessionRegistrationListRelationFilter
   teamPlayers?: Prisma.TeamPlayerListRelationFilter
   organizedSessions?: Prisma.SessionListRelationFilter
@@ -418,6 +421,7 @@ export type PlayerCreateInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
@@ -451,6 +455,7 @@ export type PlayerUncheckedCreateInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
@@ -484,6 +489,7 @@ export type PlayerUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
@@ -517,6 +523,7 @@ export type PlayerUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
@@ -865,6 +872,20 @@ export type PlayerUpdateOneRequiredWithoutEventResponsesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PlayerUpdateToOneWithWhereWithoutEventResponsesInput, Prisma.PlayerUpdateWithoutEventResponsesInput>, Prisma.PlayerUncheckedUpdateWithoutEventResponsesInput>
 }
 
+export type PlayerCreateNestedOneWithoutPasswordResetTokensInput = {
+  create?: Prisma.XOR<Prisma.PlayerCreateWithoutPasswordResetTokensInput, Prisma.PlayerUncheckedCreateWithoutPasswordResetTokensInput>
+  connectOrCreate?: Prisma.PlayerCreateOrConnectWithoutPasswordResetTokensInput
+  connect?: Prisma.PlayerWhereUniqueInput
+}
+
+export type PlayerUpdateOneRequiredWithoutPasswordResetTokensNestedInput = {
+  create?: Prisma.XOR<Prisma.PlayerCreateWithoutPasswordResetTokensInput, Prisma.PlayerUncheckedCreateWithoutPasswordResetTokensInput>
+  connectOrCreate?: Prisma.PlayerCreateOrConnectWithoutPasswordResetTokensInput
+  upsert?: Prisma.PlayerUpsertWithoutPasswordResetTokensInput
+  connect?: Prisma.PlayerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PlayerUpdateToOneWithWhereWithoutPasswordResetTokensInput, Prisma.PlayerUpdateWithoutPasswordResetTokensInput>, Prisma.PlayerUncheckedUpdateWithoutPasswordResetTokensInput>
+}
+
 export type PlayerCreateWithoutAccountsInput = {
   id?: string
   email: string
@@ -883,6 +904,7 @@ export type PlayerCreateWithoutAccountsInput = {
   active?: boolean
   createdAt?: Date | string
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
@@ -915,6 +937,7 @@ export type PlayerUncheckedCreateWithoutAccountsInput = {
   active?: boolean
   createdAt?: Date | string
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
@@ -963,6 +986,7 @@ export type PlayerUpdateWithoutAccountsInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
@@ -995,6 +1019,7 @@ export type PlayerUncheckedUpdateWithoutAccountsInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
@@ -1027,6 +1052,7 @@ export type PlayerCreateWithoutAuthSessionsInput = {
   active?: boolean
   createdAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
@@ -1059,6 +1085,7 @@ export type PlayerUncheckedCreateWithoutAuthSessionsInput = {
   active?: boolean
   createdAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
@@ -1107,6 +1134,7 @@ export type PlayerUpdateWithoutAuthSessionsInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
@@ -1139,6 +1167,7 @@ export type PlayerUncheckedUpdateWithoutAuthSessionsInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
@@ -1172,6 +1201,7 @@ export type PlayerCreateWithoutOrganizedSessionsInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
   goalsScored?: Prisma.GoalCreateNestedManyWithoutScoredByInput
@@ -1204,6 +1234,7 @@ export type PlayerUncheckedCreateWithoutOrganizedSessionsInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
   goalsScored?: Prisma.GoalUncheckedCreateNestedManyWithoutScoredByInput
@@ -1252,6 +1283,7 @@ export type PlayerUpdateWithoutOrganizedSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
   goalsScored?: Prisma.GoalUpdateManyWithoutScoredByNestedInput
@@ -1284,6 +1316,7 @@ export type PlayerUncheckedUpdateWithoutOrganizedSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
   goalsScored?: Prisma.GoalUncheckedUpdateManyWithoutScoredByNestedInput
@@ -1316,6 +1349,7 @@ export type PlayerCreateWithoutRegistrationsInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
   goalsScored?: Prisma.GoalCreateNestedManyWithoutScoredByInput
@@ -1348,6 +1382,7 @@ export type PlayerUncheckedCreateWithoutRegistrationsInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
   goalsScored?: Prisma.GoalUncheckedCreateNestedManyWithoutScoredByInput
@@ -1396,6 +1431,7 @@ export type PlayerUpdateWithoutRegistrationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
   goalsScored?: Prisma.GoalUpdateManyWithoutScoredByNestedInput
@@ -1428,6 +1464,7 @@ export type PlayerUncheckedUpdateWithoutRegistrationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
   goalsScored?: Prisma.GoalUncheckedUpdateManyWithoutScoredByNestedInput
@@ -1460,6 +1497,7 @@ export type PlayerCreateWithoutCommentsInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
@@ -1492,6 +1530,7 @@ export type PlayerUncheckedCreateWithoutCommentsInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
@@ -1540,6 +1579,7 @@ export type PlayerUpdateWithoutCommentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
@@ -1572,6 +1612,7 @@ export type PlayerUncheckedUpdateWithoutCommentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
@@ -1604,6 +1645,7 @@ export type PlayerCreateWithoutTeamPlayersInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
   goalsScored?: Prisma.GoalCreateNestedManyWithoutScoredByInput
@@ -1636,6 +1678,7 @@ export type PlayerUncheckedCreateWithoutTeamPlayersInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
   goalsScored?: Prisma.GoalUncheckedCreateNestedManyWithoutScoredByInput
@@ -1684,6 +1727,7 @@ export type PlayerUpdateWithoutTeamPlayersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
   goalsScored?: Prisma.GoalUpdateManyWithoutScoredByNestedInput
@@ -1716,6 +1760,7 @@ export type PlayerUncheckedUpdateWithoutTeamPlayersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
   goalsScored?: Prisma.GoalUncheckedUpdateManyWithoutScoredByNestedInput
@@ -1748,6 +1793,7 @@ export type PlayerCreateWithoutGoalsScoredInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
@@ -1780,6 +1826,7 @@ export type PlayerUncheckedCreateWithoutGoalsScoredInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
@@ -1817,6 +1864,7 @@ export type PlayerCreateWithoutGoalsAssistedInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
@@ -1849,6 +1897,7 @@ export type PlayerUncheckedCreateWithoutGoalsAssistedInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
@@ -1897,6 +1946,7 @@ export type PlayerUpdateWithoutGoalsScoredInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
@@ -1929,6 +1979,7 @@ export type PlayerUncheckedUpdateWithoutGoalsScoredInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
@@ -1972,6 +2023,7 @@ export type PlayerUpdateWithoutGoalsAssistedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
@@ -2004,6 +2056,7 @@ export type PlayerUncheckedUpdateWithoutGoalsAssistedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
@@ -2036,6 +2089,7 @@ export type PlayerCreateWithoutMembershipFeesInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
@@ -2068,6 +2122,7 @@ export type PlayerUncheckedCreateWithoutMembershipFeesInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
@@ -2105,6 +2160,7 @@ export type PlayerCreateWithoutFeeRecordingsInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
@@ -2137,6 +2193,7 @@ export type PlayerUncheckedCreateWithoutFeeRecordingsInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
@@ -2185,6 +2242,7 @@ export type PlayerUpdateWithoutMembershipFeesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
@@ -2217,6 +2275,7 @@ export type PlayerUncheckedUpdateWithoutMembershipFeesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
@@ -2260,6 +2319,7 @@ export type PlayerUpdateWithoutFeeRecordingsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
@@ -2292,6 +2352,7 @@ export type PlayerUncheckedUpdateWithoutFeeRecordingsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
@@ -2324,6 +2385,7 @@ export type PlayerCreateWithoutStatsPerSeasonInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
@@ -2356,6 +2418,7 @@ export type PlayerUncheckedCreateWithoutStatsPerSeasonInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
@@ -2404,6 +2467,7 @@ export type PlayerUpdateWithoutStatsPerSeasonInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
@@ -2436,6 +2500,7 @@ export type PlayerUncheckedUpdateWithoutStatsPerSeasonInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
@@ -2468,6 +2533,7 @@ export type PlayerCreateWithoutStatsLifetimeInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
@@ -2500,6 +2566,7 @@ export type PlayerUncheckedCreateWithoutStatsLifetimeInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
@@ -2548,6 +2615,7 @@ export type PlayerUpdateWithoutStatsLifetimeInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
@@ -2580,6 +2648,7 @@ export type PlayerUncheckedUpdateWithoutStatsLifetimeInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
@@ -2612,6 +2681,7 @@ export type PlayerCreateWithoutAbsencesInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
@@ -2644,6 +2714,7 @@ export type PlayerUncheckedCreateWithoutAbsencesInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
@@ -2692,6 +2763,7 @@ export type PlayerUpdateWithoutAbsencesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
@@ -2724,6 +2796,7 @@ export type PlayerUncheckedUpdateWithoutAbsencesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
@@ -2756,6 +2829,7 @@ export type PlayerCreateWithoutEventResponsesInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
@@ -2788,6 +2862,7 @@ export type PlayerUncheckedCreateWithoutEventResponsesInput = {
   createdAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
   teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
   organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
@@ -2836,6 +2911,7 @@ export type PlayerUpdateWithoutEventResponsesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
@@ -2868,6 +2944,7 @@ export type PlayerUncheckedUpdateWithoutEventResponsesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
   organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
@@ -2881,6 +2958,154 @@ export type PlayerUncheckedUpdateWithoutEventResponsesInput = {
   comments?: Prisma.SessionCommentUncheckedUpdateManyWithoutPlayerNestedInput
 }
 
+export type PlayerCreateWithoutPasswordResetTokensInput = {
+  id?: string
+  email: string
+  emailVerified?: Date | string | null
+  passwordHash?: string | null
+  firstName?: string
+  lastName?: string
+  nickname?: string | null
+  dateOfBirth?: Date | string | null
+  addressStreet?: string | null
+  addressCity?: string | null
+  addressPostalCode?: string | null
+  avatarUrl?: string | null
+  role?: $Enums.Role
+  emailNotifications?: boolean
+  active?: boolean
+  createdAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
+  teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
+  organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
+  goalsScored?: Prisma.GoalCreateNestedManyWithoutScoredByInput
+  goalsAssisted?: Prisma.GoalCreateNestedManyWithoutAssistedByInput
+  membershipFees?: Prisma.MembershipFeeCreateNestedManyWithoutPlayerInput
+  feeRecordings?: Prisma.MembershipFeeCreateNestedManyWithoutRecordedByInput
+  statsPerSeason?: Prisma.PlayerStatsCreateNestedManyWithoutPlayerInput
+  statsLifetime?: Prisma.PlayerStatsLifetimeCreateNestedOneWithoutPlayerInput
+  absences?: Prisma.PlayerAbsenceCreateNestedManyWithoutPlayerInput
+  comments?: Prisma.SessionCommentCreateNestedManyWithoutPlayerInput
+  eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
+}
+
+export type PlayerUncheckedCreateWithoutPasswordResetTokensInput = {
+  id?: string
+  email: string
+  emailVerified?: Date | string | null
+  passwordHash?: string | null
+  firstName?: string
+  lastName?: string
+  nickname?: string | null
+  dateOfBirth?: Date | string | null
+  addressStreet?: string | null
+  addressCity?: string | null
+  addressPostalCode?: string | null
+  avatarUrl?: string | null
+  role?: $Enums.Role
+  emailNotifications?: boolean
+  active?: boolean
+  createdAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
+  teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
+  organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
+  goalsScored?: Prisma.GoalUncheckedCreateNestedManyWithoutScoredByInput
+  goalsAssisted?: Prisma.GoalUncheckedCreateNestedManyWithoutAssistedByInput
+  membershipFees?: Prisma.MembershipFeeUncheckedCreateNestedManyWithoutPlayerInput
+  feeRecordings?: Prisma.MembershipFeeUncheckedCreateNestedManyWithoutRecordedByInput
+  statsPerSeason?: Prisma.PlayerStatsUncheckedCreateNestedManyWithoutPlayerInput
+  statsLifetime?: Prisma.PlayerStatsLifetimeUncheckedCreateNestedOneWithoutPlayerInput
+  absences?: Prisma.PlayerAbsenceUncheckedCreateNestedManyWithoutPlayerInput
+  comments?: Prisma.SessionCommentUncheckedCreateNestedManyWithoutPlayerInput
+  eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
+}
+
+export type PlayerCreateOrConnectWithoutPasswordResetTokensInput = {
+  where: Prisma.PlayerWhereUniqueInput
+  create: Prisma.XOR<Prisma.PlayerCreateWithoutPasswordResetTokensInput, Prisma.PlayerUncheckedCreateWithoutPasswordResetTokensInput>
+}
+
+export type PlayerUpsertWithoutPasswordResetTokensInput = {
+  update: Prisma.XOR<Prisma.PlayerUpdateWithoutPasswordResetTokensInput, Prisma.PlayerUncheckedUpdateWithoutPasswordResetTokensInput>
+  create: Prisma.XOR<Prisma.PlayerCreateWithoutPasswordResetTokensInput, Prisma.PlayerUncheckedCreateWithoutPasswordResetTokensInput>
+  where?: Prisma.PlayerWhereInput
+}
+
+export type PlayerUpdateToOneWithWhereWithoutPasswordResetTokensInput = {
+  where?: Prisma.PlayerWhereInput
+  data: Prisma.XOR<Prisma.PlayerUpdateWithoutPasswordResetTokensInput, Prisma.PlayerUncheckedUpdateWithoutPasswordResetTokensInput>
+}
+
+export type PlayerUpdateWithoutPasswordResetTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressPostalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  emailNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
+  teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
+  organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
+  goalsScored?: Prisma.GoalUpdateManyWithoutScoredByNestedInput
+  goalsAssisted?: Prisma.GoalUpdateManyWithoutAssistedByNestedInput
+  membershipFees?: Prisma.MembershipFeeUpdateManyWithoutPlayerNestedInput
+  feeRecordings?: Prisma.MembershipFeeUpdateManyWithoutRecordedByNestedInput
+  statsPerSeason?: Prisma.PlayerStatsUpdateManyWithoutPlayerNestedInput
+  statsLifetime?: Prisma.PlayerStatsLifetimeUpdateOneWithoutPlayerNestedInput
+  absences?: Prisma.PlayerAbsenceUpdateManyWithoutPlayerNestedInput
+  comments?: Prisma.SessionCommentUpdateManyWithoutPlayerNestedInput
+  eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
+}
+
+export type PlayerUncheckedUpdateWithoutPasswordResetTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressPostalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  emailNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
+  teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
+  organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
+  goalsScored?: Prisma.GoalUncheckedUpdateManyWithoutScoredByNestedInput
+  goalsAssisted?: Prisma.GoalUncheckedUpdateManyWithoutAssistedByNestedInput
+  membershipFees?: Prisma.MembershipFeeUncheckedUpdateManyWithoutPlayerNestedInput
+  feeRecordings?: Prisma.MembershipFeeUncheckedUpdateManyWithoutRecordedByNestedInput
+  statsPerSeason?: Prisma.PlayerStatsUncheckedUpdateManyWithoutPlayerNestedInput
+  statsLifetime?: Prisma.PlayerStatsLifetimeUncheckedUpdateOneWithoutPlayerNestedInput
+  absences?: Prisma.PlayerAbsenceUncheckedUpdateManyWithoutPlayerNestedInput
+  comments?: Prisma.SessionCommentUncheckedUpdateManyWithoutPlayerNestedInput
+  eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
+}
+
 
 /**
  * Count Type PlayerCountOutputType
@@ -2889,6 +3114,7 @@ export type PlayerUncheckedUpdateWithoutEventResponsesInput = {
 export type PlayerCountOutputType = {
   accounts: number
   authSessions: number
+  passwordResetTokens: number
   registrations: number
   teamPlayers: number
   organizedSessions: number
@@ -2905,6 +3131,7 @@ export type PlayerCountOutputType = {
 export type PlayerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accounts?: boolean | PlayerCountOutputTypeCountAccountsArgs
   authSessions?: boolean | PlayerCountOutputTypeCountAuthSessionsArgs
+  passwordResetTokens?: boolean | PlayerCountOutputTypeCountPasswordResetTokensArgs
   registrations?: boolean | PlayerCountOutputTypeCountRegistrationsArgs
   teamPlayers?: boolean | PlayerCountOutputTypeCountTeamPlayersArgs
   organizedSessions?: boolean | PlayerCountOutputTypeCountOrganizedSessionsArgs
@@ -2940,6 +3167,13 @@ export type PlayerCountOutputTypeCountAccountsArgs<ExtArgs extends runtime.Types
  */
 export type PlayerCountOutputTypeCountAuthSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AuthSessionWhereInput
+}
+
+/**
+ * PlayerCountOutputType without action
+ */
+export type PlayerCountOutputTypeCountPasswordResetTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PasswordResetTokenWhereInput
 }
 
 /**
@@ -3039,6 +3273,7 @@ export type PlayerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   createdAt?: boolean
   accounts?: boolean | Prisma.Player$accountsArgs<ExtArgs>
   authSessions?: boolean | Prisma.Player$authSessionsArgs<ExtArgs>
+  passwordResetTokens?: boolean | Prisma.Player$passwordResetTokensArgs<ExtArgs>
   registrations?: boolean | Prisma.Player$registrationsArgs<ExtArgs>
   teamPlayers?: boolean | Prisma.Player$teamPlayersArgs<ExtArgs>
   organizedSessions?: boolean | Prisma.Player$organizedSessionsArgs<ExtArgs>
@@ -3115,6 +3350,7 @@ export type PlayerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type PlayerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accounts?: boolean | Prisma.Player$accountsArgs<ExtArgs>
   authSessions?: boolean | Prisma.Player$authSessionsArgs<ExtArgs>
+  passwordResetTokens?: boolean | Prisma.Player$passwordResetTokensArgs<ExtArgs>
   registrations?: boolean | Prisma.Player$registrationsArgs<ExtArgs>
   teamPlayers?: boolean | Prisma.Player$teamPlayersArgs<ExtArgs>
   organizedSessions?: boolean | Prisma.Player$organizedSessionsArgs<ExtArgs>
@@ -3137,6 +3373,7 @@ export type $PlayerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     accounts: Prisma.$AccountPayload<ExtArgs>[]
     authSessions: Prisma.$AuthSessionPayload<ExtArgs>[]
+    passwordResetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
     registrations: Prisma.$SessionRegistrationPayload<ExtArgs>[]
     teamPlayers: Prisma.$TeamPlayerPayload<ExtArgs>[]
     organizedSessions: Prisma.$SessionPayload<ExtArgs>[]
@@ -3563,6 +3800,7 @@ export interface Prisma__PlayerClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   accounts<T extends Prisma.Player$accountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   authSessions<T extends Prisma.Player$authSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$authSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  passwordResetTokens<T extends Prisma.Player$passwordResetTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$passwordResetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   registrations<T extends Prisma.Player$registrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teamPlayers<T extends Prisma.Player$teamPlayersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$teamPlayersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamPlayerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   organizedSessions<T extends Prisma.Player$organizedSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$organizedSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4058,6 +4296,30 @@ export type Player$authSessionsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.AuthSessionScalarFieldEnum | Prisma.AuthSessionScalarFieldEnum[]
+}
+
+/**
+ * Player.passwordResetTokens
+ */
+export type Player$passwordResetTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PasswordResetToken
+   */
+  select?: Prisma.PasswordResetTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PasswordResetToken
+   */
+  omit?: Prisma.PasswordResetTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PasswordResetTokenInclude<ExtArgs> | null
+  where?: Prisma.PasswordResetTokenWhereInput
+  orderBy?: Prisma.PasswordResetTokenOrderByWithRelationInput | Prisma.PasswordResetTokenOrderByWithRelationInput[]
+  cursor?: Prisma.PasswordResetTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PasswordResetTokenScalarFieldEnum | Prisma.PasswordResetTokenScalarFieldEnum[]
 }
 
 /**
