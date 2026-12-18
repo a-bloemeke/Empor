@@ -24,7 +24,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { createSession, cancelSession, deleteSession, registerSelf, cancelSelf, maybeSelf, toggleBeer, getCancelEmailDefaults, sendCancelEmail, reopenCancelledSession, revalidateSchedule, endSession } from "./actions"
+import { createSession, cancelSession, deleteSession, registerSelf, cancelSelf, maybeSelf, toggleBeer, getCancelEmailDefaults, sendCancelEmail, reopenCancelledSession, revalidateSchedule, endSession, addBanner, removeBanner } from "./actions"
 import { toast } from "sonner"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
@@ -300,6 +300,7 @@ export function ScheduleClient({
   currentUserId,
   closures,
   events = [],
+  banners = [],
 }: {
   upcoming: GameSession[]
   past: GameSession[]
@@ -307,6 +308,7 @@ export function ScheduleClient({
   currentUserId: string
   closures: HallClosure[]
   events?: EventCard[]
+  banners?: { id: string; message: string; createdAt: string }[]
 }) {
   const t = useTranslations("schedule")
   const te = useTranslations("events")
@@ -317,6 +319,24 @@ export function ScheduleClient({
   const [pending, startTransition] = useTransition()
   const [actionId, setActionId] = useState<string | null>(null)
   const isLoggedIn = currentUserId !== ""
+  const [bannerInput, setBannerInput] = useState("")
+  const [bannerPending, startBannerTransition] = useTransition()
+
+  function handleAddBanner() {
+    if (!bannerInput.trim()) return
+    startBannerTransition(async () => {
+      const res = await addBanner(bannerInput)
+      if ("error" in res) { toast.error(res.error); return }
+      setBannerInput("")
+    })
+  }
+
+  function handleRemoveBanner(id: string) {
+    startBannerTransition(async () => {
+      const res = await removeBanner(id)
+      if ("error" in res) toast.error(res.error)
+    })
+  }
 
   async function handleCreate() {
     if (!dateValue) { toast.error(t("pickDateTime")); return }
@@ -417,6 +437,42 @@ export function ScheduleClient({
 
   return (
     <div className="space-y-8">
+      {/* ── Banners ── */}
+      {(banners.length > 0 || isOrganizer) && (
+        <div className="space-y-2">
+          {banners.map((b) => (
+            <div key={b.id} className="flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-950/30 dark:border-amber-700 px-4 py-3">
+              <span className="text-amber-600 dark:text-amber-400 mt-0.5 shrink-0">📢</span>
+              <p className="text-sm flex-1">{b.message}</p>
+              {isOrganizer && (
+                <button
+                  onClick={() => handleRemoveBanner(b.id)}
+                  disabled={bannerPending}
+                  className="text-amber-500 hover:text-destructive transition-colors shrink-0 text-xs font-medium"
+                  title="Nachricht entfernen"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+          ))}
+          {isOrganizer && (
+            <div className="flex gap-2">
+              <Input
+                value={bannerInput}
+                onChange={(e) => setBannerInput(e.target.value)}
+                placeholder="Wichtige Nachricht hinzufügen…"
+                className="text-sm"
+                onKeyDown={(e) => { if (e.key === "Enter") handleAddBanner() }}
+              />
+              <Button size="sm" onClick={handleAddBanner} disabled={bannerPending || !bannerInput.trim()} className="bg-amber-600 hover:bg-amber-700 text-white shrink-0">
+                Hinzufügen
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
+
       {events.length > 0 && (
         <section className="overflow-hidden rounded-xl border border-border shadow-sm">
           <div className="flex items-center px-4 py-3 text-white"

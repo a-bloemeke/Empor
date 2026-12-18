@@ -9,18 +9,29 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { cn } from "@/lib/utils"
+import { ChevronDownIcon } from "lucide-react"
 
 function setLocaleCookie(locale: string) {
   document.cookie = `NEXT_LOCALE=${locale};path=/;max-age=${60 * 60 * 24 * 365}`
   window.location.reload()
 }
+
+const ADMIN_LINKS = [
+  { href: "/admin/seasons", label: "Saisons" },
+  { href: "/admin/players", label: "Spieler" },
+  { href: "/admin/membership", label: "Mitgliedsbeiträge" },
+  { href: "/admin/closures", label: "Hallensperrungen" },
+  { href: "/admin/events", label: "Events" },
+  { href: "/admin/quotes", label: "Zitate" },
+  { href: "/admin/data", label: "Daten" },
+  { href: "/admin/settings", label: "Einstellungen" },
+]
 
 export function Nav({ isOrganizer }: { isOrganizer: boolean }) {
   const pathname = usePathname()
@@ -34,12 +45,13 @@ export function Nav({ isOrganizer }: { isOrganizer: boolean }) {
     { href: "/schedule", label: t("schedule") },
     { href: "/leaderboard", label: t("leaderboard") },
     { href: "/stats", label: t("stats") },
-    ...(isOrganizer ? [{ href: "/admin/seasons", label: t("admin") }] : []),
   ]
 
   const initials = session?.user?.name
     ? session.user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
     : "?"
+
+  const isAdminActive = pathname.startsWith("/admin")
 
   return (
     <header className="bg-primary text-primary-foreground shadow-md">
@@ -52,27 +64,48 @@ export function Nav({ isOrganizer }: { isOrganizer: boolean }) {
 
         {/* Desktop nav links */}
         <nav className="hidden sm:flex items-center gap-1">
-          {navLinks.map((link) => {
-            const isAdmin = link.href.startsWith("/admin")
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "px-3 py-1.5 rounded-md text-sm font-medium transition-colors",
-                  isAdmin
-                    ? pathname.startsWith(link.href)
-                      ? "bg-amber-400/30 text-amber-200"
-                      : "text-amber-300/80 hover:text-amber-200 hover:bg-amber-400/20"
-                    : pathname.startsWith(link.href)
-                      ? "bg-white/20 text-white"
-                      : "text-white/70 hover:text-white hover:bg-white/10"
-                )}
-              >
-                {isAdmin && <span className="mr-1 text-xs">⚙</span>}{link.label}
-              </Link>
-            )
-          })}
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn(
+                "px-3 py-1.5 rounded-md text-sm font-medium transition-colors",
+                pathname.startsWith(link.href)
+                  ? "bg-white/20 text-white"
+                  : "text-white/70 hover:text-white hover:bg-white/10"
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
+
+          {/* Admin dropdown */}
+          {isOrganizer && (
+            <DropdownMenu>
+              <DropdownMenuTrigger className={cn(
+                "flex items-center gap-1 px-3 py-1.5 rounded-md text-sm font-medium transition-colors outline-none",
+                isAdminActive
+                  ? "bg-amber-400/30 text-amber-200"
+                  : "text-amber-300/80 hover:text-amber-200 hover:bg-amber-400/20"
+              )}>
+                <span className="text-xs">⚙</span>
+                {t("admin")}
+                <ChevronDownIcon className="size-3.5 opacity-70" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start">
+                <DropdownMenuLabel className="text-xs text-amber-600 dark:text-amber-400">Admin</DropdownMenuLabel>
+                {ADMIN_LINKS.map((l) => (
+                  <DropdownMenuItem
+                    key={l.href}
+                    className="text-amber-700 dark:text-amber-300 focus:bg-amber-50 dark:focus:bg-amber-950/40"
+                    onClick={() => router.push(l.href)}
+                  >
+                    {l.label}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </nav>
 
         {/* Right side */}
@@ -85,7 +118,7 @@ export function Nav({ isOrganizer }: { isOrganizer: boolean }) {
             {locale === "de" ? "EN" : "DE"}
           </button>
 
-          {/* Mobile hamburger — shows nav links in dropdown */}
+          {/* Mobile hamburger */}
           <div className="sm:hidden">
             <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
               <DropdownMenuTrigger className="p-2 rounded-md text-white/80 hover:bg-white/10 transition-colors outline-none">
@@ -95,19 +128,34 @@ export function Nav({ isOrganizer }: { isOrganizer: boolean }) {
                     : <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />}
                 </svg>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-48">
+              <DropdownMenuContent align="start" className="w-52">
                 {navLinks.map((link) => (
                   <DropdownMenuItem key={link.href} onClick={() => { router.push(link.href); setMenuOpen(false) }}>
                     {link.label}
                   </DropdownMenuItem>
                 ))}
+                {isOrganizer && (
+                  <>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuLabel className="text-xs text-amber-600 dark:text-amber-400">⚙ Admin</DropdownMenuLabel>
+                    {ADMIN_LINKS.map((l) => (
+                      <DropdownMenuItem
+                        key={l.href}
+                        className="text-amber-700 dark:text-amber-300 focus:bg-amber-50 dark:focus:bg-amber-950/40"
+                        onClick={() => { router.push(l.href); setMenuOpen(false) }}
+                      >
+                        {l.label}
+                      </DropdownMenuItem>
+                    ))}
+                  </>
+                )}
                 <DropdownMenuSeparator />
                 {session ? (
                   <>
-                    <DropdownMenuItem onClick={() => router.push(`/players/${session?.user?.id}`)}>
+                    <DropdownMenuItem onClick={() => { router.push(`/players/${session?.user?.id}`); setMenuOpen(false) }}>
                       {t("profile")}
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => router.push("/membership")}>
+                    <DropdownMenuItem onClick={() => { router.push("/membership"); setMenuOpen(false) }}>
                       {t("membership")}
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
@@ -128,7 +176,7 @@ export function Nav({ isOrganizer }: { isOrganizer: boolean }) {
                       🌐 {locale === "de" ? t("switchToEn") : t("switchToDe")}
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={() => router.push("/login")}>
+                    <DropdownMenuItem onClick={() => { router.push("/login"); setMenuOpen(false) }}>
                       {t("signIn")}
                     </DropdownMenuItem>
                   </>
@@ -137,7 +185,7 @@ export function Nav({ isOrganizer }: { isOrganizer: boolean }) {
             </DropdownMenu>
           </div>
 
-          {/* Avatar dropdown (logged in) or Login link (anonymous) — desktop only */}
+          {/* Avatar dropdown — desktop */}
           <div className="hidden sm:block">
             {session ? (
               <DropdownMenu>
@@ -156,22 +204,6 @@ export function Nav({ isOrganizer }: { isOrganizer: boolean }) {
                   <DropdownMenuItem onClick={() => router.push("/membership")}>
                     {t("membership")}
                   </DropdownMenuItem>
-                  {isOrganizer && (
-                    <>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuGroup>
-                        <DropdownMenuLabel className="text-xs text-amber-600 dark:text-amber-400 px-2 py-1">⚙ Admin</DropdownMenuLabel>
-                        <DropdownMenuItem className="text-amber-700 dark:text-amber-300 focus:bg-amber-50 dark:focus:bg-amber-950/40" onClick={() => router.push("/admin/players")}>{t("players")}</DropdownMenuItem>
-                        <DropdownMenuItem className="text-amber-700 dark:text-amber-300 focus:bg-amber-50 dark:focus:bg-amber-950/40" onClick={() => router.push("/admin/membership")}>{t("membershipFees")}</DropdownMenuItem>
-                        <DropdownMenuItem className="text-amber-700 dark:text-amber-300 focus:bg-amber-50 dark:focus:bg-amber-950/40" onClick={() => router.push("/admin/seasons")}>{t("seasons")}</DropdownMenuItem>
-                        <DropdownMenuItem className="text-amber-700 dark:text-amber-300 focus:bg-amber-50 dark:focus:bg-amber-950/40" onClick={() => router.push("/admin/data")}>{t("data")}</DropdownMenuItem>
-                        <DropdownMenuItem className="text-amber-700 dark:text-amber-300 focus:bg-amber-50 dark:focus:bg-amber-950/40" onClick={() => router.push("/admin/closures")}>Hallensperrungen</DropdownMenuItem>
-                        <DropdownMenuItem className="text-amber-700 dark:text-amber-300 focus:bg-amber-50 dark:focus:bg-amber-950/40" onClick={() => router.push("/admin/events")}>{t("events")}</DropdownMenuItem>
-                        <DropdownMenuItem className="text-amber-700 dark:text-amber-300 focus:bg-amber-50 dark:focus:bg-amber-950/40" onClick={() => router.push("/admin/quotes")}>Zitate</DropdownMenuItem>
-                        <DropdownMenuItem className="text-amber-700 dark:text-amber-300 focus:bg-amber-50 dark:focus:bg-amber-950/40" onClick={() => router.push("/admin/settings")}>{t("settings")}</DropdownMenuItem>
-                      </DropdownMenuGroup>
-                    </>
-                  )}
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={() => setLocaleCookie(locale === "de" ? "en" : "de")}>
                     🌐 {locale === "de" ? t("switchToEn") : t("switchToDe")}

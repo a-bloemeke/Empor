@@ -437,3 +437,41 @@ export async function toggleBeer(sessionId: string): Promise<{ error: string } |
   revalidatePath("/schedule")
   return { ok: true }
 }
+
+type BannerItem = { id: string; message: string; createdAt: string }
+
+async function getBanners(): Promise<BannerItem[]> {
+  const cfg = await db.appConfig.findUnique({ where: { key: "banners" } })
+  if (!cfg) return []
+  try { return JSON.parse(cfg.value) } catch { return [] }
+}
+
+export async function addBanner(message: string): Promise<{ ok: true } | { error: string }> {
+  const authSession = await auth()
+  if (authSession?.user?.role !== "ORGANIZER") return { error: "Nicht autorisiert." }
+  if (!message.trim()) return { error: "Nachricht darf nicht leer sein." }
+
+  const banners = await getBanners()
+  banners.push({ id: crypto.randomUUID(), message: message.trim(), createdAt: new Date().toISOString() })
+  await db.appConfig.upsert({
+    where: { key: "banners" },
+    create: { key: "banners", value: JSON.stringify(banners) },
+    update: { value: JSON.stringify(banners) },
+  })
+  revalidatePath("/schedule")
+  return { ok: true }
+}
+
+export async function removeBanner(id: string): Promise<{ ok: true } | { error: string }> {
+  const authSession = await auth()
+  if (authSession?.user?.role !== "ORGANIZER") return { error: "Nicht autorisiert." }
+
+  const banners = (await getBanners()).filter((b) => b.id !== id)
+  await db.appConfig.upsert({
+    where: { key: "banners" },
+    create: { key: "banners", value: JSON.stringify(banners) },
+    update: { value: JSON.stringify(banners) },
+  })
+  revalidatePath("/schedule")
+  return { ok: true }
+}
