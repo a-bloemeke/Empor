@@ -1,9 +1,12 @@
 import { db } from "@/lib/db"
+import { auth } from "@/auth"
 import { GalleryClient } from "./gallery-client"
 
 export const dynamic = "force-dynamic"
 
 export default async function GalleryPage() {
+  const session = await auth()
+
   const albums = await db.photoAlbum.findMany({
     orderBy: { createdAt: "desc" },
     include: {
@@ -23,5 +26,11 @@ export default async function GalleryPage() {
     createdAt: a.createdAt.toISOString(),
   }))
 
-  return <GalleryClient albums={serialized} />
+  return (
+    <GalleryClient
+      albums={serialized}
+      isLoggedIn={!!session?.user}
+      isOrganizer={session?.user?.role === "ORGANIZER"}
+    />
+  )
 }
