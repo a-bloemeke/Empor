@@ -189,6 +189,21 @@ export type ExportEvent = {
   responses: ExportEventResponse[]
 }
 
+export type ExportPhoto = {
+  url: string
+  caption: string | null
+  uploaderEmail: string
+  createdAt: string
+}
+
+export type ExportPhotoAlbum = {
+  title: string
+  description: string | null
+  eventTitle: string | null
+  createdAt: string
+  photos: ExportPhoto[]
+}
+
 export type ExportBundle = {
   exportedAt: string
   version: number
@@ -212,6 +227,7 @@ export type ExportBundle = {
   quoteCollection?: ExportQuoteCollectionItem[] // only in full export
   invitationQuotes?: ExportInvitationQuote[]    // only in full export
   events?: ExportEvent[]                        // only in full export
+  photoAlbums?: ExportPhotoAlbum[]              // only in full export
 }
 
 // ─── Filter a full bundle down to a single season ────────────────────────────
@@ -299,6 +315,13 @@ export async function buildExport(seasonId?: string): Promise<ExportBundle> {
     },
   })
   const allCampaigns = seasonId ? null : await db.membershipCampaign.findMany({ orderBy: { year: "asc" } })
+  const allPhotoAlbums = seasonId ? null : await db.photoAlbum.findMany({
+    orderBy: { createdAt: "asc" },
+    include: {
+      photos: { orderBy: { createdAt: "asc" }, include: { uploadedBy: { select: { email: true } } } },
+      event: { select: { title: true } },
+    },
+  })
 
   // ── transform ──
 
@@ -484,6 +507,19 @@ export async function buildExport(seasonId?: string): Promise<ExportBundle> {
     status: c.status,
   }))
 
+  const exportPhotoAlbums: ExportPhotoAlbum[] | undefined = allPhotoAlbums?.map((a) => ({
+    title: a.title,
+    description: a.description,
+    eventTitle: a.event?.title ?? null,
+    createdAt: a.createdAt.toISOString(),
+    photos: a.photos.map((p) => ({
+      url: p.url,
+      caption: p.caption,
+      uploaderEmail: p.uploadedBy.email,
+      createdAt: p.createdAt.toISOString(),
+    })),
+  }))
+
   const targetSeason = seasonId ? seasons.find((s) => s.id === seasonId) : undefined
 
   return {
@@ -509,6 +545,7 @@ export async function buildExport(seasonId?: string): Promise<ExportBundle> {
     ...(exportInvitationQuotes ? { invitationQuotes: exportInvitationQuotes } : {}),
     ...(exportEvents ? { events: exportEvents } : {}),
     ...(exportCampaigns ? { membershipCampaigns: exportCampaigns } : {}),
+    ...(exportPhotoAlbums ? { photoAlbums: exportPhotoAlbums } : {}),
   }
 }
 
@@ -544,6 +581,9 @@ export async function importBundle(data: ExportBundle, mode: "replace" | "merge"
     await db.eventQuestion.deleteMany()
     await db.eventDateOption.deleteMany()
     await db.event.deleteMany()
+    // Photo gallery
+    await db.photo.deleteMany()
+    await db.photoAlbum.deleteMany()
   } else {
     const existingSeason = await db.season.findUnique({ where: { year: Number(data.seasonYear!) } })
     if (existingSeason) {
@@ -836,6 +876,28 @@ export async function importBundle(data: ExportBundle, mode: "replace" | "merge"
           update: { amount: c.amount, bankName: c.bankName, iban: c.iban, bic: c.bic, paypalHandle: c.paypalHandle, status: c.status as any },
           create: { year: Number(c.year), amount: c.amount, bankName: c.bankName, iban: c.iban, bic: c.bic, paypalHandle: c.paypalHandle, status: c.status as any },
         })
+      }
+    }
+    // Photo album restore
+    if ((data.photoAlbums ?? []).length) {
+      const fallbackPlayerId = playerIdByEmail.values().next().value as string | undefined
+      if (fallbackPlayerId) {
+        for (const a of data.photoAlbums ?? []) {
+          const eventId = a.eventTitle
+            ? (await db.event.findFirst({ where: { title: a.eventTitle }, select: { id: true } }))?.id ?? null
+            : null
+          const album = await db.photoAlbum.create({
+            data: { title: a.title, description: a.description, eventId, createdById: fallbackPlayerId, createdAt: new Date(a.createdAt) },
+          })
+          const photoData = a.photos.map((p) => ({
+            albumId: album.id,
+            url: p.url,
+            caption: p.caption,
+            uploadedById: playerIdByEmail.get(p.uploaderEmail) ?? fallbackPlayerId,
+            createdAt: new Date(p.createdAt),
+          }))
+          if (photoData.length) await db.photo.createMany({ data: photoData })
+        }
       }
     }
   }

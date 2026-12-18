@@ -27,6 +27,7 @@ const ADMIN_LINKS = [
   { href: "/admin/membership", label: "Mitgliedsbeiträge" },
   { href: "/admin/closures", label: "Hallensperrungen" },
   { href: "/admin/events", label: "Events" },
+  { href: "/admin/gallery", label: "Galerie" },
   { href: "/admin/quotes", label: "Zitate" },
   { href: "/admin/data", label: "Daten" },
   { href: "/admin/settings", label: "Einstellungen" },
@@ -43,6 +44,7 @@ export function Nav({ isOrganizer }: { isOrganizer: boolean }) {
   const navLinks = [
     { href: "/schedule", label: t("schedule") },
     { href: "/leaderboard", label: t("leaderboard") },
+    { href: "/gallery", label: t("gallery") },
     { href: "/stats", label: t("stats") },
   ]
 

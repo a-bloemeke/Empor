@@ -150,6 +150,8 @@ model Player {
   absences          PlayerAbsence[]
   comments          SessionComment[]
   eventResponses    EventResponse[]
+  createdAlbums     PhotoAlbum[]
+  uploadedPhotos    Photo[]
 }
 
 model Season {
@@ -373,6 +375,7 @@ model Event {
   dateOptions EventDateOption[]
   questions   EventQuestion[]
   responses   EventResponse[]
+  photoAlbums PhotoAlbum[]
 }
 
 model EventDateOption {
@@ -458,4 +461,31 @@ model PasswordResetToken {
   usedAt    DateTime?
   createdAt DateTime  @default(now())
   player    Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+}
+
+// ─── Photo gallery ─────────────────────────────────────────────────────────────
+
+model PhotoAlbum {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  eventId     String?
+  createdById String
+  createdAt   DateTime @default(now())
+
+  event     Event?  @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  createdBy Player  @relation(fields: [createdById], references: [id])
+  photos    Photo[]
+}
+
+model Photo {
+  id           String   @id @default(cuid())
+  albumId      String
+  url          String
+  caption      String?
+  uploadedById String
+  createdAt    DateTime @default(now())
+
+  album      PhotoAlbum @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  uploadedBy Player     @relation(fields: [uploadedById], references: [id])
 }

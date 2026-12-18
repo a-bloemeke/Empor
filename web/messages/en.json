@@ -15,7 +15,8 @@
     "switchToDe": "Deutsch",
     "switchToEn": "English",
     "stats": "Statistics",
-    "events": "Events"
+    "events": "Events",
+    "gallery": "Gallery"
   },
   "home": {
     "seasonLive": "Season {year} is live",

@@ -15,7 +15,8 @@
     "switchToDe": "Deutsch",
     "switchToEn": "English",
     "stats": "Statistiken",
-    "events": "Veranstaltungen"
+    "events": "Veranstaltungen",
+    "gallery": "Galerie"
   },
   "home": {
     "seasonLive": "Saison {year} ist aktiv",

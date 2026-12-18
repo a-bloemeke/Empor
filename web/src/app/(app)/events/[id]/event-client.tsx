@@ -43,6 +43,7 @@ type EventData = {
   existingResponse: ExistingResponse | null
   results: Results | null
   isOrganizer: boolean
+  photoAlbum: { id: string; photos: { id: string; url: string; caption: string | null }[] } | null
 }
 
 function StatusBadge({ status }: { status: string }) {
@@ -403,6 +404,31 @@ export function EventClient({ event }: { event: EventData }) {
         <Card>
           <CardContent className="pt-6">
             <ResultsView results={event.results} dateOptions={event.dateOptions} />
+          </CardContent>
+        </Card>
+      )}
+
+      {event.photoAlbum && event.photoAlbum.photos.length > 0 && (
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="font-semibold">Fotos</h3>
+              <Link href={`/gallery/${event.photoAlbum.id}`} className="text-sm text-muted-foreground underline underline-offset-4">
+                Alle Fotos →
+              </Link>
+            </div>
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
+              {event.photoAlbum.photos.map((photo) => (
+                <Link key={photo.id} href={`/gallery/${event.photoAlbum!.id}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={photo.url}
+                    alt={photo.caption ?? ""}
+                    className="aspect-square w-full rounded-lg object-cover transition-opacity hover:opacity-80"
+                  />
+                </Link>
+              ))}
+            </div>
           </CardContent>
         </Card>
       )}
