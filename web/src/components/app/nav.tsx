@@ -10,7 +10,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -93,7 +92,7 @@ export function Nav({ isOrganizer }: { isOrganizer: boolean }) {
                 <ChevronDownIcon className="size-3.5 opacity-70" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start">
-                <DropdownMenuLabel className="text-xs text-amber-600 dark:text-amber-400">Admin</DropdownMenuLabel>
+                <div className="px-1.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-400">Admin</div>
                 {ADMIN_LINKS.map((l) => (
                   <DropdownMenuItem
                     key={l.href}
@@ -137,7 +136,7 @@ export function Nav({ isOrganizer }: { isOrganizer: boolean }) {
                 {isOrganizer && (
                   <>
                     <DropdownMenuSeparator />
-                    <DropdownMenuLabel className="text-xs text-amber-600 dark:text-amber-400">⚙ Admin</DropdownMenuLabel>
+                    <div className="px-1.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-400">⚙ Admin</div>
                     {ADMIN_LINKS.map((l) => (
                       <DropdownMenuItem
                         key={l.href}
