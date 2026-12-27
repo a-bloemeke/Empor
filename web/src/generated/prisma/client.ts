@@ -186,3 +186,13 @@ export type EventAnswer = Prisma.EventAnswerModel
  * 
  */
 export type PasswordResetToken = Prisma.PasswordResetTokenModel
+/**
+ * Model PhotoAlbum
+ * 
+ */
+export type PhotoAlbum = Prisma.PhotoAlbumModel
+/**
+ * Model Photo
+ * 
+ */
+export type Photo = Prisma.PhotoModel

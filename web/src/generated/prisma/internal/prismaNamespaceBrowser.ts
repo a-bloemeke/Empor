@@ -79,7 +79,9 @@ export const ModelName = {
   EventResponse: 'EventResponse',
   EventDateVote: 'EventDateVote',
   EventAnswer: 'EventAnswer',
-  PasswordResetToken: 'PasswordResetToken'
+  PasswordResetToken: 'PasswordResetToken',
+  PhotoAlbum: 'PhotoAlbum',
+  Photo: 'Photo'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -451,6 +453,30 @@ export const PasswordResetTokenScalarFieldEnum = {
 } as const
 
 export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
+
+
+export const PhotoAlbumScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  eventId: 'eventId',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type PhotoAlbumScalarFieldEnum = (typeof PhotoAlbumScalarFieldEnum)[keyof typeof PhotoAlbumScalarFieldEnum]
+
+
+export const PhotoScalarFieldEnum = {
+  id: 'id',
+  albumId: 'albumId',
+  url: 'url',
+  caption: 'caption',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt'
+} as const
+
+export type PhotoScalarFieldEnum = (typeof PhotoScalarFieldEnum)[keyof typeof PhotoScalarFieldEnum]
 
 
 export const SortOrder = {

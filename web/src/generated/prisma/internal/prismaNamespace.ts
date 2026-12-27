@@ -412,7 +412,9 @@ export const ModelName = {
   EventResponse: 'EventResponse',
   EventDateVote: 'EventDateVote',
   EventAnswer: 'EventAnswer',
-  PasswordResetToken: 'PasswordResetToken'
+  PasswordResetToken: 'PasswordResetToken',
+  PhotoAlbum: 'PhotoAlbum',
+  Photo: 'Photo'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -428,7 +430,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "account" | "authSession" | "verificationToken" | "player" | "season" | "session" | "sessionRegistration" | "sessionComment" | "team" | "teamPlayer" | "match" | "goal" | "membershipFee" | "membershipCampaign" | "playerStats" | "playerStatsLifetime" | "appConfig" | "playerAbsence" | "invitationQuote" | "quoteCollection" | "hallClosure" | "event" | "eventDateOption" | "eventQuestion" | "eventQuestionOption" | "eventResponse" | "eventDateVote" | "eventAnswer" | "passwordResetToken"
+    modelProps: "account" | "authSession" | "verificationToken" | "player" | "season" | "session" | "sessionRegistration" | "sessionComment" | "team" | "teamPlayer" | "match" | "goal" | "membershipFee" | "membershipCampaign" | "playerStats" | "playerStatsLifetime" | "appConfig" | "playerAbsence" | "invitationQuote" | "quoteCollection" | "hallClosure" | "event" | "eventDateOption" | "eventQuestion" | "eventQuestionOption" | "eventResponse" | "eventDateVote" | "eventAnswer" | "passwordResetToken" | "photoAlbum" | "photo"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2578,6 +2580,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PhotoAlbum: {
+      payload: Prisma.$PhotoAlbumPayload<ExtArgs>
+      fields: Prisma.PhotoAlbumFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PhotoAlbumFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoAlbumPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PhotoAlbumFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoAlbumPayload>
+        }
+        findFirst: {
+          args: Prisma.PhotoAlbumFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoAlbumPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PhotoAlbumFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoAlbumPayload>
+        }
+        findMany: {
+          args: Prisma.PhotoAlbumFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoAlbumPayload>[]
+        }
+        create: {
+          args: Prisma.PhotoAlbumCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoAlbumPayload>
+        }
+        createMany: {
+          args: Prisma.PhotoAlbumCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PhotoAlbumCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoAlbumPayload>[]
+        }
+        delete: {
+          args: Prisma.PhotoAlbumDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoAlbumPayload>
+        }
+        update: {
+          args: Prisma.PhotoAlbumUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoAlbumPayload>
+        }
+        deleteMany: {
+          args: Prisma.PhotoAlbumDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PhotoAlbumUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PhotoAlbumUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoAlbumPayload>[]
+        }
+        upsert: {
+          args: Prisma.PhotoAlbumUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoAlbumPayload>
+        }
+        aggregate: {
+          args: Prisma.PhotoAlbumAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePhotoAlbum>
+        }
+        groupBy: {
+          args: Prisma.PhotoAlbumGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PhotoAlbumGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PhotoAlbumCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PhotoAlbumCountAggregateOutputType> | number
+        }
+      }
+    }
+    Photo: {
+      payload: Prisma.$PhotoPayload<ExtArgs>
+      fields: Prisma.PhotoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PhotoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PhotoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoPayload>
+        }
+        findFirst: {
+          args: Prisma.PhotoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PhotoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoPayload>
+        }
+        findMany: {
+          args: Prisma.PhotoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoPayload>[]
+        }
+        create: {
+          args: Prisma.PhotoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoPayload>
+        }
+        createMany: {
+          args: Prisma.PhotoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PhotoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoPayload>[]
+        }
+        delete: {
+          args: Prisma.PhotoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoPayload>
+        }
+        update: {
+          args: Prisma.PhotoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoPayload>
+        }
+        deleteMany: {
+          args: Prisma.PhotoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PhotoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PhotoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoPayload>[]
+        }
+        upsert: {
+          args: Prisma.PhotoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoPayload>
+        }
+        aggregate: {
+          args: Prisma.PhotoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePhoto>
+        }
+        groupBy: {
+          args: Prisma.PhotoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PhotoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PhotoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PhotoCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2970,6 +3120,30 @@ export const PasswordResetTokenScalarFieldEnum = {
 } as const
 
 export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
+
+
+export const PhotoAlbumScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  eventId: 'eventId',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type PhotoAlbumScalarFieldEnum = (typeof PhotoAlbumScalarFieldEnum)[keyof typeof PhotoAlbumScalarFieldEnum]
+
+
+export const PhotoScalarFieldEnum = {
+  id: 'id',
+  albumId: 'albumId',
+  url: 'url',
+  caption: 'caption',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt'
+} as const
+
+export type PhotoScalarFieldEnum = (typeof PhotoScalarFieldEnum)[keyof typeof PhotoScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3371,6 +3545,8 @@ export type GlobalOmitConfig = {
   eventDateVote?: Prisma.EventDateVoteOmit
   eventAnswer?: Prisma.EventAnswerOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit
+  photoAlbum?: Prisma.PhotoAlbumOmit
+  photo?: Prisma.PhotoOmit
 }
 
 /* Types for Logging */
