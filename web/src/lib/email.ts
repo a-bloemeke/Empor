@@ -4,15 +4,19 @@ import { format } from "date-fns"
 import { de } from "date-fns/locale"
 
 function createTransport() {
-  return nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: parseInt(process.env.SMTP_PORT ?? "465"),
-    secure: (process.env.SMTP_PORT ?? "465") === "465",
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
+  const replyTo = process.env.SMTP_REPLY_TO
+  return nodemailer.createTransport(
+    {
+      host: process.env.SMTP_HOST,
+      port: parseInt(process.env.SMTP_PORT ?? "465"),
+      secure: (process.env.SMTP_PORT ?? "465") === "465",
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
     },
-  })
+    replyTo ? { replyTo } : {},
+  )
 }
 
 async function getOrganizerSignOff(): Promise<{ plain: string; html: string }> {
