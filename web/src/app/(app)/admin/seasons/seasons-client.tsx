@@ -39,36 +39,29 @@ export function SeasonsClient({ seasons }: { seasons: Season[] }) {
     if (isNaN(year)) { toast.error(t("invalidYear")); return }
     if (existingYears.has(year)) { toast.error(t("alreadyExists", { year })); return }
     startTransition(async () => {
-      try {
-        await startSeason(year)
-        toast.success(t("created", { year }))
-      } catch (e) {
-        toast.error((e as Error).message)
-      }
+      const res = await startSeason(year)
+      if ("error" in res) toast.error(res.error)
+      else toast.success(t("created", { year }))
     })
   }
 
   function handleClose(s: Season) {
     setActionId(s.id)
     startTransition(async () => {
-      try {
-        await closeSeason(s.id)
-        toast.success(t("closed", { year: s.year }))
-      } catch (e) {
-        toast.error((e as Error).message)
-      } finally { setActionId(null) }
+      const res = await closeSeason(s.id)
+      if ("error" in res) toast.error(res.error)
+      else toast.success(t("closed", { year: s.year }))
+      setActionId(null)
     })
   }
 
   function handleReopen(s: Season) {
     setActionId(s.id)
     startTransition(async () => {
-      try {
-        await reopenSeason(s.id)
-        toast.success(t("reopened", { year: s.year }))
-      } catch (e) {
-        toast.error((e as Error).message)
-      } finally { setActionId(null) }
+      const res = await reopenSeason(s.id)
+      if ("error" in res) toast.error(res.error)
+      else toast.success(t("reopened", { year: s.year }))
+      setActionId(null)
     })
   }
 
