@@ -21,7 +21,8 @@ function revalidate() {
 export async function createEvent(title: string, description?: string): Promise<ActionResult> {
   await checkOrganizer()
   if (!title.trim()) return { error: "Titel ist erforderlich." }
-  await db.event.create({ data: { title: title.trim(), description: description?.trim() || null } })
+  const activeSeason = await db.season.findFirst({ where: { status: "ACTIVE" } })
+  await db.event.create({ data: { title: title.trim(), description: description?.trim() || null, seasonId: activeSeason?.id ?? null } })
   revalidate()
   return { ok: true }
 }

@@ -30,6 +30,7 @@ export type EventMinAggregateOutputType = {
   description: string | null
   status: $Enums.EventStatus | null
   createdAt: Date | null
+  seasonId: string | null
 }
 
 export type EventMaxAggregateOutputType = {
@@ -38,6 +39,7 @@ export type EventMaxAggregateOutputType = {
   description: string | null
   status: $Enums.EventStatus | null
   createdAt: Date | null
+  seasonId: string | null
 }
 
 export type EventCountAggregateOutputType = {
@@ -46,6 +48,7 @@ export type EventCountAggregateOutputType = {
   description: number
   status: number
   createdAt: number
+  seasonId: number
   _all: number
 }
 
@@ -56,6 +59,7 @@ export type EventMinAggregateInputType = {
   description?: true
   status?: true
   createdAt?: true
+  seasonId?: true
 }
 
 export type EventMaxAggregateInputType = {
@@ -64,6 +68,7 @@ export type EventMaxAggregateInputType = {
   description?: true
   status?: true
   createdAt?: true
+  seasonId?: true
 }
 
 export type EventCountAggregateInputType = {
@@ -72,6 +77,7 @@ export type EventCountAggregateInputType = {
   description?: true
   status?: true
   createdAt?: true
+  seasonId?: true
   _all?: true
 }
 
@@ -153,6 +159,7 @@ export type EventGroupByOutputType = {
   description: string | null
   status: $Enums.EventStatus
   createdAt: Date
+  seasonId: string | null
   _count: EventCountAggregateOutputType | null
   _min: EventMinAggregateOutputType | null
   _max: EventMaxAggregateOutputType | null
@@ -182,6 +189,8 @@ export type EventWhereInput = {
   description?: Prisma.StringNullableFilter<"Event"> | string | null
   status?: Prisma.EnumEventStatusFilter<"Event"> | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
+  seasonId?: Prisma.StringNullableFilter<"Event"> | string | null
+  season?: Prisma.XOR<Prisma.SeasonNullableScalarRelationFilter, Prisma.SeasonWhereInput> | null
   dateOptions?: Prisma.EventDateOptionListRelationFilter
   questions?: Prisma.EventQuestionListRelationFilter
   responses?: Prisma.EventResponseListRelationFilter
@@ -194,6 +203,8 @@ export type EventOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  seasonId?: Prisma.SortOrderInput | Prisma.SortOrder
+  season?: Prisma.SeasonOrderByWithRelationInput
   dateOptions?: Prisma.EventDateOptionOrderByRelationAggregateInput
   questions?: Prisma.EventQuestionOrderByRelationAggregateInput
   responses?: Prisma.EventResponseOrderByRelationAggregateInput
@@ -209,6 +220,8 @@ export type EventWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"Event"> | string | null
   status?: Prisma.EnumEventStatusFilter<"Event"> | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
+  seasonId?: Prisma.StringNullableFilter<"Event"> | string | null
+  season?: Prisma.XOR<Prisma.SeasonNullableScalarRelationFilter, Prisma.SeasonWhereInput> | null
   dateOptions?: Prisma.EventDateOptionListRelationFilter
   questions?: Prisma.EventQuestionListRelationFilter
   responses?: Prisma.EventResponseListRelationFilter
@@ -221,6 +234,7 @@ export type EventOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  seasonId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.EventCountOrderByAggregateInput
   _max?: Prisma.EventMaxOrderByAggregateInput
   _min?: Prisma.EventMinOrderByAggregateInput
@@ -235,6 +249,7 @@ export type EventScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
   status?: Prisma.EnumEventStatusWithAggregatesFilter<"Event"> | $Enums.EventStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Event"> | Date | string
+  seasonId?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
 }
 
 export type EventCreateInput = {
@@ -243,6 +258,7 @@ export type EventCreateInput = {
   description?: string | null
   status?: $Enums.EventStatus
   createdAt?: Date | string
+  season?: Prisma.SeasonCreateNestedOneWithoutEventsInput
   dateOptions?: Prisma.EventDateOptionCreateNestedManyWithoutEventInput
   questions?: Prisma.EventQuestionCreateNestedManyWithoutEventInput
   responses?: Prisma.EventResponseCreateNestedManyWithoutEventInput
@@ -255,6 +271,7 @@ export type EventUncheckedCreateInput = {
   description?: string | null
   status?: $Enums.EventStatus
   createdAt?: Date | string
+  seasonId?: string | null
   dateOptions?: Prisma.EventDateOptionUncheckedCreateNestedManyWithoutEventInput
   questions?: Prisma.EventQuestionUncheckedCreateNestedManyWithoutEventInput
   responses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutEventInput
@@ -267,6 +284,7 @@ export type EventUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  season?: Prisma.SeasonUpdateOneWithoutEventsNestedInput
   dateOptions?: Prisma.EventDateOptionUpdateManyWithoutEventNestedInput
   questions?: Prisma.EventQuestionUpdateManyWithoutEventNestedInput
   responses?: Prisma.EventResponseUpdateManyWithoutEventNestedInput
@@ -279,6 +297,7 @@ export type EventUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  seasonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOptions?: Prisma.EventDateOptionUncheckedUpdateManyWithoutEventNestedInput
   questions?: Prisma.EventQuestionUncheckedUpdateManyWithoutEventNestedInput
   responses?: Prisma.EventResponseUncheckedUpdateManyWithoutEventNestedInput
@@ -291,6 +310,7 @@ export type EventCreateManyInput = {
   description?: string | null
   status?: $Enums.EventStatus
   createdAt?: Date | string
+  seasonId?: string | null
 }
 
 export type EventUpdateManyMutationInput = {
@@ -307,6 +327,17 @@ export type EventUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  seasonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type EventListRelationFilter = {
+  every?: Prisma.EventWhereInput
+  some?: Prisma.EventWhereInput
+  none?: Prisma.EventWhereInput
+}
+
+export type EventOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type EventCountOrderByAggregateInput = {
@@ -315,6 +346,7 @@ export type EventCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  seasonId?: Prisma.SortOrder
 }
 
 export type EventMaxOrderByAggregateInput = {
@@ -323,6 +355,7 @@ export type EventMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  seasonId?: Prisma.SortOrder
 }
 
 export type EventMinOrderByAggregateInput = {
@@ -331,6 +364,7 @@ export type EventMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  seasonId?: Prisma.SortOrder
 }
 
 export type EventScalarRelationFilter = {
@@ -341,6 +375,48 @@ export type EventScalarRelationFilter = {
 export type EventNullableScalarRelationFilter = {
   is?: Prisma.EventWhereInput | null
   isNot?: Prisma.EventWhereInput | null
+}
+
+export type EventCreateNestedManyWithoutSeasonInput = {
+  create?: Prisma.XOR<Prisma.EventCreateWithoutSeasonInput, Prisma.EventUncheckedCreateWithoutSeasonInput> | Prisma.EventCreateWithoutSeasonInput[] | Prisma.EventUncheckedCreateWithoutSeasonInput[]
+  connectOrCreate?: Prisma.EventCreateOrConnectWithoutSeasonInput | Prisma.EventCreateOrConnectWithoutSeasonInput[]
+  createMany?: Prisma.EventCreateManySeasonInputEnvelope
+  connect?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+}
+
+export type EventUncheckedCreateNestedManyWithoutSeasonInput = {
+  create?: Prisma.XOR<Prisma.EventCreateWithoutSeasonInput, Prisma.EventUncheckedCreateWithoutSeasonInput> | Prisma.EventCreateWithoutSeasonInput[] | Prisma.EventUncheckedCreateWithoutSeasonInput[]
+  connectOrCreate?: Prisma.EventCreateOrConnectWithoutSeasonInput | Prisma.EventCreateOrConnectWithoutSeasonInput[]
+  createMany?: Prisma.EventCreateManySeasonInputEnvelope
+  connect?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+}
+
+export type EventUpdateManyWithoutSeasonNestedInput = {
+  create?: Prisma.XOR<Prisma.EventCreateWithoutSeasonInput, Prisma.EventUncheckedCreateWithoutSeasonInput> | Prisma.EventCreateWithoutSeasonInput[] | Prisma.EventUncheckedCreateWithoutSeasonInput[]
+  connectOrCreate?: Prisma.EventCreateOrConnectWithoutSeasonInput | Prisma.EventCreateOrConnectWithoutSeasonInput[]
+  upsert?: Prisma.EventUpsertWithWhereUniqueWithoutSeasonInput | Prisma.EventUpsertWithWhereUniqueWithoutSeasonInput[]
+  createMany?: Prisma.EventCreateManySeasonInputEnvelope
+  set?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  disconnect?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  delete?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  connect?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  update?: Prisma.EventUpdateWithWhereUniqueWithoutSeasonInput | Prisma.EventUpdateWithWhereUniqueWithoutSeasonInput[]
+  updateMany?: Prisma.EventUpdateManyWithWhereWithoutSeasonInput | Prisma.EventUpdateManyWithWhereWithoutSeasonInput[]
+  deleteMany?: Prisma.EventScalarWhereInput | Prisma.EventScalarWhereInput[]
+}
+
+export type EventUncheckedUpdateManyWithoutSeasonNestedInput = {
+  create?: Prisma.XOR<Prisma.EventCreateWithoutSeasonInput, Prisma.EventUncheckedCreateWithoutSeasonInput> | Prisma.EventCreateWithoutSeasonInput[] | Prisma.EventUncheckedCreateWithoutSeasonInput[]
+  connectOrCreate?: Prisma.EventCreateOrConnectWithoutSeasonInput | Prisma.EventCreateOrConnectWithoutSeasonInput[]
+  upsert?: Prisma.EventUpsertWithWhereUniqueWithoutSeasonInput | Prisma.EventUpsertWithWhereUniqueWithoutSeasonInput[]
+  createMany?: Prisma.EventCreateManySeasonInputEnvelope
+  set?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  disconnect?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  delete?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  connect?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  update?: Prisma.EventUpdateWithWhereUniqueWithoutSeasonInput | Prisma.EventUpdateWithWhereUniqueWithoutSeasonInput[]
+  updateMany?: Prisma.EventUpdateManyWithWhereWithoutSeasonInput | Prisma.EventUpdateManyWithWhereWithoutSeasonInput[]
+  deleteMany?: Prisma.EventScalarWhereInput | Prisma.EventScalarWhereInput[]
 }
 
 export type EnumEventStatusFieldUpdateOperationsInput = {
@@ -405,12 +481,75 @@ export type EventUpdateOneWithoutPhotoAlbumsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EventUpdateToOneWithWhereWithoutPhotoAlbumsInput, Prisma.EventUpdateWithoutPhotoAlbumsInput>, Prisma.EventUncheckedUpdateWithoutPhotoAlbumsInput>
 }
 
+export type EventCreateWithoutSeasonInput = {
+  id?: string
+  title: string
+  description?: string | null
+  status?: $Enums.EventStatus
+  createdAt?: Date | string
+  dateOptions?: Prisma.EventDateOptionCreateNestedManyWithoutEventInput
+  questions?: Prisma.EventQuestionCreateNestedManyWithoutEventInput
+  responses?: Prisma.EventResponseCreateNestedManyWithoutEventInput
+  photoAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutEventInput
+}
+
+export type EventUncheckedCreateWithoutSeasonInput = {
+  id?: string
+  title: string
+  description?: string | null
+  status?: $Enums.EventStatus
+  createdAt?: Date | string
+  dateOptions?: Prisma.EventDateOptionUncheckedCreateNestedManyWithoutEventInput
+  questions?: Prisma.EventQuestionUncheckedCreateNestedManyWithoutEventInput
+  responses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutEventInput
+  photoAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutEventInput
+}
+
+export type EventCreateOrConnectWithoutSeasonInput = {
+  where: Prisma.EventWhereUniqueInput
+  create: Prisma.XOR<Prisma.EventCreateWithoutSeasonInput, Prisma.EventUncheckedCreateWithoutSeasonInput>
+}
+
+export type EventCreateManySeasonInputEnvelope = {
+  data: Prisma.EventCreateManySeasonInput | Prisma.EventCreateManySeasonInput[]
+  skipDuplicates?: boolean
+}
+
+export type EventUpsertWithWhereUniqueWithoutSeasonInput = {
+  where: Prisma.EventWhereUniqueInput
+  update: Prisma.XOR<Prisma.EventUpdateWithoutSeasonInput, Prisma.EventUncheckedUpdateWithoutSeasonInput>
+  create: Prisma.XOR<Prisma.EventCreateWithoutSeasonInput, Prisma.EventUncheckedCreateWithoutSeasonInput>
+}
+
+export type EventUpdateWithWhereUniqueWithoutSeasonInput = {
+  where: Prisma.EventWhereUniqueInput
+  data: Prisma.XOR<Prisma.EventUpdateWithoutSeasonInput, Prisma.EventUncheckedUpdateWithoutSeasonInput>
+}
+
+export type EventUpdateManyWithWhereWithoutSeasonInput = {
+  where: Prisma.EventScalarWhereInput
+  data: Prisma.XOR<Prisma.EventUpdateManyMutationInput, Prisma.EventUncheckedUpdateManyWithoutSeasonInput>
+}
+
+export type EventScalarWhereInput = {
+  AND?: Prisma.EventScalarWhereInput | Prisma.EventScalarWhereInput[]
+  OR?: Prisma.EventScalarWhereInput[]
+  NOT?: Prisma.EventScalarWhereInput | Prisma.EventScalarWhereInput[]
+  id?: Prisma.StringFilter<"Event"> | string
+  title?: Prisma.StringFilter<"Event"> | string
+  description?: Prisma.StringNullableFilter<"Event"> | string | null
+  status?: Prisma.EnumEventStatusFilter<"Event"> | $Enums.EventStatus
+  createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
+  seasonId?: Prisma.StringNullableFilter<"Event"> | string | null
+}
+
 export type EventCreateWithoutDateOptionsInput = {
   id?: string
   title: string
   description?: string | null
   status?: $Enums.EventStatus
   createdAt?: Date | string
+  season?: Prisma.SeasonCreateNestedOneWithoutEventsInput
   questions?: Prisma.EventQuestionCreateNestedManyWithoutEventInput
   responses?: Prisma.EventResponseCreateNestedManyWithoutEventInput
   photoAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutEventInput
@@ -422,6 +561,7 @@ export type EventUncheckedCreateWithoutDateOptionsInput = {
   description?: string | null
   status?: $Enums.EventStatus
   createdAt?: Date | string
+  seasonId?: string | null
   questions?: Prisma.EventQuestionUncheckedCreateNestedManyWithoutEventInput
   responses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutEventInput
   photoAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutEventInput
@@ -449,6 +589,7 @@ export type EventUpdateWithoutDateOptionsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  season?: Prisma.SeasonUpdateOneWithoutEventsNestedInput
   questions?: Prisma.EventQuestionUpdateManyWithoutEventNestedInput
   responses?: Prisma.EventResponseUpdateManyWithoutEventNestedInput
   photoAlbums?: Prisma.PhotoAlbumUpdateManyWithoutEventNestedInput
@@ -460,6 +601,7 @@ export type EventUncheckedUpdateWithoutDateOptionsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  seasonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   questions?: Prisma.EventQuestionUncheckedUpdateManyWithoutEventNestedInput
   responses?: Prisma.EventResponseUncheckedUpdateManyWithoutEventNestedInput
   photoAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutEventNestedInput
@@ -471,6 +613,7 @@ export type EventCreateWithoutQuestionsInput = {
   description?: string | null
   status?: $Enums.EventStatus
   createdAt?: Date | string
+  season?: Prisma.SeasonCreateNestedOneWithoutEventsInput
   dateOptions?: Prisma.EventDateOptionCreateNestedManyWithoutEventInput
   responses?: Prisma.EventResponseCreateNestedManyWithoutEventInput
   photoAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutEventInput
@@ -482,6 +625,7 @@ export type EventUncheckedCreateWithoutQuestionsInput = {
   description?: string | null
   status?: $Enums.EventStatus
   createdAt?: Date | string
+  seasonId?: string | null
   dateOptions?: Prisma.EventDateOptionUncheckedCreateNestedManyWithoutEventInput
   responses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutEventInput
   photoAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutEventInput
@@ -509,6 +653,7 @@ export type EventUpdateWithoutQuestionsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  season?: Prisma.SeasonUpdateOneWithoutEventsNestedInput
   dateOptions?: Prisma.EventDateOptionUpdateManyWithoutEventNestedInput
   responses?: Prisma.EventResponseUpdateManyWithoutEventNestedInput
   photoAlbums?: Prisma.PhotoAlbumUpdateManyWithoutEventNestedInput
@@ -520,6 +665,7 @@ export type EventUncheckedUpdateWithoutQuestionsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  seasonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOptions?: Prisma.EventDateOptionUncheckedUpdateManyWithoutEventNestedInput
   responses?: Prisma.EventResponseUncheckedUpdateManyWithoutEventNestedInput
   photoAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutEventNestedInput
@@ -531,6 +677,7 @@ export type EventCreateWithoutResponsesInput = {
   description?: string | null
   status?: $Enums.EventStatus
   createdAt?: Date | string
+  season?: Prisma.SeasonCreateNestedOneWithoutEventsInput
   dateOptions?: Prisma.EventDateOptionCreateNestedManyWithoutEventInput
   questions?: Prisma.EventQuestionCreateNestedManyWithoutEventInput
   photoAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutEventInput
@@ -542,6 +689,7 @@ export type EventUncheckedCreateWithoutResponsesInput = {
   description?: string | null
   status?: $Enums.EventStatus
   createdAt?: Date | string
+  seasonId?: string | null
   dateOptions?: Prisma.EventDateOptionUncheckedCreateNestedManyWithoutEventInput
   questions?: Prisma.EventQuestionUncheckedCreateNestedManyWithoutEventInput
   photoAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutEventInput
@@ -569,6 +717,7 @@ export type EventUpdateWithoutResponsesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  season?: Prisma.SeasonUpdateOneWithoutEventsNestedInput
   dateOptions?: Prisma.EventDateOptionUpdateManyWithoutEventNestedInput
   questions?: Prisma.EventQuestionUpdateManyWithoutEventNestedInput
   photoAlbums?: Prisma.PhotoAlbumUpdateManyWithoutEventNestedInput
@@ -580,6 +729,7 @@ export type EventUncheckedUpdateWithoutResponsesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  seasonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOptions?: Prisma.EventDateOptionUncheckedUpdateManyWithoutEventNestedInput
   questions?: Prisma.EventQuestionUncheckedUpdateManyWithoutEventNestedInput
   photoAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutEventNestedInput
@@ -591,6 +741,7 @@ export type EventCreateWithoutPhotoAlbumsInput = {
   description?: string | null
   status?: $Enums.EventStatus
   createdAt?: Date | string
+  season?: Prisma.SeasonCreateNestedOneWithoutEventsInput
   dateOptions?: Prisma.EventDateOptionCreateNestedManyWithoutEventInput
   questions?: Prisma.EventQuestionCreateNestedManyWithoutEventInput
   responses?: Prisma.EventResponseCreateNestedManyWithoutEventInput
@@ -602,6 +753,7 @@ export type EventUncheckedCreateWithoutPhotoAlbumsInput = {
   description?: string | null
   status?: $Enums.EventStatus
   createdAt?: Date | string
+  seasonId?: string | null
   dateOptions?: Prisma.EventDateOptionUncheckedCreateNestedManyWithoutEventInput
   questions?: Prisma.EventQuestionUncheckedCreateNestedManyWithoutEventInput
   responses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutEventInput
@@ -629,6 +781,7 @@ export type EventUpdateWithoutPhotoAlbumsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  season?: Prisma.SeasonUpdateOneWithoutEventsNestedInput
   dateOptions?: Prisma.EventDateOptionUpdateManyWithoutEventNestedInput
   questions?: Prisma.EventQuestionUpdateManyWithoutEventNestedInput
   responses?: Prisma.EventResponseUpdateManyWithoutEventNestedInput
@@ -640,9 +793,50 @@ export type EventUncheckedUpdateWithoutPhotoAlbumsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  seasonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOptions?: Prisma.EventDateOptionUncheckedUpdateManyWithoutEventNestedInput
   questions?: Prisma.EventQuestionUncheckedUpdateManyWithoutEventNestedInput
   responses?: Prisma.EventResponseUncheckedUpdateManyWithoutEventNestedInput
+}
+
+export type EventCreateManySeasonInput = {
+  id?: string
+  title: string
+  description?: string | null
+  status?: $Enums.EventStatus
+  createdAt?: Date | string
+}
+
+export type EventUpdateWithoutSeasonInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateOptions?: Prisma.EventDateOptionUpdateManyWithoutEventNestedInput
+  questions?: Prisma.EventQuestionUpdateManyWithoutEventNestedInput
+  responses?: Prisma.EventResponseUpdateManyWithoutEventNestedInput
+  photoAlbums?: Prisma.PhotoAlbumUpdateManyWithoutEventNestedInput
+}
+
+export type EventUncheckedUpdateWithoutSeasonInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateOptions?: Prisma.EventDateOptionUncheckedUpdateManyWithoutEventNestedInput
+  questions?: Prisma.EventQuestionUncheckedUpdateManyWithoutEventNestedInput
+  responses?: Prisma.EventResponseUncheckedUpdateManyWithoutEventNestedInput
+  photoAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutEventNestedInput
+}
+
+export type EventUncheckedUpdateManyWithoutSeasonInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -709,6 +903,8 @@ export type EventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   description?: boolean
   status?: boolean
   createdAt?: boolean
+  seasonId?: boolean
+  season?: boolean | Prisma.Event$seasonArgs<ExtArgs>
   dateOptions?: boolean | Prisma.Event$dateOptionsArgs<ExtArgs>
   questions?: boolean | Prisma.Event$questionsArgs<ExtArgs>
   responses?: boolean | Prisma.Event$responsesArgs<ExtArgs>
@@ -722,6 +918,8 @@ export type EventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   description?: boolean
   status?: boolean
   createdAt?: boolean
+  seasonId?: boolean
+  season?: boolean | Prisma.Event$seasonArgs<ExtArgs>
 }, ExtArgs["result"]["event"]>
 
 export type EventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -730,6 +928,8 @@ export type EventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   description?: boolean
   status?: boolean
   createdAt?: boolean
+  seasonId?: boolean
+  season?: boolean | Prisma.Event$seasonArgs<ExtArgs>
 }, ExtArgs["result"]["event"]>
 
 export type EventSelectScalar = {
@@ -738,22 +938,29 @@ export type EventSelectScalar = {
   description?: boolean
   status?: boolean
   createdAt?: boolean
+  seasonId?: boolean
 }
 
-export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "status" | "createdAt", ExtArgs["result"]["event"]>
+export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "status" | "createdAt" | "seasonId", ExtArgs["result"]["event"]>
 export type EventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  season?: boolean | Prisma.Event$seasonArgs<ExtArgs>
   dateOptions?: boolean | Prisma.Event$dateOptionsArgs<ExtArgs>
   questions?: boolean | Prisma.Event$questionsArgs<ExtArgs>
   responses?: boolean | Prisma.Event$responsesArgs<ExtArgs>
   photoAlbums?: boolean | Prisma.Event$photoAlbumsArgs<ExtArgs>
   _count?: boolean | Prisma.EventCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type EventIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type EventIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type EventIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  season?: boolean | Prisma.Event$seasonArgs<ExtArgs>
+}
+export type EventIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  season?: boolean | Prisma.Event$seasonArgs<ExtArgs>
+}
 
 export type $EventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Event"
   objects: {
+    season: Prisma.$SeasonPayload<ExtArgs> | null
     dateOptions: Prisma.$EventDateOptionPayload<ExtArgs>[]
     questions: Prisma.$EventQuestionPayload<ExtArgs>[]
     responses: Prisma.$EventResponsePayload<ExtArgs>[]
@@ -765,6 +972,7 @@ export type $EventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     description: string | null
     status: $Enums.EventStatus
     createdAt: Date
+    seasonId: string | null
   }, ExtArgs["result"]["event"]>
   composites: {}
 }
@@ -1159,6 +1367,7 @@ readonly fields: EventFieldRefs;
  */
 export interface Prisma__EventClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  season<T extends Prisma.Event$seasonArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Event$seasonArgs<ExtArgs>>): Prisma.Prisma__SeasonClient<runtime.Types.Result.GetResult<Prisma.$SeasonPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   dateOptions<T extends Prisma.Event$dateOptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Event$dateOptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventDateOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   questions<T extends Prisma.Event$questionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Event$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventQuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   responses<T extends Prisma.Event$responsesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Event$responsesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventResponsePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1197,6 +1406,7 @@ export interface EventFieldRefs {
   readonly description: Prisma.FieldRef<"Event", 'String'>
   readonly status: Prisma.FieldRef<"Event", 'EventStatus'>
   readonly createdAt: Prisma.FieldRef<"Event", 'DateTime'>
+  readonly seasonId: Prisma.FieldRef<"Event", 'String'>
 }
     
 
@@ -1451,6 +1661,10 @@ export type EventCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    */
   data: Prisma.EventCreateManyInput | Prisma.EventCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1521,6 +1735,10 @@ export type EventUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many Events to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1587,6 +1805,25 @@ export type EventDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Events to delete.
    */
   limit?: number
+}
+
+/**
+ * Event.season
+ */
+export type Event$seasonArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Season
+   */
+  select?: Prisma.SeasonSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Season
+   */
+  omit?: Prisma.SeasonOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SeasonInclude<ExtArgs> | null
+  where?: Prisma.SeasonWhereInput
 }
 
 /**

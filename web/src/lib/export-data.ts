@@ -184,6 +184,7 @@ export type ExportEvent = {
   description: string | null
   status: string
   createdAt: string
+  seasonYear?: number | null
   dateOptions: string[]
   questions: ExportEventQuestion[]
   responses: ExportEventResponse[]
@@ -304,6 +305,7 @@ export async function buildExport(seasonId?: string): Promise<ExportBundle> {
   const allEvents = seasonId ? null : await db.event.findMany({
     orderBy: { createdAt: "asc" },
     include: {
+      season: { select: { year: true } },
       dateOptions: { orderBy: { order: "asc" } },
       questions: {
         orderBy: { order: "asc" },
@@ -495,7 +497,7 @@ export async function buildExport(seasonId?: string): Promise<ExportBundle> {
         freeText: a.freeText,
       })),
     }))
-    return { title: e.title, description: e.description, status: e.status, createdAt: e.createdAt.toISOString(), dateOptions: dateOptionDates, questions, responses }
+    return { title: e.title, description: e.description, status: e.status, createdAt: e.createdAt.toISOString(), seasonYear: e.seasonId ? (e as any).season?.year ?? null : null, dateOptions: dateOptionDates, questions, responses }
   })
   const exportCampaigns: ExportMembershipCampaign[] | undefined = allCampaigns?.map((c) => ({
     year: c.year,
@@ -827,8 +829,9 @@ export async function importBundle(data: ExportBundle, mode: "replace" | "merge"
     // Event survey restore
     if ((data.events ?? []).length) {
       for (const e of data.events ?? []) {
+        const season = e.seasonYear ? await db.season.findUnique({ where: { year: e.seasonYear } }) : null
         const event = await db.event.create({
-          data: { title: e.title, description: e.description, status: e.status as any, createdAt: new Date(e.createdAt) },
+          data: { title: e.title, description: e.description, status: e.status as any, createdAt: new Date(e.createdAt), seasonId: season?.id ?? null },
         })
         const dateOptionIds: string[] = []
         for (let i = 0; i < e.dateOptions.length; i++) {

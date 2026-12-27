@@ -4,24 +4,30 @@ import { auth } from "@/auth"
 import { db } from "@/lib/db"
 import { revalidatePath } from "next/cache"
 
-export async function startSeason(year: number) {
+type ActionResult = { ok: true } | { error: string }
+
+async function checkOrganizer() {
   const session = await auth()
   if (session?.user?.role !== "ORGANIZER") throw new Error("Unauthorized")
+}
+
+export async function startSeason(year: number): Promise<ActionResult> {
+  await checkOrganizer()
 
   if (!Number.isInteger(year) || year < 2000 || year > 2100) {
-    throw new Error("Invalid year.")
+    return { error: "Ungültiges Jahr." }
   }
 
   const existing = await db.season.findUnique({ where: { year } })
-  if (existing) throw new Error(`Season ${year} already exists.`)
+  if (existing) return { error: `Saison ${year} existiert bereits.` }
 
   await db.season.create({ data: { year } })
   revalidatePath("/admin/seasons")
+  return { ok: true }
 }
 
-export async function closeSeason(seasonId: string) {
-  const session = await auth()
-  if (session?.user?.role !== "ORGANIZER") throw new Error("Unauthorized")
+export async function closeSeason(seasonId: string): Promise<ActionResult> {
+  await checkOrganizer()
 
   const season = await db.season.findUnique({
     where: { id: seasonId },
@@ -34,26 +40,25 @@ export async function closeSeason(seasonId: string) {
     },
   })
 
-  if (!season) throw new Error("Season not found.")
-  if (season.status === "COMPLETED") throw new Error("Season is already closed.")
+  if (!season) return { error: "Saison nicht gefunden." }
+  if (season.status === "COMPLETED") return { error: "Saison ist bereits abgeschlossen." }
   if (season._count.sessions > 0) {
-    throw new Error(
-      `Cannot close: ${season._count.sessions} session(s) are still scheduled or in progress.`
-    )
+    return { error: `Nicht möglich: ${season._count.sessions} Spieltag/e noch geplant oder aktiv.` }
   }
 
   await db.season.update({ where: { id: seasonId }, data: { status: "COMPLETED" } })
   revalidatePath("/admin/seasons")
+  return { ok: true }
 }
 
-export async function reopenSeason(seasonId: string) {
-  const session = await auth()
-  if (session?.user?.role !== "ORGANIZER") throw new Error("Unauthorized")
+export async function reopenSeason(seasonId: string): Promise<ActionResult> {
+  await checkOrganizer()
 
   const season = await db.season.findUnique({ where: { id: seasonId } })
-  if (!season) throw new Error("Season not found.")
-  if (season.status === "ACTIVE") throw new Error("Season is already active.")
+  if (!season) return { error: "Saison nicht gefunden." }
+  if (season.status === "ACTIVE") return { error: "Saison ist bereits aktiv." }
 
   await db.season.update({ where: { id: seasonId }, data: { status: "ACTIVE" } })
   revalidatePath("/admin/seasons")
+  return { ok: true }
 }
