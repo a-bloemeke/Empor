@@ -181,3 +181,18 @@ export type EventDateVote = Prisma.EventDateVoteModel
  * 
  */
 export type EventAnswer = Prisma.EventAnswerModel
+/**
+ * Model PasswordResetToken
+ * 
+ */
+export type PasswordResetToken = Prisma.PasswordResetTokenModel
+/**
+ * Model PhotoAlbum
+ * 
+ */
+export type PhotoAlbum = Prisma.PhotoAlbumModel
+/**
+ * Model Photo
+ * 
+ */
+export type Photo = Prisma.PhotoModel

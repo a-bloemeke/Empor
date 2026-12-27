@@ -17,6 +17,12 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         orderBy: { order: "asc" },
         include: { options: { orderBy: { order: "asc" } } },
       },
+      photoAlbums: {
+        take: 1,
+        include: {
+          photos: { orderBy: { createdAt: "asc" }, take: 12, select: { id: true, url: true, caption: true } },
+        },
+      },
     },
   })
 
@@ -107,6 +113,12 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
       : null,
     results,
     isOrganizer,
+    photoAlbum: event.photoAlbums[0]
+      ? {
+          id: event.photoAlbums[0].id,
+          photos: event.photoAlbums[0].photos,
+        }
+      : null,
   }
 
   return <EventClient event={serialized} />

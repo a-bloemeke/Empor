@@ -13,7 +13,7 @@ export default async function SchedulePage() {
   const twoWeeksFromNow = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000)
   const todayUTC = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()))
 
-  const [sessions, upcomingClosures, openEvents] = await Promise.all([
+  const [sessions, upcomingClosures, openEvents, bannersConfig] = await Promise.all([
     db.session.findMany({
       orderBy: { date: "asc" },
       include: {
@@ -37,6 +37,7 @@ export default async function SchedulePage() {
         },
       },
     }),
+    db.appConfig.findUnique({ where: { key: "banners" } }),
   ])
 
   // Load current user's registrations
@@ -116,6 +117,9 @@ export default async function SchedulePage() {
     })),
   }))
 
+  let banners: { id: string; message: string; createdAt: string }[] = []
+  try { banners = bannersConfig ? JSON.parse(bannersConfig.value) : [] } catch { banners = [] }
+
   return (
     <div>
       <h1 className="text-2xl font-bold mb-1">{t("title")}</h1>
@@ -127,6 +131,7 @@ export default async function SchedulePage() {
         currentUserId={currentUserId}
         closures={closures}
         events={events}
+        banners={banners}
       />
     </div>
   )

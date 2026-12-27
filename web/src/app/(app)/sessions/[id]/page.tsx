@@ -137,7 +137,7 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
   // Session comments (any logged-in player can post)
   const comments = await db.sessionComment.findMany({
     where: { sessionId: session.id },
-    orderBy: { createdAt: "asc" },
+    orderBy: { createdAt: "desc" },
     include: { player: { select: { id: true, firstName: true, lastName: true, nickname: true } } },
   })
   const cName = (p: { id: string; firstName: string; lastName: string; nickname: string | null }) =>
