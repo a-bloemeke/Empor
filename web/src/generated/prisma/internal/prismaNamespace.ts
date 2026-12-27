@@ -3039,7 +3039,8 @@ export const EventScalarFieldEnum = {
   title: 'title',
   description: 'description',
   status: 'status',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  seasonId: 'seasonId'
 } as const
 
 export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]

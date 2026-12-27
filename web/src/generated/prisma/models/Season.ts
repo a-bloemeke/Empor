@@ -201,6 +201,7 @@ export type SeasonWhereInput = {
   year?: Prisma.IntFilter<"Season"> | number
   status?: Prisma.EnumSeasonStatusFilter<"Season"> | $Enums.SeasonStatus
   sessions?: Prisma.SessionListRelationFilter
+  events?: Prisma.EventListRelationFilter
   playerStats?: Prisma.PlayerStatsListRelationFilter
 }
 
@@ -209,6 +210,7 @@ export type SeasonOrderByWithRelationInput = {
   year?: Prisma.SortOrder
   status?: Prisma.SortOrder
   sessions?: Prisma.SessionOrderByRelationAggregateInput
+  events?: Prisma.EventOrderByRelationAggregateInput
   playerStats?: Prisma.PlayerStatsOrderByRelationAggregateInput
 }
 
@@ -220,6 +222,7 @@ export type SeasonWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.SeasonWhereInput | Prisma.SeasonWhereInput[]
   status?: Prisma.EnumSeasonStatusFilter<"Season"> | $Enums.SeasonStatus
   sessions?: Prisma.SessionListRelationFilter
+  events?: Prisma.EventListRelationFilter
   playerStats?: Prisma.PlayerStatsListRelationFilter
 }, "id" | "year">
 
@@ -248,6 +251,7 @@ export type SeasonCreateInput = {
   year: number
   status?: $Enums.SeasonStatus
   sessions?: Prisma.SessionCreateNestedManyWithoutSeasonInput
+  events?: Prisma.EventCreateNestedManyWithoutSeasonInput
   playerStats?: Prisma.PlayerStatsCreateNestedManyWithoutSeasonInput
 }
 
@@ -256,6 +260,7 @@ export type SeasonUncheckedCreateInput = {
   year: number
   status?: $Enums.SeasonStatus
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutSeasonInput
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutSeasonInput
   playerStats?: Prisma.PlayerStatsUncheckedCreateNestedManyWithoutSeasonInput
 }
 
@@ -264,6 +269,7 @@ export type SeasonUpdateInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSeasonStatusFieldUpdateOperationsInput | $Enums.SeasonStatus
   sessions?: Prisma.SessionUpdateManyWithoutSeasonNestedInput
+  events?: Prisma.EventUpdateManyWithoutSeasonNestedInput
   playerStats?: Prisma.PlayerStatsUpdateManyWithoutSeasonNestedInput
 }
 
@@ -272,6 +278,7 @@ export type SeasonUncheckedUpdateInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSeasonStatusFieldUpdateOperationsInput | $Enums.SeasonStatus
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutSeasonNestedInput
+  events?: Prisma.EventUncheckedUpdateManyWithoutSeasonNestedInput
   playerStats?: Prisma.PlayerStatsUncheckedUpdateManyWithoutSeasonNestedInput
 }
 
@@ -324,6 +331,11 @@ export type SeasonScalarRelationFilter = {
   isNot?: Prisma.SeasonWhereInput
 }
 
+export type SeasonNullableScalarRelationFilter = {
+  is?: Prisma.SeasonWhereInput | null
+  isNot?: Prisma.SeasonWhereInput | null
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
@@ -364,10 +376,27 @@ export type SeasonUpdateOneRequiredWithoutPlayerStatsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SeasonUpdateToOneWithWhereWithoutPlayerStatsInput, Prisma.SeasonUpdateWithoutPlayerStatsInput>, Prisma.SeasonUncheckedUpdateWithoutPlayerStatsInput>
 }
 
+export type SeasonCreateNestedOneWithoutEventsInput = {
+  create?: Prisma.XOR<Prisma.SeasonCreateWithoutEventsInput, Prisma.SeasonUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.SeasonCreateOrConnectWithoutEventsInput
+  connect?: Prisma.SeasonWhereUniqueInput
+}
+
+export type SeasonUpdateOneWithoutEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.SeasonCreateWithoutEventsInput, Prisma.SeasonUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.SeasonCreateOrConnectWithoutEventsInput
+  upsert?: Prisma.SeasonUpsertWithoutEventsInput
+  disconnect?: Prisma.SeasonWhereInput | boolean
+  delete?: Prisma.SeasonWhereInput | boolean
+  connect?: Prisma.SeasonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SeasonUpdateToOneWithWhereWithoutEventsInput, Prisma.SeasonUpdateWithoutEventsInput>, Prisma.SeasonUncheckedUpdateWithoutEventsInput>
+}
+
 export type SeasonCreateWithoutSessionsInput = {
   id?: string
   year: number
   status?: $Enums.SeasonStatus
+  events?: Prisma.EventCreateNestedManyWithoutSeasonInput
   playerStats?: Prisma.PlayerStatsCreateNestedManyWithoutSeasonInput
 }
 
@@ -375,6 +404,7 @@ export type SeasonUncheckedCreateWithoutSessionsInput = {
   id?: string
   year: number
   status?: $Enums.SeasonStatus
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutSeasonInput
   playerStats?: Prisma.PlayerStatsUncheckedCreateNestedManyWithoutSeasonInput
 }
 
@@ -398,6 +428,7 @@ export type SeasonUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   year?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSeasonStatusFieldUpdateOperationsInput | $Enums.SeasonStatus
+  events?: Prisma.EventUpdateManyWithoutSeasonNestedInput
   playerStats?: Prisma.PlayerStatsUpdateManyWithoutSeasonNestedInput
 }
 
@@ -405,6 +436,7 @@ export type SeasonUncheckedUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   year?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSeasonStatusFieldUpdateOperationsInput | $Enums.SeasonStatus
+  events?: Prisma.EventUncheckedUpdateManyWithoutSeasonNestedInput
   playerStats?: Prisma.PlayerStatsUncheckedUpdateManyWithoutSeasonNestedInput
 }
 
@@ -413,6 +445,7 @@ export type SeasonCreateWithoutPlayerStatsInput = {
   year: number
   status?: $Enums.SeasonStatus
   sessions?: Prisma.SessionCreateNestedManyWithoutSeasonInput
+  events?: Prisma.EventCreateNestedManyWithoutSeasonInput
 }
 
 export type SeasonUncheckedCreateWithoutPlayerStatsInput = {
@@ -420,6 +453,7 @@ export type SeasonUncheckedCreateWithoutPlayerStatsInput = {
   year: number
   status?: $Enums.SeasonStatus
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutSeasonInput
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutSeasonInput
 }
 
 export type SeasonCreateOrConnectWithoutPlayerStatsInput = {
@@ -443,6 +477,7 @@ export type SeasonUpdateWithoutPlayerStatsInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSeasonStatusFieldUpdateOperationsInput | $Enums.SeasonStatus
   sessions?: Prisma.SessionUpdateManyWithoutSeasonNestedInput
+  events?: Prisma.EventUpdateManyWithoutSeasonNestedInput
 }
 
 export type SeasonUncheckedUpdateWithoutPlayerStatsInput = {
@@ -450,6 +485,55 @@ export type SeasonUncheckedUpdateWithoutPlayerStatsInput = {
   year?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSeasonStatusFieldUpdateOperationsInput | $Enums.SeasonStatus
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutSeasonNestedInput
+  events?: Prisma.EventUncheckedUpdateManyWithoutSeasonNestedInput
+}
+
+export type SeasonCreateWithoutEventsInput = {
+  id?: string
+  year: number
+  status?: $Enums.SeasonStatus
+  sessions?: Prisma.SessionCreateNestedManyWithoutSeasonInput
+  playerStats?: Prisma.PlayerStatsCreateNestedManyWithoutSeasonInput
+}
+
+export type SeasonUncheckedCreateWithoutEventsInput = {
+  id?: string
+  year: number
+  status?: $Enums.SeasonStatus
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutSeasonInput
+  playerStats?: Prisma.PlayerStatsUncheckedCreateNestedManyWithoutSeasonInput
+}
+
+export type SeasonCreateOrConnectWithoutEventsInput = {
+  where: Prisma.SeasonWhereUniqueInput
+  create: Prisma.XOR<Prisma.SeasonCreateWithoutEventsInput, Prisma.SeasonUncheckedCreateWithoutEventsInput>
+}
+
+export type SeasonUpsertWithoutEventsInput = {
+  update: Prisma.XOR<Prisma.SeasonUpdateWithoutEventsInput, Prisma.SeasonUncheckedUpdateWithoutEventsInput>
+  create: Prisma.XOR<Prisma.SeasonCreateWithoutEventsInput, Prisma.SeasonUncheckedCreateWithoutEventsInput>
+  where?: Prisma.SeasonWhereInput
+}
+
+export type SeasonUpdateToOneWithWhereWithoutEventsInput = {
+  where?: Prisma.SeasonWhereInput
+  data: Prisma.XOR<Prisma.SeasonUpdateWithoutEventsInput, Prisma.SeasonUncheckedUpdateWithoutEventsInput>
+}
+
+export type SeasonUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  year?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumSeasonStatusFieldUpdateOperationsInput | $Enums.SeasonStatus
+  sessions?: Prisma.SessionUpdateManyWithoutSeasonNestedInput
+  playerStats?: Prisma.PlayerStatsUpdateManyWithoutSeasonNestedInput
+}
+
+export type SeasonUncheckedUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  year?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumSeasonStatusFieldUpdateOperationsInput | $Enums.SeasonStatus
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutSeasonNestedInput
+  playerStats?: Prisma.PlayerStatsUncheckedUpdateManyWithoutSeasonNestedInput
 }
 
 
@@ -459,11 +543,13 @@ export type SeasonUncheckedUpdateWithoutPlayerStatsInput = {
 
 export type SeasonCountOutputType = {
   sessions: number
+  events: number
   playerStats: number
 }
 
 export type SeasonCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | SeasonCountOutputTypeCountSessionsArgs
+  events?: boolean | SeasonCountOutputTypeCountEventsArgs
   playerStats?: boolean | SeasonCountOutputTypeCountPlayerStatsArgs
 }
 
@@ -487,6 +573,13 @@ export type SeasonCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types
 /**
  * SeasonCountOutputType without action
  */
+export type SeasonCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EventWhereInput
+}
+
+/**
+ * SeasonCountOutputType without action
+ */
 export type SeasonCountOutputTypeCountPlayerStatsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PlayerStatsWhereInput
 }
@@ -497,6 +590,7 @@ export type SeasonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   year?: boolean
   status?: boolean
   sessions?: boolean | Prisma.Season$sessionsArgs<ExtArgs>
+  events?: boolean | Prisma.Season$eventsArgs<ExtArgs>
   playerStats?: boolean | Prisma.Season$playerStatsArgs<ExtArgs>
   _count?: boolean | Prisma.SeasonCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["season"]>
@@ -522,6 +616,7 @@ export type SeasonSelectScalar = {
 export type SeasonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "year" | "status", ExtArgs["result"]["season"]>
 export type SeasonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.Season$sessionsArgs<ExtArgs>
+  events?: boolean | Prisma.Season$eventsArgs<ExtArgs>
   playerStats?: boolean | Prisma.Season$playerStatsArgs<ExtArgs>
   _count?: boolean | Prisma.SeasonCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -532,6 +627,7 @@ export type $SeasonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name: "Season"
   objects: {
     sessions: Prisma.$SessionPayload<ExtArgs>[]
+    events: Prisma.$EventPayload<ExtArgs>[]
     playerStats: Prisma.$PlayerStatsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -933,6 +1029,7 @@ readonly fields: SeasonFieldRefs;
 export interface Prisma__SeasonClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   sessions<T extends Prisma.Season$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Season$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  events<T extends Prisma.Season$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Season$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   playerStats<T extends Prisma.Season$playerStatsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Season$playerStatsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlayerStatsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1380,6 +1477,30 @@ export type Season$sessionsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
+}
+
+/**
+ * Season.events
+ */
+export type Season$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Event
+   */
+  select?: Prisma.EventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Event
+   */
+  omit?: Prisma.EventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventInclude<ExtArgs> | null
+  where?: Prisma.EventWhereInput
+  orderBy?: Prisma.EventOrderByWithRelationInput | Prisma.EventOrderByWithRelationInput[]
+  cursor?: Prisma.EventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EventScalarFieldEnum | Prisma.EventScalarFieldEnum[]
 }
 
 /**

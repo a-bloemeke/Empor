@@ -159,6 +159,7 @@ model Season {
   year        Int          @unique
   status      SeasonStatus @default(ACTIVE)
   sessions    Session[]
+  events      Event[]
   playerStats PlayerStats[]
 }
 
@@ -371,7 +372,9 @@ model Event {
   description String?
   status      EventStatus @default(DRAFT)
   createdAt   DateTime    @default(now())
+  seasonId    String?
 
+  season      Season?           @relation(fields: [seasonId], references: [id])
   dateOptions EventDateOption[]
   questions   EventQuestion[]
   responses   EventResponse[]
