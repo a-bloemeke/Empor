@@ -1415,9 +1415,6 @@ function SendInvitationDialog({ sessionId }: { sessionId: string }) {
               )}
             </div>
 
-            <p className="text-xs text-muted-foreground">
-              A "Register now" button linking to this game day is always appended.
-            </p>
           </div>
         )}
         <DialogFooter>
