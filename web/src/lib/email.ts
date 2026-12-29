@@ -49,13 +49,17 @@ function stripLegacySignOff(body: string): string {
 }
 
 export function buildDefaultInvitation(session: { id: string; date: Date }): { subject: string; body: string } {
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
   const dateStr = format(session.date, "EEEE, d. MMMM yyyy", { locale: de })
+  const link = `${appUrl}/sessions/${session.id}`
 
   const subject = `📅 Neuer Spieltag – ${dateStr} · 20:00 Uhr`
   const body = `Ein neuer Spieltag wurde angelegt. Wenn du kommen kannst / willst, dann registriere dich auf unserer Webseite.
 
 Datum: ${dateStr}
-Uhrzeit: 20:00 Uhr`
+Uhrzeit: 20:00 Uhr
+
+${link}`
 
   return { subject, body }
 }
@@ -89,6 +93,9 @@ export async function sendGameDayInvitation(
     : ""
   const quotePlain = quote?.text ? `\n\n"${quote.text}"\n— ${quote.author}` : ""
 
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const link = `${appUrl}/sessions/${session.id}`
+
   const transporter = createTransport()
 
   for (const recipient of recipients) {
@@ -108,14 +115,15 @@ export async function sendGameDayInvitation(
       .replace(/>/g, "&gt;")
       .replace(/\n/g, "<br/>")
 
-    const fullPlain = `Hey ${recipient.firstName},\n\n${strippedBody}${statsPlain}${quotePlain}\n\n${signOff.plain}`
+    const fullPlain = `Hey ${recipient.firstName},\n\n${strippedBody}${statsPlain}${quotePlain}\n\n${link}\n\n${signOff.plain}`
 
     const html = `
 <!DOCTYPE html>
 <html lang="de">
 <body style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1a1a1a">
   <p style="margin:0 0 8px">Hey ${recipient.firstName},</p>
-  <p style="white-space:pre-line;margin:0 0 24px;line-height:1.6">${bodyHtml}</p>
+  <p style="white-space:pre-line;margin:0 0 16px;line-height:1.6">${bodyHtml}</p>
+  <p style="margin:0 0 24px;font-size:14px;color:#444;word-break:break-all">${link}</p>
   ${statsHtml}
   ${quoteHtml}
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
