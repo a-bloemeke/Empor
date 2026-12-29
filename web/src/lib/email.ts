@@ -160,8 +160,6 @@ export async function sendStatusUpdateEmail(
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
-  const link = `${appUrl}/sessions/${session.id}`
   const dateStr = format(session.date, "EEEE, d. MMMM yyyy", { locale: de })
 
   const signOff = await getOrganizerSignOff()
@@ -237,13 +235,13 @@ export async function sendStatusUpdateEmail(
   ${statusBadgeHtml}
   ${deltaHtml}
   ${tablesHtml}
-  <p style="margin:0 0 24px;font-size:14px">${link}</p>
+  <p style="margin:0 0 24px;font-size:14px">https://empor-lichtenberg.de</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   ${signOff.html}
 </body>
 </html>`
 
-    const fullPlain = `Hey ${recipient.firstName},\n\n${plainTextBody}\n\n${statusPlain}\n\n${link}\n\n${signOff.plain}`
+    const fullPlain = `Hey ${recipient.firstName},\n\n${plainTextBody}\n\n${statusPlain}\n\nhttps://empor-lichtenberg.de\n\n${signOff.plain}`
 
     await transporter.sendMail({ from, to: recipient.email, subject: personalSubject, text: fullPlain, html })
   }
@@ -306,10 +304,8 @@ export async function notifyOrganizersCancellation(
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
 
   const dateStr = format(session.date, "EEEE, d. MMMM yyyy", { locale: de })
-  const link = `${appUrl}/sessions/${session.id}`
   const name = `${player.firstName} ${player.lastName}`
 
   const subject = wasRegistered
@@ -317,8 +313,8 @@ export async function notifyOrganizersCancellation(
     : `Abgesagt (nie angemeldet): ${name} – ${dateStr}`
 
   const bodyText = wasRegistered
-    ? `${name} hat sich vom Spieltag am ${dateStr} abgemeldet.\n\nDer Spieler war zuvor angemeldet.\n\n${link}`
-    : `${name} hat für den Spieltag am ${dateStr} abgesagt, ohne vorher angemeldet zu sein.\n\n${link}`
+    ? `${name} hat sich vom Spieltag am ${dateStr} abgemeldet.\n\nDer Spieler war zuvor angemeldet.\n\nhttps://empor-lichtenberg.de`
+    : `${name} hat für den Spieltag am ${dateStr} abgesagt, ohne vorher angemeldet zu sein.\n\nhttps://empor-lichtenberg.de`
 
   const bodyHtml = wasRegistered
     ? `<p style="margin:0 0 16px"><strong>${name}</strong> hat sich vom Spieltag am <strong>${dateStr}</strong> <span style="color:#991b1b">abgemeldet</span>.</p>
@@ -329,7 +325,7 @@ export async function notifyOrganizersCancellation(
 <html lang="de">
 <body style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1a1a1a">
   ${bodyHtml}
-  <p style="margin:0 0 24px;font-size:14px">${link}</p>
+  <p style="margin:0 0 24px;font-size:14px">https://empor-lichtenberg.de</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   <p style="margin:0;color:#888;font-size:12px">Empor Lichtenberg</p>
 </body>
@@ -421,19 +417,17 @@ export async function notifyOrganizersSessionRegistration(
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
 
   const dateStr = format(session.date, "EEEE, d. MMMM yyyy", { locale: de })
-  const link = `${appUrl}/sessions/${session.id}`
 
   const subject = `Anmeldung: ${player.firstName} ${player.lastName} – ${dateStr}`
-  const text = `${player.firstName} ${player.lastName} hat sich für den Spieltag am ${dateStr} angemeldet.\n\n${link}`
+  const text = `${player.firstName} ${player.lastName} hat sich für den Spieltag am ${dateStr} angemeldet.\n\nhttps://empor-lichtenberg.de`
   const html = `
 <!DOCTYPE html>
 <html lang="de">
 <body style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1a1a1a">
   <p style="margin:0 0 16px"><strong>${player.firstName} ${player.lastName}</strong> hat sich für den Spieltag am <strong>${dateStr}</strong> angemeldet.</p>
-  <p style="margin:0 0 24px;font-size:14px">${link}</p>
+  <p style="margin:0 0 24px;font-size:14px">https://empor-lichtenberg.de</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   <p style="margin:0;color:#888;font-size:12px">Empor Lichtenberg</p>
 </body>
@@ -589,8 +583,6 @@ export async function sendEventStatusEmail(
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
-  const link = `${appUrl}/events/${event.id}`
 
   const rowStyle = "padding:6px 12px;border-bottom:1px solid #e5e5e5;font-size:14px"
   const headerStyle = "padding:6px 12px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#fff"
@@ -663,7 +655,7 @@ export async function sendEventStatusEmail(
   ${dateSectionHtml}
   ${questionSectionsHtml}
   ${declineHtml}
-  <p style="margin:0 0 24px;font-size:14px">${link}</p>
+  <p style="margin:0 0 24px;font-size:14px">https://empor-lichtenberg.de</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   ${signOff.html}
 </body>
@@ -690,7 +682,7 @@ export async function sendEventStatusEmail(
     dateLines && `Terminfindung:\n${dateLines}`,
     questionLines,
     declineLines,
-    link,
+    "https://empor-lichtenberg.de",
   ].filter(Boolean).join("\n\n")
 
   const transporter = createTransport()
