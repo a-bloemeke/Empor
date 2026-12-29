@@ -7,6 +7,7 @@ import { ChevronLeftIcon, Trash2Icon, PencilIcon, PlusIcon, XIcon } from "lucide
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { addPhoto, deletePhoto, updateCaption } from "../actions"
+import { useTranslations } from "next-intl"
 
 type Photo = {
   id: string
@@ -36,6 +37,7 @@ export function AlbumClient({
   isOrganizer: boolean
   isLoggedIn: boolean
 }) {
+  const t = useTranslations("gallery")
   const [photos, setPhotos] = useState(initial.photos)
   const [lightbox, setLightbox] = useState<Photo | null>(null)
   const [editingCaption, setEditingCaption] = useState<string | null>(null)
@@ -49,8 +51,8 @@ export function AlbumClient({
       setUploading(true)
       let uploaded = 0
       for (const file of Array.from(files)) {
-        if (!file.type.startsWith("image/")) { toast.error(`${file.name}: Nur Bilder erlaubt`); continue }
-        if (file.size > 20 * 1024 * 1024) { toast.error(`${file.name}: Datei zu groß (max 20 MB)`); continue }
+        if (!file.type.startsWith("image/")) { toast.error(t("onlyImages", { filename: file.name })); continue }
+        if (file.size > 20 * 1024 * 1024) { toast.error(t("fileTooLarge", { filename: file.name })); continue }
         try {
           const buf = await file.arrayBuffer()
           const res = await fetch("/api/upload-photo", {
@@ -58,18 +60,18 @@ export function AlbumClient({
             headers: { "content-type": file.type },
             body: buf,
           })
-          if (!res.ok) { const e = await res.json(); toast.error(e.error ?? "Upload fehlgeschlagen"); continue }
+          if (!res.ok) { const e = await res.json(); toast.error(e.error ?? t("uploadFailed", { filename: file.name })); continue }
           const { url } = await res.json()
           const result = await addPhoto(initial.id, url)
           if ("error" in result) { toast.error(result.error); continue }
           uploaded++
         } catch {
-          toast.error(`${file.name}: Upload fehlgeschlagen`)
+          toast.error(t("uploadFailed", { filename: file.name }))
         }
       }
       setUploading(false)
       if (uploaded > 0) {
-        toast.success(`${uploaded} Foto${uploaded > 1 ? "s" : ""} hochgeladen`)
+        toast.success(t("uploadedCount", { count: uploaded }))
         window.location.reload()
       }
     },
@@ -81,7 +83,7 @@ export function AlbumClient({
     if ("error" in res) { toast.error(res.error); return }
     setPhotos((prev) => prev.filter((p) => p.id !== photoId))
     if (lightbox?.id === photoId) setLightbox(null)
-    toast.success("Foto gelöscht")
+    toast.success(t("photoDeleted"))
   }
 
   async function handleSaveCaption(photoId: string) {
@@ -90,7 +92,7 @@ export function AlbumClient({
     setPhotos((prev) => prev.map((p) => p.id === photoId ? { ...p, caption: captionDraft || null } : p))
     if (lightbox?.id === photoId) setLightbox((prev) => prev ? { ...prev, caption: captionDraft || null } : prev)
     setEditingCaption(null)
-    toast.success("Beschriftung gespeichert")
+    toast.success(t("captionSaved"))
   }
 
   const canEdit = (photo: Photo) => isOrganizer || photo.uploadedById === currentUserId
@@ -101,13 +103,13 @@ export function AlbumClient({
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
           <Link href="/gallery" className="mb-2 flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-            <ChevronLeftIcon className="size-4" /> Galerie
+            <ChevronLeftIcon className="size-4" /> {t("back")}
           </Link>
           <h1 className="text-2xl font-bold">{initial.title}</h1>
           {initial.description && <p className="mt-1 text-muted-foreground">{initial.description}</p>}
           {initial.event && (
             <p className="mt-1 text-sm text-muted-foreground">
-              Verknüpft mit: <Link href={`/events/${initial.event.id}`} className="underline underline-offset-4">{initial.event.title}</Link>
+              {t("linkedTo")} <Link href={`/events/${initial.event.id}`} className="underline underline-offset-4">{initial.event.title}</Link>
             </p>
           )}
         </div>
@@ -123,7 +125,7 @@ export function AlbumClient({
             />
             <Button onClick={() => fileInputRef.current?.click()} disabled={uploading} size="sm">
               <PlusIcon className="mr-1.5 size-4" />
-              {uploading ? "Wird hochgeladen…" : "Fotos hinzufügen"}
+              {uploading ? t("uploading") : t("addPhotosBtn")}
             </Button>
           </>
         )}
@@ -131,7 +133,7 @@ export function AlbumClient({
 
       {/* Grid */}
       {photos.length === 0 ? (
-        <div className="py-16 text-center text-muted-foreground">Noch keine Fotos in diesem Album.</div>
+        <div className="py-16 text-center text-muted-foreground">{t("noPhotosInAlbum")}</div>
       ) : (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
           {photos.map((photo) => (
@@ -182,16 +184,16 @@ export function AlbumClient({
                   value={captionDraft}
                   onChange={(e) => setCaptionDraft(e.target.value)}
                   className="h-8 bg-white/10 text-white placeholder:text-white/40"
-                  placeholder="Beschriftung…"
+                  placeholder={t("captionPlaceholder")}
                   autoFocus
                   onKeyDown={(e) => { if (e.key === "Enter") handleSaveCaption(lightbox.id); if (e.key === "Escape") setEditingCaption(null) }}
                 />
-                <Button size="sm" onClick={() => handleSaveCaption(lightbox.id)}>Speichern</Button>
-                <Button size="sm" variant="ghost" className="text-white" onClick={() => setEditingCaption(null)}>Abbrechen</Button>
+                <Button size="sm" onClick={() => handleSaveCaption(lightbox.id)}>{t("save")}</Button>
+                <Button size="sm" variant="ghost" className="text-white" onClick={() => setEditingCaption(null)}>{t("cancel")}</Button>
               </div>
             ) : (
               <div className="mt-1 flex items-center gap-2">
-                <span className="text-sm text-white">{lightbox.caption ?? <span className="text-white/40">Keine Beschriftung</span>}</span>
+                <span className="text-sm text-white">{lightbox.caption ?? <span className="text-white/40">{t("noCaption")}</span>}</span>
                 {canEdit(lightbox) && (
                   <button
                     className="text-white/60 hover:text-white"
