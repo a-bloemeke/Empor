@@ -49,9 +49,7 @@ function stripLegacySignOff(body: string): string {
 }
 
 export function buildDefaultInvitation(session: { id: string; date: Date }): { subject: string; body: string } {
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
   const dateStr = format(session.date, "EEEE, d. MMMM yyyy", { locale: de })
-  const link = `${appUrl}/sessions/${session.id}`
 
   const subject = `📅 Neuer Spieltag – ${dateStr} · 20:00 Uhr`
   const body = `Ein neuer Spieltag wurde angelegt. Wenn du kommen kannst / willst, dann registriere dich auf unserer Webseite.
@@ -59,7 +57,7 @@ export function buildDefaultInvitation(session: { id: string; date: Date }): { s
 Datum: ${dateStr}
 Uhrzeit: 20:00 Uhr
 
-${link}`
+https://empor-lichtenberg.de`
 
   return { subject, body }
 }
@@ -93,8 +91,7 @@ export async function sendGameDayInvitation(
     : ""
   const quotePlain = quote?.text ? `\n\n"${quote.text}"\n— ${quote.author}` : ""
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
-  const link = `${appUrl}/sessions/${session.id}`
+  const link = "https://empor-lichtenberg.de"
 
   const transporter = createTransport()
 
