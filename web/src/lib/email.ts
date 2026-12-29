@@ -160,7 +160,7 @@ export async function sendStatusUpdateEmail(
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
   const link = `${appUrl}/sessions/${session.id}`
   const dateStr = format(session.date, "EEEE, d. MMMM yyyy", { locale: de })
 
@@ -237,13 +237,13 @@ export async function sendStatusUpdateEmail(
   ${statusBadgeHtml}
   ${deltaHtml}
   ${tablesHtml}
-  <a href="${link}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">Spieltag ansehen →</a>
+  <p style="margin:0 0 24px;font-size:14px">${link}</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   ${signOff.html}
 </body>
 </html>`
 
-    const fullPlain = `Hey ${recipient.firstName},\n\n${plainTextBody}\n\n${statusPlain}\n\n${signOff.plain}`
+    const fullPlain = `Hey ${recipient.firstName},\n\n${plainTextBody}\n\n${statusPlain}\n\n${link}\n\n${signOff.plain}`
 
     await transporter.sendMail({ from, to: recipient.email, subject: personalSubject, text: fullPlain, html })
   }
@@ -306,7 +306,7 @@ export async function notifyOrganizersCancellation(
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
 
   const dateStr = format(session.date, "EEEE, d. MMMM yyyy", { locale: de })
   const link = `${appUrl}/sessions/${session.id}`
@@ -322,14 +322,14 @@ export async function notifyOrganizersCancellation(
 
   const bodyHtml = wasRegistered
     ? `<p style="margin:0 0 16px"><strong>${name}</strong> hat sich vom Spieltag am <strong>${dateStr}</strong> <span style="color:#991b1b">abgemeldet</span>.</p>
-       <p style="margin:0 0 24px;color:#555">Der Spieler war zuvor angemeldet.</p>`
+       <p style="margin:0 0 16px;color:#555">Der Spieler war zuvor angemeldet.</p>`
     : `<p style="margin:0 0 16px"><strong>${name}</strong> hat für den Spieltag am <strong>${dateStr}</strong> abgesagt, <span style="color:#92400e">ohne vorher angemeldet zu sein</span>.</p>`
 
   const html = `<!DOCTYPE html>
 <html lang="de">
 <body style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1a1a1a">
   ${bodyHtml}
-  <a href="${link}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">Spieltag ansehen →</a>
+  <p style="margin:0 0 24px;font-size:14px">${link}</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   <p style="margin:0;color:#888;font-size:12px">Empor Lichtenberg</p>
 </body>
@@ -350,7 +350,7 @@ export async function notifyOrganizersNewPlayer(player: { firstName: string; las
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
 
   const subject = `Neue Registrierung – Freischaltung erforderlich: ${player.firstName} ${player.lastName}`
   const text = `Ein neuer Spieler hat sich registriert und wartet auf Freischaltung.\n\nName: ${player.firstName} ${player.lastName}\nE-Mail: ${player.email}\n\nBitte das Konto in der Spielerverwaltung freischalten: ${appUrl}/admin/players`
@@ -364,7 +364,7 @@ export async function notifyOrganizersNewPlayer(player: { firstName: string; las
     <tr><td style="padding:4px 16px 4px 0;color:#555">E-Mail</td><td>${player.email}</td></tr>
   </table>
   <p style="margin:0 0 16px;color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:6px;padding:10px 14px;font-size:13px">⏳ Das Konto ist noch nicht aktiv. Der Spieler kann sich erst anmelden, nachdem du es freigeschaltet hast.</p>
-  <a href="${appUrl}/admin/players" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">Konto freischalten →</a>
+  <p style="margin:0 0 24px;font-size:14px">${appUrl}/admin/players</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   <p style="margin:0;color:#888;font-size:12px">Empor Lichtenberg</p>
 </body>
@@ -383,7 +383,7 @@ export async function sendRsvpConfirmation(
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
 
   const dateStr = format(session.date, "EEEE, d. MMMM yyyy", { locale: de })
   const scheduleLink = `${appUrl}/schedule`
@@ -396,8 +396,8 @@ export async function sendRsvpConfirmation(
 <body style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1a1a1a">
   <p style="margin:0 0 8px">Hey ${player.firstName},</p>
   <p style="margin:0 0 16px">deine Anmeldung für den Spieltag am <strong>${dateStr}</strong> um <strong>20:00 Uhr</strong> wurde bestätigt. ✅</p>
-  <a href="${scheduleLink}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">Spielplan ansehen →</a>
-  <p style="margin:24px 0 0;color:#555;font-size:13px">Um abzusagen, öffne den Spielplan und klicke auf "Absagen" neben dem Spieltag.</p>
+  <p style="margin:0 0 16px;font-size:14px">${scheduleLink}</p>
+  <p style="margin:0 0 0;color:#555;font-size:13px">Um abzusagen, öffne den Spielplan und klicke auf "Absagen" neben dem Spieltag.</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   ${signOff.html}
 </body>
@@ -421,7 +421,7 @@ export async function notifyOrganizersSessionRegistration(
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
 
   const dateStr = format(session.date, "EEEE, d. MMMM yyyy", { locale: de })
   const link = `${appUrl}/sessions/${session.id}`
@@ -433,7 +433,7 @@ export async function notifyOrganizersSessionRegistration(
 <html lang="de">
 <body style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1a1a1a">
   <p style="margin:0 0 16px"><strong>${player.firstName} ${player.lastName}</strong> hat sich für den Spieltag am <strong>${dateStr}</strong> angemeldet.</p>
-  <a href="${link}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">Spieltag ansehen →</a>
+  <p style="margin:0 0 24px;font-size:14px">${link}</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   <p style="margin:0;color:#888;font-size:12px">Empor Lichtenberg</p>
 </body>
@@ -449,7 +449,7 @@ export async function sendWelcomeEmail(player: { email: string; firstName: strin
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
   const loginLink = `${appUrl}/login`
 
   const subject = `Willkommen bei Empor! 🎉`
@@ -460,7 +460,7 @@ export async function sendWelcomeEmail(player: { email: string; firstName: strin
 <body style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1a1a1a">
   <p style="margin:0 0 8px">Hey ${player.firstName},</p>
   <p style="margin:0 0 16px">dein Konto bei <strong>Empor Lichtenberg</strong> ist jetzt aktiv. Du kannst dich ab sofort einloggen und deine Anmeldungen selbst verwalten.</p>
-  <a href="${loginLink}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">Jetzt einloggen →</a>
+  <p style="margin:0 0 24px;font-size:14px">${loginLink}</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   ${signOff.html}
 </body>
@@ -480,7 +480,7 @@ export async function sendWaitlistConfirmation(
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
   const dateStr = format(session.date, "EEEE, d. MMMM yyyy", { locale: de })
   const scheduleLink = `${appUrl}/schedule`
 
@@ -492,7 +492,7 @@ export async function sendWaitlistConfirmation(
 <body style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1a1a1a">
   <p style="margin:0 0 8px">Hey ${player.firstName},</p>
   <p style="margin:0 0 16px">der Spieltag am <strong>${dateStr}</strong> ist bereits voll. Du stehst jetzt auf der <strong>Warteliste</strong> und wirst automatisch angemeldet, sobald ein Platz frei wird.</p>
-  <a href="${scheduleLink}" style="display:inline-block;background:#1e40af;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">Spielplan ansehen →</a>
+  <p style="margin:0 0 24px;font-size:14px">${scheduleLink}</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   ${signOff.html}
 </body>
@@ -511,7 +511,7 @@ export async function sendWaitlistPromotion(
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
   const dateStr = format(session.date, "EEEE, d. MMMM yyyy", { locale: de })
   const scheduleLink = `${appUrl}/schedule`
 
@@ -523,7 +523,7 @@ export async function sendWaitlistPromotion(
 <body style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1a1a1a">
   <p style="margin:0 0 8px">Hey ${player.firstName},</p>
   <p style="margin:0 0 16px">🎉 Ein Platz ist frei geworden! Du bist jetzt für den Spieltag am <strong>${dateStr}</strong> angemeldet.</p>
-  <a href="${scheduleLink}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">Spielplan ansehen →</a>
+  <p style="margin:0 0 24px;font-size:14px">${scheduleLink}</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   ${signOff.html}
 </body>
@@ -543,7 +543,7 @@ export async function sendHallClosureConflictEmail(
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
 
   const startStr = format(closure.startDate, "d. MMMM yyyy", { locale: de })
   const endStr = format(closure.endDate, "d. MMMM yyyy", { locale: de })
@@ -589,7 +589,7 @@ export async function sendEventStatusEmail(
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
   const link = `${appUrl}/events/${event.id}`
 
   const rowStyle = "padding:6px 12px;border-bottom:1px solid #e5e5e5;font-size:14px"
@@ -663,7 +663,7 @@ export async function sendEventStatusEmail(
   ${dateSectionHtml}
   ${questionSectionsHtml}
   ${declineHtml}
-  <a href="${link}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">Umfrage ansehen →</a>
+  <p style="margin:0 0 24px;font-size:14px">${link}</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   ${signOff.html}
 </body>
@@ -748,7 +748,7 @@ export async function sendMembershipInvitationEmail(
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
   const signOff = await getOrganizerSignOff()
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
   const link = `${appUrl}/membership`
   const amountFormatted = campaign.amount.toLocaleString("de-DE", { style: "currency", currency: "EUR" })
   const paymentDetailsHtml = buildMembershipPaymentDetailsHtml(campaign)
@@ -768,7 +768,7 @@ export async function sendMembershipInvitationEmail(
   <p style="margin:0 0 16px">der Mitgliedsbeitrag für die Saison <strong>${campaign.year}</strong> beträgt <strong>${amountFormatted}</strong>. Bitte überweise den Betrag an folgende Bankverbindung oder bezahle per PayPal.</p>
   ${paymentDetailsHtml}
   <p style="margin:0 0 16px;font-size:14px;color:#555">Bitte gib uns kurz Rückmeldung, ob du überweist oder ob du kein Interesse an der nächsten Saison hast.</p>
-  <a href="${link}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">Jetzt Rückmeldung geben →</a>
+  <p style="margin:0 0 24px;font-size:14px">${link}</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   ${signOff.html}
 </body>
@@ -792,7 +792,7 @@ export async function sendMembershipReminderEmail(
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
   const signOff = await getOrganizerSignOff()
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
   const link = `${appUrl}/membership`
   const amountFormatted = campaign.amount.toLocaleString("de-DE", { style: "currency", currency: "EUR" })
   const paymentDetailsHtml = buildMembershipPaymentDetailsHtml(campaign)
@@ -811,7 +811,7 @@ export async function sendMembershipReminderEmail(
   <p style="margin:0 0 8px">Hey ${recipient.firstName},</p>
   <p style="margin:0 0 16px">du hast noch keine Rückmeldung zum Mitgliedsbeitrag <strong>${campaign.year}</strong> (${amountFormatted}) gegeben. Bitte teile uns kurz mit, ob du überweist oder ob du kein Interesse an der nächsten Saison hast.</p>
   ${paymentDetailsHtml}
-  <a href="${link}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">Jetzt Rückmeldung geben →</a>
+  <p style="margin:0 0 24px;font-size:14px">${link}</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   ${signOff.html}
 </body>
@@ -837,7 +837,7 @@ export async function sendPasswordResetEmail(to: string, firstName: string, rese
 <body style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1a1a1a">
   <p style="margin:0 0 8px">Hey ${firstName},</p>
   <p style="margin:0 0 16px">du hast eine Passwort-Zurücksetzen-Anfrage gestellt. Klicke auf den folgenden Link, um ein neues Passwort zu setzen. Der Link ist <strong>1 Stunde</strong> gültig.</p>
-  <a href="${resetLink}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">Passwort zurücksetzen →</a>
+  <p style="margin:0 0 16px;font-size:14px;word-break:break-all">${resetLink}</p>
   <p style="margin:24px 0 0;font-size:13px;color:#6b7280">Falls du diese Anfrage nicht gestellt hast, kannst du diese E-Mail ignorieren.</p>
 </body>
 </html>`
