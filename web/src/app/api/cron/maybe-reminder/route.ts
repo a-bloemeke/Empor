@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
 
   const config = await db.appConfig.findUnique({ where: { key: "emailFrom" } })
   const from = config?.value ?? process.env.SMTP_USER!
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
   const dateStr = format(session.date, "EEEE, d. MMMM yyyy", { locale: de })
   const scheduleLink = `${appUrl}/schedule`
 
@@ -62,7 +62,7 @@ export async function GET(req: NextRequest) {
   <p style="margin:0 0 8px">Hey ${firstName},</p>
   <p style="margin:0 0 16px">du hast dich für den Spieltag am <strong>${dateStr}</strong> um <strong>20:00 Uhr</strong> als <strong>„Vielleicht"</strong> eingetragen.</p>
   <p style="margin:0 0 24px">Bitte jetzt verbindlich zu- oder absagen:</p>
-  <a href="${scheduleLink}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">Spielplan ansehen →</a>
+  <p style="margin:0 0 24px;font-size:14px">${scheduleLink}</p>
   <hr style="margin:32px 0;border:none;border-top:1px solid #e5e5e5"/>
   <p style="margin:0;color:#888;font-size:12px">Empor Lichtenberg</p>
 </body>
