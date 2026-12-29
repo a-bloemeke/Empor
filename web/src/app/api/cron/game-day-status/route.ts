@@ -65,8 +65,6 @@ export async function GET(req: NextRequest) {
   const dname = (p: { id: string }) => displayNames.get(p.id) ?? p.id
 
   const dateStr = format(session.date, "EEEE, d. MMMM yyyy", { locale: de })
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
-  const link = `${appUrl}/sessions/${session.id}`
 
   const subject = `${trafficLight} Spieltag ${dateStr} – ${count} von ${MIN_PLAYERS} Spielern`
 
@@ -82,7 +80,7 @@ ${statusText}
 ✅ Zugesagt (${count}):
 ${registeredList}
 ${cancelledList ? `\n❌ Abgesagt (${cancelled.length}):\n${cancelledList}\n` : ""}${noAnswerList ? `\n⏳ Noch keine Antwort (${noAnswer.length}):\n${noAnswerList}\n` : ""}
-${link}`
+https://empor-lichtenberg.de`
 
   // Send to all active players with email notifications enabled
   const registrationStatusById = new Map(session.registrations.map((r) => [r.playerId, r.status]))

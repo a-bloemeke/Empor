@@ -23,7 +23,7 @@ export async function requestPasswordReset(email: string): Promise<{ ok: true } 
     data: { playerId: player.id, token, expiresAt },
   })
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.vercel.app"
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://empor-lichtenberg.de"
   const resetLink = `${appUrl}/reset-password?token=${token}`
 
   await sendPasswordResetEmail(player.email, player.firstName, resetLink)
