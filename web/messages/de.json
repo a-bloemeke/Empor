@@ -522,8 +522,8 @@
       "saving": "Wird gespeichert…",
       "saved": "Einstellungen gespeichert.",
       "approvalsSection": "Anmeldungen",
-      "approvalTitle": "Genehmigungspflicht",
-      "approvalDesc": "Neue Anmeldungen erhalten zuerst den Status \"Ausstehend\" und müssen vom Organisator bestätigt werden.",
+      "approvalTitle": "Neue Konten genehmigen",
+      "approvalDesc": "Neue Spielerkonten müssen vom Organisator manuell freigeschaltet werden, bevor sie sich einloggen können. Wenn deaktiviert, werden Konten bei der Registrierung sofort aktiviert.",
       "approvalEnabled": "Genehmigungspflicht aktiviert.",
       "approvalDisabled": "Genehmigungspflicht deaktiviert."
     }

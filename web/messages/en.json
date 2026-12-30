@@ -522,8 +522,8 @@
       "saving": "Saving…",
       "saved": "Settings saved.",
       "approvalsSection": "Registrations",
-      "approvalTitle": "Require approval",
-      "approvalDesc": "New registrations receive \"Pending\" status first and must be confirmed by the organizer.",
+      "approvalTitle": "Require approval for new accounts",
+      "approvalDesc": "New player accounts require manual activation by an organizer before they can log in. When disabled, accounts are activated immediately upon registration.",
       "approvalEnabled": "Approval required enabled.",
       "approvalDisabled": "Approval required disabled."
     }

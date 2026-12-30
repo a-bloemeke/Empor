@@ -1829,43 +1829,48 @@ export async function toggleBeerAdmin(sessionId: string, playerId: string) {
   revalidate(sessionId)
 }
 
-export async function approveRegistration(sessionId: string, playerId: string) {
+export async function approveRegistration(sessionId: string, playerId: string): Promise<{ error: string } | { ok: true }> {
   const authSession = await auth()
-  if (authSession?.user?.role !== "ORGANIZER") throw new Error("Unauthorized")
+  if (authSession?.user?.role !== "ORGANIZER") return { error: "Unauthorized" }
 
   const reg = await db.sessionRegistration.findUnique({
     where: { sessionId_playerId: { sessionId, playerId } },
   })
-  if (!reg) throw new Error("Anmeldung nicht gefunden.")
-  if (reg.status !== "PENDING") throw new Error("Anmeldung ist nicht ausstehend.")
+  if (!reg) return { error: "Anmeldung nicht gefunden." }
+  if (reg.status !== "PENDING") return { error: "Anmeldung ist nicht ausstehend." }
 
   await db.sessionRegistration.update({
     where: { id: reg.id },
     data: { status: "REGISTERED", registeredAt: new Date() },
   })
 
-  const player = await db.player.findUnique({
-    where: { id: playerId },
-    select: { email: true, firstName: true, emailNotifications: true },
-  })
-  const session = await db.session.findUnique({ where: { id: sessionId } })
-  if (player?.emailNotifications && player.email && session) {
-    const { sendRsvpConfirmation } = await import("@/lib/email")
-    await sendRsvpConfirmation(session, player)
+  try {
+    const player = await db.player.findUnique({
+      where: { id: playerId },
+      select: { email: true, firstName: true, emailNotifications: true },
+    })
+    const session = await db.session.findUnique({ where: { id: sessionId } })
+    if (player?.emailNotifications && player.email && session) {
+      const { sendRsvpConfirmation } = await import("@/lib/email")
+      await sendRsvpConfirmation(session, player)
+    }
+  } catch {
+    // email failure should not block the approval
   }
 
   revalidate(sessionId)
+  return { ok: true }
 }
 
-export async function rejectRegistration(sessionId: string, playerId: string) {
+export async function rejectRegistration(sessionId: string, playerId: string): Promise<{ error: string } | { ok: true }> {
   const authSession = await auth()
-  if (authSession?.user?.role !== "ORGANIZER") throw new Error("Unauthorized")
+  if (authSession?.user?.role !== "ORGANIZER") return { error: "Unauthorized" }
 
   const reg = await db.sessionRegistration.findUnique({
     where: { sessionId_playerId: { sessionId, playerId } },
   })
-  if (!reg) throw new Error("Anmeldung nicht gefunden.")
-  if (reg.status !== "PENDING") throw new Error("Anmeldung ist nicht ausstehend.")
+  if (!reg) return { error: "Anmeldung nicht gefunden." }
+  if (reg.status !== "PENDING") return { error: "Anmeldung ist nicht ausstehend." }
 
   await db.sessionRegistration.update({
     where: { id: reg.id },
@@ -1873,4 +1878,5 @@ export async function rejectRegistration(sessionId: string, playerId: string) {
   })
 
   revalidate(sessionId)
+  return { ok: true }
 }
