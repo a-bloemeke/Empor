@@ -478,6 +478,8 @@ model PhotoAlbum {
   eventId     String?
   createdById String
   createdAt   DateTime @default(now())
+  sortOrder   Int      @default(0)
+  spotlighted Boolean  @default(false)
 
   event     Event?  @relation(fields: [eventId], references: [id], onDelete: SetNull)
   createdBy Player  @relation(fields: [createdById], references: [id])

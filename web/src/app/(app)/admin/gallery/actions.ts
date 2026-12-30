@@ -52,3 +52,37 @@ export async function deleteAlbum(albumId: string): Promise<{ ok: true } | { err
   revalidatePath("/admin/gallery")
   return { ok: true }
 }
+
+export async function moveAlbum(albumId: string, direction: "up" | "down"): Promise<{ ok: true } | { error: string }> {
+  await checkOrganizer()
+  const albums = await db.photoAlbum.findMany({ orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }], select: { id: true, sortOrder: true } })
+  const idx = albums.findIndex((a) => a.id === albumId)
+  if (idx === -1) return { error: "Album nicht gefunden." }
+  const swapIdx = direction === "up" ? idx - 1 : idx + 1
+  if (swapIdx < 0 || swapIdx >= albums.length) return { ok: true }
+
+  const a = albums[idx]
+  const b = albums[swapIdx]
+  if (a.sortOrder === b.sortOrder) {
+    // Assign distinct values based on current positions
+    await db.photoAlbum.update({ where: { id: a.id }, data: { sortOrder: swapIdx } })
+    await db.photoAlbum.update({ where: { id: b.id }, data: { sortOrder: idx } })
+  } else {
+    await db.photoAlbum.update({ where: { id: a.id }, data: { sortOrder: b.sortOrder } })
+    await db.photoAlbum.update({ where: { id: b.id }, data: { sortOrder: a.sortOrder } })
+  }
+  revalidatePath("/gallery")
+  revalidatePath("/admin/gallery")
+  return { ok: true }
+}
+
+export async function setAlbumSpotlight(albumId: string | null): Promise<{ ok: true } | { error: string }> {
+  await checkOrganizer()
+  await db.photoAlbum.updateMany({ data: { spotlighted: false } })
+  if (albumId) {
+    await db.photoAlbum.update({ where: { id: albumId }, data: { spotlighted: true } })
+  }
+  revalidatePath("/gallery")
+  revalidatePath("/admin/gallery")
+  return { ok: true }
+}

@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react"
 import { toast } from "sonner"
-import { PlusIcon, Trash2Icon, PencilIcon, ExternalLinkIcon } from "lucide-react"
+import { PlusIcon, Trash2Icon, PencilIcon, ExternalLinkIcon, ChevronUpIcon, ChevronDownIcon, StarIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -14,7 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { createAlbum, updateAlbum, deleteAlbum } from "./actions"
+import { createAlbum, updateAlbum, deleteAlbum, moveAlbum, setAlbumSpotlight } from "./actions"
 import { useTranslations } from "next-intl"
 
 type Album = {
@@ -25,6 +25,8 @@ type Album = {
   event: { id: string; title: string } | null
   createdByName: string
   createdAt: string
+  sortOrder: number
+  spotlighted: boolean
 }
 type Event = { id: string; title: string }
 
@@ -117,6 +119,34 @@ export function GalleryAdminClient({ albums: initial, events }: { albums: Album[
     })
   }
 
+  function handleMove(albumId: string, direction: "up" | "down") {
+    startTransition(async () => {
+      try {
+        const res = await moveAlbum(albumId, direction)
+        if ("error" in res) { toast.error(res.error); return }
+        setAlbums((prev) => {
+          const arr = [...prev]
+          const idx = arr.findIndex((a) => a.id === albumId)
+          const swapIdx = direction === "up" ? idx - 1 : idx + 1
+          if (swapIdx < 0 || swapIdx >= arr.length) return arr
+          ;[arr[idx], arr[swapIdx]] = [arr[swapIdx], arr[idx]]
+          return arr
+        })
+      } catch (e) { toast.error((e as Error).message) }
+    })
+  }
+
+  function handleSpotlight(albumId: string, currentlySpotlighted: boolean) {
+    startTransition(async () => {
+      try {
+        const res = await setAlbumSpotlight(currentlySpotlighted ? null : albumId)
+        if ("error" in res) { toast.error(res.error); return }
+        setAlbums((prev) => prev.map((a) => ({ ...a, spotlighted: !currentlySpotlighted && a.id === albumId })))
+        toast.success(currentlySpotlighted ? "Spotlight entfernt." : "Album als Spotlight gesetzt.")
+      } catch (e) { toast.error((e as Error).message) }
+    })
+  }
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
       <div className="mb-6 flex items-center justify-between">
@@ -155,7 +185,27 @@ export function GalleryAdminClient({ albums: initial, events }: { albums: Album[
                 {album.description && <p className="mt-0.5 text-sm text-muted-foreground line-clamp-1">{album.description}</p>}
                 <p className="mt-0.5 text-xs text-muted-foreground">{t("createdBy", { name: album.createdByName })}</p>
               </div>
-              <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
+                <div className="flex flex-col">
+                  <button
+                    className="p-0.5 text-muted-foreground hover:text-foreground disabled:opacity-30"
+                    title="Nach oben"
+                    disabled={pending || albums.indexOf(album) === 0}
+                    onClick={() => handleMove(album.id, "up")}
+                  ><ChevronUpIcon className="size-4" /></button>
+                  <button
+                    className="p-0.5 text-muted-foreground hover:text-foreground disabled:opacity-30"
+                    title="Nach unten"
+                    disabled={pending || albums.indexOf(album) === albums.length - 1}
+                    onClick={() => handleMove(album.id, "down")}
+                  ><ChevronDownIcon className="size-4" /></button>
+                </div>
+                <button
+                  className={`p-1.5 rounded hover:bg-muted ${album.spotlighted ? "text-amber-500" : "text-muted-foreground"}`}
+                  title={album.spotlighted ? "Spotlight entfernen" : "Als Spotlight setzen"}
+                  disabled={pending}
+                  onClick={() => handleSpotlight(album.id, album.spotlighted)}
+                ><StarIcon className={`size-4 ${album.spotlighted ? "fill-amber-500" : ""}`} /></button>
                 <Button variant="ghost" size="sm" onClick={() => window.open(`/gallery/${album.id}`, "_blank")}>
                   <ExternalLinkIcon className="size-4" />
                 </Button>
