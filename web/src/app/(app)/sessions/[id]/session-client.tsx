@@ -70,6 +70,7 @@ import {
   convertGuestToPlayer,
   addToWaitingList,
   removeFromWaitingList,
+  setSessionMvp,
   setMaxPlayers,
   removeGuestAndPlayer,
   renameGuest,
@@ -148,6 +149,8 @@ type SessionData = {
   absentPlayers: { id: string; name: string }[]
   comments: Comment[]
   myStatus: string | null
+  mvpPlayerId: string | null
+  mvpPlayerName: string | null
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -283,6 +286,16 @@ function RegistrationPanel({
   const [editingCap, setEditingCap] = useState(false)
   const [capValue, setCapValue] = useState(String(session.maxPlayers ?? 12))
   const [capConflict, setCapConflict] = useState<{ playerId: string; playerName: string } | null>(null)
+
+  function handleSetMvp(playerId: string | null) {
+    startTransition(async () => {
+      try {
+        const res = await setSessionMvp(session.id, playerId)
+        if (res && "error" in res) { toast.error(res.error); return }
+        toast.success(playerId ? "MVP vergeben." : "MVP entfernt.")
+      } catch (e) { toast.error((e as Error).message) }
+    })
+  }
 
   const myStatus = session.myStatus
   const isPlayer = !!currentUserId && !isOrganizer
@@ -758,6 +771,7 @@ function RegistrationPanel({
                       ) : (
                         <span className="flex items-center gap-1">
                           {r.playerName}
+                          {r.playerId === session.mvpPlayerId && <span title="MVP" className="text-amber-500">👑</span>}
                           {r.beerBringer && !isOrganizer && <span title={t("beerBringerLabel")}>🍺</span>}
                           {r.isGuest && <span className="text-xs text-muted-foreground italic">{t("guestLabel")}</span>}
                           {r.isGuest && isOrganizer && (
@@ -775,6 +789,14 @@ function RegistrationPanel({
                         <div className="flex items-center justify-end gap-1">
                           {r.isGuest && (
                             <ConvertGuestDialog playerId={r.playerId} playerName={r.playerName} sessionId={session.id} />
+                          )}
+                          {session.status === "COMPLETED" && (
+                            <button
+                              className={`text-sm ${r.playerId === session.mvpPlayerId ? "opacity-100" : "opacity-25 hover:opacity-70"}`}
+                              title={r.playerId === session.mvpPlayerId ? "MVP entfernen" : "Als MVP vergeben"}
+                              disabled={pending}
+                              onClick={() => handleSetMvp(r.playerId === session.mvpPlayerId ? null : r.playerId)}
+                            >👑</button>
                           )}
                           <button
                             className={`text-sm ${r.beerBringer ? "opacity-100" : "opacity-30 hover:opacity-70"}`}

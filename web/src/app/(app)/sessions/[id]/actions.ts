@@ -1880,3 +1880,20 @@ export async function rejectRegistration(sessionId: string, playerId: string): P
   revalidate(sessionId)
   return { ok: true }
 }
+
+export async function setSessionMvp(sessionId: string, playerId: string | null): Promise<{ error: string } | { ok: true }> {
+  const authSession = await auth()
+  if (authSession?.user?.role !== "ORGANIZER") return { error: "Unauthorized" }
+
+  const session = await db.session.findUnique({ where: { id: sessionId } })
+  if (!session) return { error: "Session nicht gefunden." }
+  if (session.status !== "COMPLETED") return { error: "MVP kann nur für abgeschlossene Spieltage vergeben werden." }
+
+  await db.session.update({
+    where: { id: sessionId },
+    data: { mvpPlayerId: playerId },
+  })
+
+  revalidate(sessionId)
+  return { ok: true }
+}

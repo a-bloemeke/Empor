@@ -176,7 +176,8 @@ export const SessionScalarFieldEnum = {
   organizerId: 'organizerId',
   lastStatusEmailSentAt: 'lastStatusEmailSentAt',
   subjectPrefix: 'subjectPrefix',
-  maxPlayers: 'maxPlayers'
+  maxPlayers: 'maxPlayers',
+  mvpPlayerId: 'mvpPlayerId'
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
