@@ -12,6 +12,7 @@ type Album = {
   coverUrl: string | null
   event: { id: string; title: string } | null
   createdAt: string
+  spotlighted: boolean
 }
 
 export function GalleryClient({
@@ -24,6 +25,8 @@ export function GalleryClient({
   isOrganizer: boolean
 }) {
   const t = useTranslations("gallery")
+  const spotlight = albums.find((a) => a.spotlighted) ?? null
+  const grid = albums.filter((a) => !a.spotlighted)
   if (albums.length === 0) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-16 text-center">
@@ -62,7 +65,34 @@ export function GalleryClient({
         </div>
       </div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-        {albums.map((album) => (
+        {spotlight && (
+          <Link
+            key={spotlight.id}
+            href={`/gallery/${spotlight.id}`}
+            className="group col-span-2 sm:col-span-3 md:col-span-4 overflow-hidden rounded-xl border-2 border-amber-400 bg-card shadow-md transition-shadow hover:shadow-lg"
+          >
+            <div className="relative aspect-[3/1] overflow-hidden bg-muted">
+              {spotlight.coverUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={spotlight.coverUrl} alt={spotlight.title} className="size-full object-cover transition-transform group-hover:scale-105" />
+              ) : (
+                <div className="flex size-full items-center justify-center text-muted-foreground/40">
+                  <ImageIcon className="size-16" />
+                </div>
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              <div className="absolute bottom-0 left-0 p-4 text-white">
+                <span className="mb-1 inline-block text-xs font-semibold uppercase tracking-wide text-amber-300">★ Spotlight</span>
+                <p className="text-xl font-bold leading-tight">{spotlight.title}</p>
+                {spotlight.description && <p className="mt-0.5 text-sm opacity-80 line-clamp-1">{spotlight.description}</p>}
+                <p className="mt-1 text-xs opacity-70">
+                  {spotlight.photoCount === 0 ? t("noPhotos") : t("photoCount", { count: spotlight.photoCount })}
+                </p>
+              </div>
+            </div>
+          </Link>
+        )}
+        {grid.map((album) => (
           <Link
             key={album.id}
             href={`/gallery/${album.id}`}

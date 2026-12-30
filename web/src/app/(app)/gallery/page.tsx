@@ -8,7 +8,7 @@ export default async function GalleryPage() {
   const session = await auth()
 
   const albums = await db.photoAlbum.findMany({
-    orderBy: { createdAt: "desc" },
+    orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
     include: {
       _count: { select: { photos: true } },
       photos: { orderBy: { createdAt: "asc" }, take: 1, select: { url: true } },
@@ -24,6 +24,7 @@ export default async function GalleryPage() {
     coverUrl: a.photos[0]?.url ?? null,
     event: a.event ? { id: a.event.id, title: a.event.title } : null,
     createdAt: a.createdAt.toISOString(),
+    spotlighted: a.spotlighted,
   }))
 
   return (

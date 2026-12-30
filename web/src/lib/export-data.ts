@@ -203,6 +203,8 @@ export type ExportPhotoAlbum = {
   description: string | null
   eventTitle: string | null
   createdAt: string
+  sortOrder: number
+  spotlighted: boolean
   photos: ExportPhoto[]
 }
 
@@ -516,6 +518,8 @@ export async function buildExport(seasonId?: string): Promise<ExportBundle> {
     description: a.description,
     eventTitle: a.event?.title ?? null,
     createdAt: a.createdAt.toISOString(),
+    sortOrder: a.sortOrder,
+    spotlighted: a.spotlighted,
     photos: a.photos.map((p) => ({
       url: p.url,
       caption: p.caption,
@@ -892,7 +896,7 @@ export async function importBundle(data: ExportBundle, mode: "replace" | "merge"
             ? (await db.event.findFirst({ where: { title: a.eventTitle }, select: { id: true } }))?.id ?? null
             : null
           const album = await db.photoAlbum.create({
-            data: { title: a.title, description: a.description, eventId, createdById: fallbackPlayerId, createdAt: new Date(a.createdAt) },
+            data: { title: a.title, description: a.description, eventId, createdById: fallbackPlayerId, createdAt: new Date(a.createdAt), sortOrder: a.sortOrder ?? 0, spotlighted: a.spotlighted ?? false },
           })
           const photoData = a.photos.map((p) => ({
             albumId: album.id,
