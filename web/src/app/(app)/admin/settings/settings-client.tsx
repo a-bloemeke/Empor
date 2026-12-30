@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { saveEmailFrom, saveRequireApproval, recomputeBeerStats, recomputeResponseStats, saveBanners } from "./actions"
+import { saveEmailFrom, saveRequireApproval, recomputeBeerStats, recomputeResponseStats, saveBanners, recomputeMvpStats } from "./actions"
 import { toast } from "sonner"
 import { useTranslations } from "next-intl"
 
@@ -178,6 +178,33 @@ export function SettingsClient({ emailFrom, requireApproval, banners: initialBan
           </div>
         </CardContent>
       </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">👑 MVP-Statistiken</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-sm font-medium">MVP-Daten neu berechnen</p>
+              <p className="text-xs text-muted-foreground mt-0.5">Berechnet den MVP (höchste Tore + Vorlagen) für alle abgeschlossenen Spieltage ohne MVP-Eintrag nach.</p>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={pending}
+              onClick={() => startTransition(async () => {
+                try {
+                  await recomputeMvpStats()
+                  toast.success("MVP-Daten neu berechnet.")
+                } catch (e) { toast.error((e as Error).message) }
+              })}
+            >
+              {pending ? "Berechne..." : "Neu berechnen"}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
       <Card>
         <CardHeader>
           <CardTitle className="text-base">📢 Laufband-Nachrichten</CardTitle>

@@ -3,7 +3,7 @@
 import { auth } from "@/auth"
 import { db } from "@/lib/db"
 import { revalidatePath } from "next/cache"
-import { rebuildAllBeerStats, rebuildAllResponseStats } from "@/lib/stats"
+import { rebuildAllBeerStats, rebuildAllResponseStats, backfillAllMvpStats } from "@/lib/stats"
 
 export async function saveEmailFrom(email: string) {
   const session = await auth()
@@ -59,4 +59,11 @@ export async function saveBanners(banners: { id: string; message: string }[]) {
   })
 
   revalidatePath("/", "layout")
+}
+
+export async function recomputeMvpStats() {
+  const session = await auth()
+  if (session?.user?.role !== "ORGANIZER") throw new Error("Unauthorized")
+  await backfillAllMvpStats()
+  revalidatePath("/leaderboard")
 }
