@@ -287,6 +287,7 @@ export type PlayerWhereInput = {
   eventResponses?: Prisma.EventResponseListRelationFilter
   createdAlbums?: Prisma.PhotoAlbumListRelationFilter
   uploadedPhotos?: Prisma.PhotoListRelationFilter
+  mvpSessions?: Prisma.SessionListRelationFilter
 }
 
 export type PlayerOrderByWithRelationInput = {
@@ -323,6 +324,7 @@ export type PlayerOrderByWithRelationInput = {
   eventResponses?: Prisma.EventResponseOrderByRelationAggregateInput
   createdAlbums?: Prisma.PhotoAlbumOrderByRelationAggregateInput
   uploadedPhotos?: Prisma.PhotoOrderByRelationAggregateInput
+  mvpSessions?: Prisma.SessionOrderByRelationAggregateInput
 }
 
 export type PlayerWhereUniqueInput = Prisma.AtLeast<{
@@ -362,6 +364,7 @@ export type PlayerWhereUniqueInput = Prisma.AtLeast<{
   eventResponses?: Prisma.EventResponseListRelationFilter
   createdAlbums?: Prisma.PhotoAlbumListRelationFilter
   uploadedPhotos?: Prisma.PhotoListRelationFilter
+  mvpSessions?: Prisma.SessionListRelationFilter
 }, "id" | "email">
 
 export type PlayerOrderByWithAggregationInput = {
@@ -442,6 +445,7 @@ export type PlayerCreateInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateInput = {
@@ -478,6 +482,7 @@ export type PlayerUncheckedCreateInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUpdateInput = {
@@ -514,6 +519,7 @@ export type PlayerUpdateInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateInput = {
@@ -550,6 +556,7 @@ export type PlayerUncheckedUpdateInput = {
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerCreateManyInput = {
@@ -722,12 +729,28 @@ export type PlayerCreateNestedOneWithoutOrganizedSessionsInput = {
   connect?: Prisma.PlayerWhereUniqueInput
 }
 
+export type PlayerCreateNestedOneWithoutMvpSessionsInput = {
+  create?: Prisma.XOR<Prisma.PlayerCreateWithoutMvpSessionsInput, Prisma.PlayerUncheckedCreateWithoutMvpSessionsInput>
+  connectOrCreate?: Prisma.PlayerCreateOrConnectWithoutMvpSessionsInput
+  connect?: Prisma.PlayerWhereUniqueInput
+}
+
 export type PlayerUpdateOneRequiredWithoutOrganizedSessionsNestedInput = {
   create?: Prisma.XOR<Prisma.PlayerCreateWithoutOrganizedSessionsInput, Prisma.PlayerUncheckedCreateWithoutOrganizedSessionsInput>
   connectOrCreate?: Prisma.PlayerCreateOrConnectWithoutOrganizedSessionsInput
   upsert?: Prisma.PlayerUpsertWithoutOrganizedSessionsInput
   connect?: Prisma.PlayerWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.PlayerUpdateToOneWithWhereWithoutOrganizedSessionsInput, Prisma.PlayerUpdateWithoutOrganizedSessionsInput>, Prisma.PlayerUncheckedUpdateWithoutOrganizedSessionsInput>
+}
+
+export type PlayerUpdateOneWithoutMvpSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.PlayerCreateWithoutMvpSessionsInput, Prisma.PlayerUncheckedCreateWithoutMvpSessionsInput>
+  connectOrCreate?: Prisma.PlayerCreateOrConnectWithoutMvpSessionsInput
+  upsert?: Prisma.PlayerUpsertWithoutMvpSessionsInput
+  disconnect?: Prisma.PlayerWhereInput | boolean
+  delete?: Prisma.PlayerWhereInput | boolean
+  connect?: Prisma.PlayerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PlayerUpdateToOneWithWhereWithoutMvpSessionsInput, Prisma.PlayerUpdateWithoutMvpSessionsInput>, Prisma.PlayerUncheckedUpdateWithoutMvpSessionsInput>
 }
 
 export type PlayerCreateNestedOneWithoutRegistrationsInput = {
@@ -961,6 +984,7 @@ export type PlayerCreateWithoutAccountsInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutAccountsInput = {
@@ -996,6 +1020,7 @@ export type PlayerUncheckedCreateWithoutAccountsInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutAccountsInput = {
@@ -1047,6 +1072,7 @@ export type PlayerUpdateWithoutAccountsInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutAccountsInput = {
@@ -1082,6 +1108,7 @@ export type PlayerUncheckedUpdateWithoutAccountsInput = {
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerCreateWithoutAuthSessionsInput = {
@@ -1117,6 +1144,7 @@ export type PlayerCreateWithoutAuthSessionsInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutAuthSessionsInput = {
@@ -1152,6 +1180,7 @@ export type PlayerUncheckedCreateWithoutAuthSessionsInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutAuthSessionsInput = {
@@ -1203,6 +1232,7 @@ export type PlayerUpdateWithoutAuthSessionsInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutAuthSessionsInput = {
@@ -1238,6 +1268,7 @@ export type PlayerUncheckedUpdateWithoutAuthSessionsInput = {
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerCreateWithoutOrganizedSessionsInput = {
@@ -1273,6 +1304,7 @@ export type PlayerCreateWithoutOrganizedSessionsInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutOrganizedSessionsInput = {
@@ -1308,11 +1340,89 @@ export type PlayerUncheckedCreateWithoutOrganizedSessionsInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutOrganizedSessionsInput = {
   where: Prisma.PlayerWhereUniqueInput
   create: Prisma.XOR<Prisma.PlayerCreateWithoutOrganizedSessionsInput, Prisma.PlayerUncheckedCreateWithoutOrganizedSessionsInput>
+}
+
+export type PlayerCreateWithoutMvpSessionsInput = {
+  id?: string
+  email: string
+  emailVerified?: Date | string | null
+  passwordHash?: string | null
+  firstName?: string
+  lastName?: string
+  nickname?: string | null
+  dateOfBirth?: Date | string | null
+  addressStreet?: string | null
+  addressCity?: string | null
+  addressPostalCode?: string | null
+  avatarUrl?: string | null
+  role?: $Enums.Role
+  emailNotifications?: boolean
+  active?: boolean
+  createdAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutPlayerInput
+  registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutPlayerInput
+  teamPlayers?: Prisma.TeamPlayerCreateNestedManyWithoutPlayerInput
+  organizedSessions?: Prisma.SessionCreateNestedManyWithoutOrganizerInput
+  goalsScored?: Prisma.GoalCreateNestedManyWithoutScoredByInput
+  goalsAssisted?: Prisma.GoalCreateNestedManyWithoutAssistedByInput
+  membershipFees?: Prisma.MembershipFeeCreateNestedManyWithoutPlayerInput
+  feeRecordings?: Prisma.MembershipFeeCreateNestedManyWithoutRecordedByInput
+  statsPerSeason?: Prisma.PlayerStatsCreateNestedManyWithoutPlayerInput
+  statsLifetime?: Prisma.PlayerStatsLifetimeCreateNestedOneWithoutPlayerInput
+  absences?: Prisma.PlayerAbsenceCreateNestedManyWithoutPlayerInput
+  comments?: Prisma.SessionCommentCreateNestedManyWithoutPlayerInput
+  eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
+  createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
+  uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+}
+
+export type PlayerUncheckedCreateWithoutMvpSessionsInput = {
+  id?: string
+  email: string
+  emailVerified?: Date | string | null
+  passwordHash?: string | null
+  firstName?: string
+  lastName?: string
+  nickname?: string | null
+  dateOfBirth?: Date | string | null
+  addressStreet?: string | null
+  addressCity?: string | null
+  addressPostalCode?: string | null
+  avatarUrl?: string | null
+  role?: $Enums.Role
+  emailNotifications?: boolean
+  active?: boolean
+  createdAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutPlayerInput
+  registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutPlayerInput
+  teamPlayers?: Prisma.TeamPlayerUncheckedCreateNestedManyWithoutPlayerInput
+  organizedSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutOrganizerInput
+  goalsScored?: Prisma.GoalUncheckedCreateNestedManyWithoutScoredByInput
+  goalsAssisted?: Prisma.GoalUncheckedCreateNestedManyWithoutAssistedByInput
+  membershipFees?: Prisma.MembershipFeeUncheckedCreateNestedManyWithoutPlayerInput
+  feeRecordings?: Prisma.MembershipFeeUncheckedCreateNestedManyWithoutRecordedByInput
+  statsPerSeason?: Prisma.PlayerStatsUncheckedCreateNestedManyWithoutPlayerInput
+  statsLifetime?: Prisma.PlayerStatsLifetimeUncheckedCreateNestedOneWithoutPlayerInput
+  absences?: Prisma.PlayerAbsenceUncheckedCreateNestedManyWithoutPlayerInput
+  comments?: Prisma.SessionCommentUncheckedCreateNestedManyWithoutPlayerInput
+  eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
+  createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
+  uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type PlayerCreateOrConnectWithoutMvpSessionsInput = {
+  where: Prisma.PlayerWhereUniqueInput
+  create: Prisma.XOR<Prisma.PlayerCreateWithoutMvpSessionsInput, Prisma.PlayerUncheckedCreateWithoutMvpSessionsInput>
 }
 
 export type PlayerUpsertWithoutOrganizedSessionsInput = {
@@ -1359,6 +1469,7 @@ export type PlayerUpdateWithoutOrganizedSessionsInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutOrganizedSessionsInput = {
@@ -1383,6 +1494,90 @@ export type PlayerUncheckedUpdateWithoutOrganizedSessionsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
   teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
+  goalsScored?: Prisma.GoalUncheckedUpdateManyWithoutScoredByNestedInput
+  goalsAssisted?: Prisma.GoalUncheckedUpdateManyWithoutAssistedByNestedInput
+  membershipFees?: Prisma.MembershipFeeUncheckedUpdateManyWithoutPlayerNestedInput
+  feeRecordings?: Prisma.MembershipFeeUncheckedUpdateManyWithoutRecordedByNestedInput
+  statsPerSeason?: Prisma.PlayerStatsUncheckedUpdateManyWithoutPlayerNestedInput
+  statsLifetime?: Prisma.PlayerStatsLifetimeUncheckedUpdateOneWithoutPlayerNestedInput
+  absences?: Prisma.PlayerAbsenceUncheckedUpdateManyWithoutPlayerNestedInput
+  comments?: Prisma.SessionCommentUncheckedUpdateManyWithoutPlayerNestedInput
+  eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
+  createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
+  uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
+}
+
+export type PlayerUpsertWithoutMvpSessionsInput = {
+  update: Prisma.XOR<Prisma.PlayerUpdateWithoutMvpSessionsInput, Prisma.PlayerUncheckedUpdateWithoutMvpSessionsInput>
+  create: Prisma.XOR<Prisma.PlayerCreateWithoutMvpSessionsInput, Prisma.PlayerUncheckedCreateWithoutMvpSessionsInput>
+  where?: Prisma.PlayerWhereInput
+}
+
+export type PlayerUpdateToOneWithWhereWithoutMvpSessionsInput = {
+  where?: Prisma.PlayerWhereInput
+  data: Prisma.XOR<Prisma.PlayerUpdateWithoutMvpSessionsInput, Prisma.PlayerUncheckedUpdateWithoutMvpSessionsInput>
+}
+
+export type PlayerUpdateWithoutMvpSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressPostalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  emailNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutPlayerNestedInput
+  registrations?: Prisma.SessionRegistrationUpdateManyWithoutPlayerNestedInput
+  teamPlayers?: Prisma.TeamPlayerUpdateManyWithoutPlayerNestedInput
+  organizedSessions?: Prisma.SessionUpdateManyWithoutOrganizerNestedInput
+  goalsScored?: Prisma.GoalUpdateManyWithoutScoredByNestedInput
+  goalsAssisted?: Prisma.GoalUpdateManyWithoutAssistedByNestedInput
+  membershipFees?: Prisma.MembershipFeeUpdateManyWithoutPlayerNestedInput
+  feeRecordings?: Prisma.MembershipFeeUpdateManyWithoutRecordedByNestedInput
+  statsPerSeason?: Prisma.PlayerStatsUpdateManyWithoutPlayerNestedInput
+  statsLifetime?: Prisma.PlayerStatsLifetimeUpdateOneWithoutPlayerNestedInput
+  absences?: Prisma.PlayerAbsenceUpdateManyWithoutPlayerNestedInput
+  comments?: Prisma.SessionCommentUpdateManyWithoutPlayerNestedInput
+  eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
+  createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
+  uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+}
+
+export type PlayerUncheckedUpdateWithoutMvpSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressPostalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  emailNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutPlayerNestedInput
+  registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutPlayerNestedInput
+  teamPlayers?: Prisma.TeamPlayerUncheckedUpdateManyWithoutPlayerNestedInput
+  organizedSessions?: Prisma.SessionUncheckedUpdateManyWithoutOrganizerNestedInput
   goalsScored?: Prisma.GoalUncheckedUpdateManyWithoutScoredByNestedInput
   goalsAssisted?: Prisma.GoalUncheckedUpdateManyWithoutAssistedByNestedInput
   membershipFees?: Prisma.MembershipFeeUncheckedUpdateManyWithoutPlayerNestedInput
@@ -1429,6 +1624,7 @@ export type PlayerCreateWithoutRegistrationsInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutRegistrationsInput = {
@@ -1464,6 +1660,7 @@ export type PlayerUncheckedCreateWithoutRegistrationsInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutRegistrationsInput = {
@@ -1515,6 +1712,7 @@ export type PlayerUpdateWithoutRegistrationsInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutRegistrationsInput = {
@@ -1550,6 +1748,7 @@ export type PlayerUncheckedUpdateWithoutRegistrationsInput = {
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerCreateWithoutCommentsInput = {
@@ -1585,6 +1784,7 @@ export type PlayerCreateWithoutCommentsInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutCommentsInput = {
@@ -1620,6 +1820,7 @@ export type PlayerUncheckedCreateWithoutCommentsInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutCommentsInput = {
@@ -1671,6 +1872,7 @@ export type PlayerUpdateWithoutCommentsInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutCommentsInput = {
@@ -1706,6 +1908,7 @@ export type PlayerUncheckedUpdateWithoutCommentsInput = {
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerCreateWithoutTeamPlayersInput = {
@@ -1741,6 +1944,7 @@ export type PlayerCreateWithoutTeamPlayersInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutTeamPlayersInput = {
@@ -1776,6 +1980,7 @@ export type PlayerUncheckedCreateWithoutTeamPlayersInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutTeamPlayersInput = {
@@ -1827,6 +2032,7 @@ export type PlayerUpdateWithoutTeamPlayersInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutTeamPlayersInput = {
@@ -1862,6 +2068,7 @@ export type PlayerUncheckedUpdateWithoutTeamPlayersInput = {
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerCreateWithoutGoalsScoredInput = {
@@ -1897,6 +2104,7 @@ export type PlayerCreateWithoutGoalsScoredInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutGoalsScoredInput = {
@@ -1932,6 +2140,7 @@ export type PlayerUncheckedCreateWithoutGoalsScoredInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutGoalsScoredInput = {
@@ -1972,6 +2181,7 @@ export type PlayerCreateWithoutGoalsAssistedInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutGoalsAssistedInput = {
@@ -2007,6 +2217,7 @@ export type PlayerUncheckedCreateWithoutGoalsAssistedInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutGoalsAssistedInput = {
@@ -2058,6 +2269,7 @@ export type PlayerUpdateWithoutGoalsScoredInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutGoalsScoredInput = {
@@ -2093,6 +2305,7 @@ export type PlayerUncheckedUpdateWithoutGoalsScoredInput = {
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUpsertWithoutGoalsAssistedInput = {
@@ -2139,6 +2352,7 @@ export type PlayerUpdateWithoutGoalsAssistedInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutGoalsAssistedInput = {
@@ -2174,6 +2388,7 @@ export type PlayerUncheckedUpdateWithoutGoalsAssistedInput = {
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerCreateWithoutMembershipFeesInput = {
@@ -2209,6 +2424,7 @@ export type PlayerCreateWithoutMembershipFeesInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutMembershipFeesInput = {
@@ -2244,6 +2460,7 @@ export type PlayerUncheckedCreateWithoutMembershipFeesInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutMembershipFeesInput = {
@@ -2284,6 +2501,7 @@ export type PlayerCreateWithoutFeeRecordingsInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutFeeRecordingsInput = {
@@ -2319,6 +2537,7 @@ export type PlayerUncheckedCreateWithoutFeeRecordingsInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutFeeRecordingsInput = {
@@ -2370,6 +2589,7 @@ export type PlayerUpdateWithoutMembershipFeesInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutMembershipFeesInput = {
@@ -2405,6 +2625,7 @@ export type PlayerUncheckedUpdateWithoutMembershipFeesInput = {
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUpsertWithoutFeeRecordingsInput = {
@@ -2451,6 +2672,7 @@ export type PlayerUpdateWithoutFeeRecordingsInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutFeeRecordingsInput = {
@@ -2486,6 +2708,7 @@ export type PlayerUncheckedUpdateWithoutFeeRecordingsInput = {
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerCreateWithoutStatsPerSeasonInput = {
@@ -2521,6 +2744,7 @@ export type PlayerCreateWithoutStatsPerSeasonInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutStatsPerSeasonInput = {
@@ -2556,6 +2780,7 @@ export type PlayerUncheckedCreateWithoutStatsPerSeasonInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutStatsPerSeasonInput = {
@@ -2607,6 +2832,7 @@ export type PlayerUpdateWithoutStatsPerSeasonInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutStatsPerSeasonInput = {
@@ -2642,6 +2868,7 @@ export type PlayerUncheckedUpdateWithoutStatsPerSeasonInput = {
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerCreateWithoutStatsLifetimeInput = {
@@ -2677,6 +2904,7 @@ export type PlayerCreateWithoutStatsLifetimeInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutStatsLifetimeInput = {
@@ -2712,6 +2940,7 @@ export type PlayerUncheckedCreateWithoutStatsLifetimeInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutStatsLifetimeInput = {
@@ -2763,6 +2992,7 @@ export type PlayerUpdateWithoutStatsLifetimeInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutStatsLifetimeInput = {
@@ -2798,6 +3028,7 @@ export type PlayerUncheckedUpdateWithoutStatsLifetimeInput = {
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerCreateWithoutAbsencesInput = {
@@ -2833,6 +3064,7 @@ export type PlayerCreateWithoutAbsencesInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutAbsencesInput = {
@@ -2868,6 +3100,7 @@ export type PlayerUncheckedCreateWithoutAbsencesInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutAbsencesInput = {
@@ -2919,6 +3152,7 @@ export type PlayerUpdateWithoutAbsencesInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutAbsencesInput = {
@@ -2954,6 +3188,7 @@ export type PlayerUncheckedUpdateWithoutAbsencesInput = {
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerCreateWithoutEventResponsesInput = {
@@ -2989,6 +3224,7 @@ export type PlayerCreateWithoutEventResponsesInput = {
   comments?: Prisma.SessionCommentCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutEventResponsesInput = {
@@ -3024,6 +3260,7 @@ export type PlayerUncheckedCreateWithoutEventResponsesInput = {
   comments?: Prisma.SessionCommentUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutEventResponsesInput = {
@@ -3075,6 +3312,7 @@ export type PlayerUpdateWithoutEventResponsesInput = {
   comments?: Prisma.SessionCommentUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutEventResponsesInput = {
@@ -3110,6 +3348,7 @@ export type PlayerUncheckedUpdateWithoutEventResponsesInput = {
   comments?: Prisma.SessionCommentUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerCreateWithoutPasswordResetTokensInput = {
@@ -3145,6 +3384,7 @@ export type PlayerCreateWithoutPasswordResetTokensInput = {
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -3180,6 +3420,7 @@ export type PlayerUncheckedCreateWithoutPasswordResetTokensInput = {
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -3231,6 +3472,7 @@ export type PlayerUpdateWithoutPasswordResetTokensInput = {
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -3266,6 +3508,7 @@ export type PlayerUncheckedUpdateWithoutPasswordResetTokensInput = {
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerCreateWithoutCreatedAlbumsInput = {
@@ -3301,6 +3544,7 @@ export type PlayerCreateWithoutCreatedAlbumsInput = {
   comments?: Prisma.SessionCommentCreateNestedManyWithoutPlayerInput
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   uploadedPhotos?: Prisma.PhotoCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutCreatedAlbumsInput = {
@@ -3336,6 +3580,7 @@ export type PlayerUncheckedCreateWithoutCreatedAlbumsInput = {
   comments?: Prisma.SessionCommentUncheckedCreateNestedManyWithoutPlayerInput
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   uploadedPhotos?: Prisma.PhotoUncheckedCreateNestedManyWithoutUploadedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutCreatedAlbumsInput = {
@@ -3387,6 +3632,7 @@ export type PlayerUpdateWithoutCreatedAlbumsInput = {
   comments?: Prisma.SessionCommentUpdateManyWithoutPlayerNestedInput
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   uploadedPhotos?: Prisma.PhotoUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutCreatedAlbumsInput = {
@@ -3422,6 +3668,7 @@ export type PlayerUncheckedUpdateWithoutCreatedAlbumsInput = {
   comments?: Prisma.SessionCommentUncheckedUpdateManyWithoutPlayerNestedInput
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   uploadedPhotos?: Prisma.PhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerCreateWithoutUploadedPhotosInput = {
@@ -3457,6 +3704,7 @@ export type PlayerCreateWithoutUploadedPhotosInput = {
   comments?: Prisma.SessionCommentCreateNestedManyWithoutPlayerInput
   eventResponses?: Prisma.EventResponseCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumCreateNestedManyWithoutCreatedByInput
+  mvpSessions?: Prisma.SessionCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerUncheckedCreateWithoutUploadedPhotosInput = {
@@ -3492,6 +3740,7 @@ export type PlayerUncheckedCreateWithoutUploadedPhotosInput = {
   comments?: Prisma.SessionCommentUncheckedCreateNestedManyWithoutPlayerInput
   eventResponses?: Prisma.EventResponseUncheckedCreateNestedManyWithoutPlayerInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedCreateNestedManyWithoutCreatedByInput
+  mvpSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMvpInput
 }
 
 export type PlayerCreateOrConnectWithoutUploadedPhotosInput = {
@@ -3543,6 +3792,7 @@ export type PlayerUpdateWithoutUploadedPhotosInput = {
   comments?: Prisma.SessionCommentUpdateManyWithoutPlayerNestedInput
   eventResponses?: Prisma.EventResponseUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUpdateManyWithoutCreatedByNestedInput
+  mvpSessions?: Prisma.SessionUpdateManyWithoutMvpNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutUploadedPhotosInput = {
@@ -3578,6 +3828,7 @@ export type PlayerUncheckedUpdateWithoutUploadedPhotosInput = {
   comments?: Prisma.SessionCommentUncheckedUpdateManyWithoutPlayerNestedInput
   eventResponses?: Prisma.EventResponseUncheckedUpdateManyWithoutPlayerNestedInput
   createdAlbums?: Prisma.PhotoAlbumUncheckedUpdateManyWithoutCreatedByNestedInput
+  mvpSessions?: Prisma.SessionUncheckedUpdateManyWithoutMvpNestedInput
 }
 
 
@@ -3602,6 +3853,7 @@ export type PlayerCountOutputType = {
   eventResponses: number
   createdAlbums: number
   uploadedPhotos: number
+  mvpSessions: number
 }
 
 export type PlayerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3621,6 +3873,7 @@ export type PlayerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   eventResponses?: boolean | PlayerCountOutputTypeCountEventResponsesArgs
   createdAlbums?: boolean | PlayerCountOutputTypeCountCreatedAlbumsArgs
   uploadedPhotos?: boolean | PlayerCountOutputTypeCountUploadedPhotosArgs
+  mvpSessions?: boolean | PlayerCountOutputTypeCountMvpSessionsArgs
 }
 
 /**
@@ -3745,6 +3998,13 @@ export type PlayerCountOutputTypeCountUploadedPhotosArgs<ExtArgs extends runtime
   where?: Prisma.PhotoWhereInput
 }
 
+/**
+ * PlayerCountOutputType without action
+ */
+export type PlayerCountOutputTypeCountMvpSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SessionWhereInput
+}
+
 
 export type PlayerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3780,6 +4040,7 @@ export type PlayerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   eventResponses?: boolean | Prisma.Player$eventResponsesArgs<ExtArgs>
   createdAlbums?: boolean | Prisma.Player$createdAlbumsArgs<ExtArgs>
   uploadedPhotos?: boolean | Prisma.Player$uploadedPhotosArgs<ExtArgs>
+  mvpSessions?: boolean | Prisma.Player$mvpSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.PlayerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["player"]>
 
@@ -3859,6 +4120,7 @@ export type PlayerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   eventResponses?: boolean | Prisma.Player$eventResponsesArgs<ExtArgs>
   createdAlbums?: boolean | Prisma.Player$createdAlbumsArgs<ExtArgs>
   uploadedPhotos?: boolean | Prisma.Player$uploadedPhotosArgs<ExtArgs>
+  mvpSessions?: boolean | Prisma.Player$mvpSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.PlayerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PlayerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3884,6 +4146,7 @@ export type $PlayerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     eventResponses: Prisma.$EventResponsePayload<ExtArgs>[]
     createdAlbums: Prisma.$PhotoAlbumPayload<ExtArgs>[]
     uploadedPhotos: Prisma.$PhotoPayload<ExtArgs>[]
+    mvpSessions: Prisma.$SessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4313,6 +4576,7 @@ export interface Prisma__PlayerClient<T, Null = never, ExtArgs extends runtime.T
   eventResponses<T extends Prisma.Player$eventResponsesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$eventResponsesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventResponsePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdAlbums<T extends Prisma.Player$createdAlbumsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$createdAlbumsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PhotoAlbumPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   uploadedPhotos<T extends Prisma.Player$uploadedPhotosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$uploadedPhotosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PhotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  mvpSessions<T extends Prisma.Player$mvpSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$mvpSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5151,6 +5415,30 @@ export type Player$uploadedPhotosArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.PhotoScalarFieldEnum | Prisma.PhotoScalarFieldEnum[]
+}
+
+/**
+ * Player.mvpSessions
+ */
+export type Player$mvpSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Session
+   */
+  select?: Prisma.SessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Session
+   */
+  omit?: Prisma.SessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionInclude<ExtArgs> | null
+  where?: Prisma.SessionWhereInput
+  orderBy?: Prisma.SessionOrderByWithRelationInput | Prisma.SessionOrderByWithRelationInput[]
+  cursor?: Prisma.SessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
 }
 
 /**

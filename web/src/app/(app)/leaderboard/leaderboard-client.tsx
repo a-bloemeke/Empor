@@ -34,6 +34,7 @@ type StatsRow = {
   points: number
   beers: number
   seasonId?: string
+  mvpCount?: number
 }
 
 type Season = { id: string; year: number; status: string }
@@ -129,6 +130,46 @@ function BeerKingTable({ rows, isLoggedIn }: { rows: StatsRow[], isLoggedIn: boo
                   }
                 </TableCell>
                 <TableCell className="text-right tabular-nums">{Number.isInteger(row.beers) ? row.beers : row.beers.toFixed(1)} 🍺</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </div>
+  )
+}
+
+// ─── MVP table ────────────────────────────────────────────────────────────────
+
+function MvpTable({ rows, isLoggedIn }: { rows: StatsRow[], isLoggedIn: boolean }) {
+  const withMvp = rows.filter((r) => (r.mvpCount ?? 0) > 0).sort((a, b) => (b.mvpCount ?? 0) - (a.mvpCount ?? 0))
+  if (withMvp.length === 0) return null
+
+  return (
+    <div className="overflow-hidden rounded-xl border border-border shadow-sm">
+      <div className="px-4 py-3 text-white font-bold tracking-wide uppercase text-xs"
+        style={{ background: "linear-gradient(90deg, oklch(0.20 0.07 60), oklch(0.40 0.14 60))" }}
+      >👑 MVP</div>
+      <div className="overflow-x-auto">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-8">#</TableHead>
+              <TableHead>Spieler</TableHead>
+              <TableHead className="text-right">MVP-Auszeichnungen</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {withMvp.map((row, i) => (
+              <TableRow key={row.playerId} className={i === 0 ? "font-semibold" : ""}>
+                <TableCell className="text-muted-foreground">{i === 0 ? "👑" : i + 1}</TableCell>
+                <TableCell>
+                  {isLoggedIn
+                    ? <Link href={`/players/${row.playerId}`} className="font-medium hover:underline">{row.playerName}</Link>
+                    : <span className="font-medium">{row.playerName}</span>
+                  }
+                </TableCell>
+                <TableCell className="text-right tabular-nums">{row.mvpCount}</TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -454,8 +495,8 @@ export function LeaderboardClient({
                 </SelectTrigger>
                 <SelectContent>
                   {seasons.map((s) => (
-                    <SelectItem key={s.id} value={s.id}>
-                      {s.year}{s.status === "ACTIVE" ? ` ${t("active")}` : ""}
+                    <SelectItem key={s.id} value={s.id} className={s.year === 2020 ? "opacity-50" : ""}>
+                      {s.year}{s.year === 2020 ? " ∗" : ""}{s.status === "ACTIVE" ? ` ${t("active")}` : ""}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -464,6 +505,9 @@ export function LeaderboardClient({
                 <span className="text-sm text-muted-foreground">{t("season")} {selectedSeason.year}</span>
               )}
             </div>
+            {seasons.some((s) => s.year === 2020) && (
+              <p className="text-xs text-muted-foreground">∗ Das Spieljahr 2020 und 2021 wurden wegen Corona zu einem gemeinsamen Spieljahr zusammengefasst.</p>
+            )}
             {pending ? (
               <p className="text-sm text-muted-foreground">{t("loading")}</p>
             ) : (
@@ -487,6 +531,7 @@ export function LeaderboardClient({
                   <StrengthTable rows={seasonStats} fallbackRows={lifetimeStats} isLoggedIn={isLoggedIn} />
                 </div>
                 <BeerKingTable rows={seasonStats} isLoggedIn={isLoggedIn} />
+                <MvpTable rows={seasonStats} isLoggedIn={isLoggedIn} />
               </>
             )}
           </TabsContent>
@@ -494,17 +539,20 @@ export function LeaderboardClient({
           <TabsContent value="lifetime" className="space-y-8">
             <div className="flex flex-wrap gap-2">
               {seasons.map((s) => (
-                <label key={s.id} className="flex items-center gap-1.5 text-sm cursor-pointer select-none">
+                <label key={s.id} className={`flex items-center gap-1.5 text-sm cursor-pointer select-none ${s.year === 2020 ? "opacity-50" : ""}`}>
                   <input
                     type="checkbox"
                     checked={selectedLifetimeIds.has(s.id)}
                     onChange={() => toggleLifetimeSeason(s.id)}
                     className="h-3.5 w-3.5 rounded border"
                   />
-                  {s.year}{s.status === "ACTIVE" ? ` ${t("active")}` : ""}
+                  {s.year}{s.year === 2020 ? " ∗" : ""}{s.status === "ACTIVE" ? ` ${t("active")}` : ""}
                 </label>
               ))}
             </div>
+            {seasons.some((s) => s.year === 2020) && (
+              <p className="text-xs text-muted-foreground">∗ Das Spieljahr 2020 und 2021 wurden wegen Corona zu einem gemeinsamen Spieljahr zusammengefasst.</p>
+            )}
             {pending ? (
               <p className="text-sm text-muted-foreground">{t("loading")}</p>
             ) : (
@@ -528,6 +576,7 @@ export function LeaderboardClient({
                   <StrengthTable rows={currentLifetimeStats} isLoggedIn={isLoggedIn} />
                 </div>
                 <BeerKingTable rows={currentLifetimeStats} isLoggedIn={isLoggedIn} />
+                <MvpTable rows={currentLifetimeStats} isLoggedIn={isLoggedIn} />
               </>
             )}
           </TabsContent>
@@ -557,6 +606,7 @@ export function LeaderboardClient({
                 <StrengthTable rows={seasonStats} fallbackRows={lifetimeStats} isLoggedIn={false} />
               </div>
               <BeerKingTable rows={seasonStats} isLoggedIn={false} />
+              <MvpTable rows={seasonStats} isLoggedIn={false} />
             </>
           )}
         </div>

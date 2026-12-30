@@ -4,6 +4,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@keyframes ticker-scroll {
+  0%   { transform: translateX(100vw); }
+  100% { transform: translateX(-100%); }
+}
+.animate-ticker {
+  animation: ticker-scroll 25s linear infinite;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

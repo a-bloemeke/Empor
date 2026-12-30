@@ -152,6 +152,7 @@ model Player {
   eventResponses    EventResponse[]
   createdAlbums     PhotoAlbum[]
   uploadedPhotos    Photo[]
+  mvpSessions       Session[]       @relation("SessionMvp")
 }
 
 model Season {
@@ -172,9 +173,11 @@ model Session {
   lastStatusEmailSentAt DateTime?
   subjectPrefix         String?
   maxPlayers            Int?
+  mvpPlayerId           String?
 
   season        Season                @relation(fields: [seasonId], references: [id])
   organizer     Player                @relation(fields: [organizerId], references: [id])
+  mvp           Player?               @relation("SessionMvp", fields: [mvpPlayerId], references: [id])
   registrations SessionRegistration[]
   teams         Team[]
   matches       Match[]

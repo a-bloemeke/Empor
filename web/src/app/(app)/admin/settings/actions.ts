@@ -3,7 +3,7 @@
 import { auth } from "@/auth"
 import { db } from "@/lib/db"
 import { revalidatePath } from "next/cache"
-import { rebuildAllBeerStats, rebuildAllResponseStats } from "@/lib/stats"
+import { rebuildAllBeerStats, rebuildAllResponseStats, backfillAllMvpStats } from "@/lib/stats"
 
 export async function saveEmailFrom(email: string) {
   const session = await auth()
@@ -46,4 +46,24 @@ export async function recomputeResponseStats() {
   if (session?.user?.role !== "ORGANIZER") throw new Error("Unauthorized")
   await rebuildAllResponseStats()
   revalidatePath("/stats")
+}
+
+export async function saveBanners(banners: { id: string; message: string }[]) {
+  const session = await auth()
+  if (session?.user?.role !== "ORGANIZER") throw new Error("Unauthorized")
+
+  await db.appConfig.upsert({
+    where: { key: "banners" },
+    update: { value: JSON.stringify(banners) },
+    create: { key: "banners", value: JSON.stringify(banners) },
+  })
+
+  revalidatePath("/", "layout")
+}
+
+export async function recomputeMvpStats() {
+  const session = await auth()
+  if (session?.user?.role !== "ORGANIZER") throw new Error("Unauthorized")
+  await backfillAllMvpStats()
+  revalidatePath("/leaderboard")
 }

@@ -54,6 +54,25 @@ export default async function LeaderboardPage() {
   const allPlayers = [...new Map(allStats.map((s) => [s.player.id, s.player])).values()]
   const displayNames = buildPlayerNames(allPlayers)
 
+  // MVP counts (since 2026)
+  const mvpSessions = await db.session.findMany({
+    where: { mvpPlayerId: { not: null }, status: "COMPLETED" },
+    select: { mvpPlayerId: true, seasonId: true },
+  })
+  const seasonById = new Map(seasons.map((s) => [s.id, s]))
+  const mvpCountByPlayer = new Map<string, number>()
+  const mvpCountCurrentByPlayer = new Map<string, number>()
+  for (const s of mvpSessions) {
+    if (!s.mvpPlayerId) continue
+    const yr = seasonById.get(s.seasonId)?.year ?? 0
+    if (yr >= 2026) {
+      mvpCountByPlayer.set(s.mvpPlayerId, (mvpCountByPlayer.get(s.mvpPlayerId) ?? 0) + 1)
+      if (currentSeason && s.seasonId === currentSeason.id) {
+        mvpCountCurrentByPlayer.set(s.mvpPlayerId, (mvpCountCurrentByPlayer.get(s.mvpPlayerId) ?? 0) + 1)
+      }
+    }
+  }
+
   return (
     <LeaderboardClient
       isLoggedIn={isLoggedIn}
@@ -70,6 +89,7 @@ export default async function LeaderboardPage() {
         points: s.points,
         beers: s.beers,
         seasonId: s.seasonId,
+        mvpCount: mvpCountCurrentByPlayer.get(s.playerId) ?? 0,
       }))}
       lifetimeStats={[...lifetimeMap.values()].map((s) => ({
         playerId: s.player.id,
@@ -81,6 +101,7 @@ export default async function LeaderboardPage() {
         score: s.score,
         points: s.points,
         beers: s.beers,
+        mvpCount: mvpCountByPlayer.get(s.player.id) ?? 0,
       }))}
     />
   )

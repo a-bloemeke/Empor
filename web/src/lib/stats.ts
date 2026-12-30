@@ -204,6 +204,26 @@ export async function computeAndSaveStats(sessionId: string, pointsScope: Points
       })
     }
   }
+
+  // Auto-set MVP: player with highest goals+assists; ties broken by goals
+  if (allPlayerIds.size > 0) {
+    let mvpPlayerId: string | null = null
+    let mvpScore = -1
+    let mvpGoals = -1
+    for (const playerId of allPlayerIds) {
+      const g = playerGoals.get(playerId) ?? 0
+      const a = playerAssists.get(playerId) ?? 0
+      const s = g + a
+      if (s > mvpScore || (s === mvpScore && g > mvpGoals)) {
+        mvpScore = s
+        mvpGoals = g
+        mvpPlayerId = playerId
+      }
+    }
+    if (mvpScore > 0 && mvpPlayerId) {
+      await db.session.update({ where: { id: sessionId }, data: { mvpPlayerId } })
+    }
+  }
 }
 
 // Recomputes beer stats from scratch for the given players across all completed sessions.
@@ -315,4 +335,49 @@ export async function rebuildAllResponseStats() {
     regs.filter((r) => r.playerId !== r.session.organizerId).map((r) => r.playerId)
   )]
   if (playerIds.length > 0) await rebuildResponseStatsForPlayers(playerIds)
+}
+
+// Backfill mvpPlayerId for all completed sessions that don't have one yet.
+export async function backfillAllMvpStats() {
+  const sessions = await db.session.findMany({
+    where: { status: "COMPLETED", mvpPlayerId: null },
+    include: {
+      teams: { include: { players: true } },
+      matches: {
+        where: { status: "COMPLETED" },
+        include: { goals: true },
+      },
+    },
+  })
+
+  for (const session of sessions) {
+    const allPlayerIds = new Set<string>()
+    for (const team of session.teams) for (const tp of team.players) allPlayerIds.add(tp.playerId)
+    if (allPlayerIds.size === 0) continue
+
+    const playerGoals = new Map<string, number>()
+    const playerAssists = new Map<string, number>()
+    for (const match of session.matches) {
+      for (const g of match.goals) {
+        playerGoals.set(g.scoredByPlayerId, (playerGoals.get(g.scoredByPlayerId) ?? 0) + 1)
+        if (g.assistedByPlayerId)
+          playerAssists.set(g.assistedByPlayerId, (playerAssists.get(g.assistedByPlayerId) ?? 0) + 1)
+      }
+    }
+
+    let mvpPlayerId: string | null = null
+    let mvpScore = -1
+    let mvpGoals = -1
+    for (const playerId of allPlayerIds) {
+      const g = playerGoals.get(playerId) ?? 0
+      const a = playerAssists.get(playerId) ?? 0
+      const s = g + a
+      if (s > mvpScore || (s === mvpScore && g > mvpGoals)) {
+        mvpScore = s; mvpGoals = g; mvpPlayerId = playerId
+      }
+    }
+    if (mvpScore > 0 && mvpPlayerId) {
+      await db.session.update({ where: { id: session.id }, data: { mvpPlayerId } })
+    }
+  }
 }

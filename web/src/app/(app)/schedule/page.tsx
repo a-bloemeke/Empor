@@ -27,7 +27,7 @@ export default async function SchedulePage() {
       orderBy: { startDate: "asc" },
     }).catch(() => [] as { id: string; startDate: Date; endDate: Date; reason: string | null; createdAt: Date }[]),
     db.event.findMany({
-      where: { status: { in: ["OPEN", "CLOSED"] }, season: { status: "ACTIVE" } },
+      where: { status: "OPEN", season: { status: "ACTIVE" } },
       orderBy: { createdAt: "desc" },
       select: {
         id: true, title: true, description: true, status: true,

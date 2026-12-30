@@ -14,6 +14,7 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
     where: { id },
     include: {
       season: { select: { year: true } },
+      mvp: { select: { id: true, firstName: true, lastName: true, nickname: true } },
       registrations: {
         include: { player: { select: { id: true, firstName: true, lastName: true, nickname: true, passwordHash: true } } },
         orderBy: { registeredAt: "asc" },
@@ -215,6 +216,8 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
         })),
         myStatus,
         maxPlayers: session.maxPlayers ?? null,
+        mvpPlayerId: session.mvpPlayerId ?? null,
+        mvpPlayerName: session.mvp ? pName(session.mvp) : null,
       }}
       currentUserId={currentUserId}
       isOrganizer={isOrganizer}

@@ -148,6 +148,8 @@ type SessionData = {
   absentPlayers: { id: string; name: string }[]
   comments: Comment[]
   myStatus: string | null
+  mvpPlayerId: string | null
+  mvpPlayerName: string | null
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -758,6 +760,7 @@ function RegistrationPanel({
                       ) : (
                         <span className="flex items-center gap-1">
                           {r.playerName}
+                          {r.playerId === session.mvpPlayerId && <span title="MVP" className="text-amber-500">👑</span>}
                           {r.beerBringer && !isOrganizer && <span title={t("beerBringerLabel")}>🍺</span>}
                           {r.isGuest && <span className="text-xs text-muted-foreground italic">{t("guestLabel")}</span>}
                           {r.isGuest && isOrganizer && (

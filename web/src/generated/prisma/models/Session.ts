@@ -43,6 +43,7 @@ export type SessionMinAggregateOutputType = {
   lastStatusEmailSentAt: Date | null
   subjectPrefix: string | null
   maxPlayers: number | null
+  mvpPlayerId: string | null
 }
 
 export type SessionMaxAggregateOutputType = {
@@ -54,6 +55,7 @@ export type SessionMaxAggregateOutputType = {
   lastStatusEmailSentAt: Date | null
   subjectPrefix: string | null
   maxPlayers: number | null
+  mvpPlayerId: string | null
 }
 
 export type SessionCountAggregateOutputType = {
@@ -65,6 +67,7 @@ export type SessionCountAggregateOutputType = {
   lastStatusEmailSentAt: number
   subjectPrefix: number
   maxPlayers: number
+  mvpPlayerId: number
   _all: number
 }
 
@@ -86,6 +89,7 @@ export type SessionMinAggregateInputType = {
   lastStatusEmailSentAt?: true
   subjectPrefix?: true
   maxPlayers?: true
+  mvpPlayerId?: true
 }
 
 export type SessionMaxAggregateInputType = {
@@ -97,6 +101,7 @@ export type SessionMaxAggregateInputType = {
   lastStatusEmailSentAt?: true
   subjectPrefix?: true
   maxPlayers?: true
+  mvpPlayerId?: true
 }
 
 export type SessionCountAggregateInputType = {
@@ -108,6 +113,7 @@ export type SessionCountAggregateInputType = {
   lastStatusEmailSentAt?: true
   subjectPrefix?: true
   maxPlayers?: true
+  mvpPlayerId?: true
   _all?: true
 }
 
@@ -206,6 +212,7 @@ export type SessionGroupByOutputType = {
   lastStatusEmailSentAt: Date | null
   subjectPrefix: string | null
   maxPlayers: number | null
+  mvpPlayerId: string | null
   _count: SessionCountAggregateOutputType | null
   _avg: SessionAvgAggregateOutputType | null
   _sum: SessionSumAggregateOutputType | null
@@ -240,8 +247,10 @@ export type SessionWhereInput = {
   lastStatusEmailSentAt?: Prisma.DateTimeNullableFilter<"Session"> | Date | string | null
   subjectPrefix?: Prisma.StringNullableFilter<"Session"> | string | null
   maxPlayers?: Prisma.IntNullableFilter<"Session"> | number | null
+  mvpPlayerId?: Prisma.StringNullableFilter<"Session"> | string | null
   season?: Prisma.XOR<Prisma.SeasonScalarRelationFilter, Prisma.SeasonWhereInput>
   organizer?: Prisma.XOR<Prisma.PlayerScalarRelationFilter, Prisma.PlayerWhereInput>
+  mvp?: Prisma.XOR<Prisma.PlayerNullableScalarRelationFilter, Prisma.PlayerWhereInput> | null
   registrations?: Prisma.SessionRegistrationListRelationFilter
   teams?: Prisma.TeamListRelationFilter
   matches?: Prisma.MatchListRelationFilter
@@ -257,8 +266,10 @@ export type SessionOrderByWithRelationInput = {
   lastStatusEmailSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   subjectPrefix?: Prisma.SortOrderInput | Prisma.SortOrder
   maxPlayers?: Prisma.SortOrderInput | Prisma.SortOrder
+  mvpPlayerId?: Prisma.SortOrderInput | Prisma.SortOrder
   season?: Prisma.SeasonOrderByWithRelationInput
   organizer?: Prisma.PlayerOrderByWithRelationInput
+  mvp?: Prisma.PlayerOrderByWithRelationInput
   registrations?: Prisma.SessionRegistrationOrderByRelationAggregateInput
   teams?: Prisma.TeamOrderByRelationAggregateInput
   matches?: Prisma.MatchOrderByRelationAggregateInput
@@ -277,8 +288,10 @@ export type SessionWhereUniqueInput = Prisma.AtLeast<{
   lastStatusEmailSentAt?: Prisma.DateTimeNullableFilter<"Session"> | Date | string | null
   subjectPrefix?: Prisma.StringNullableFilter<"Session"> | string | null
   maxPlayers?: Prisma.IntNullableFilter<"Session"> | number | null
+  mvpPlayerId?: Prisma.StringNullableFilter<"Session"> | string | null
   season?: Prisma.XOR<Prisma.SeasonScalarRelationFilter, Prisma.SeasonWhereInput>
   organizer?: Prisma.XOR<Prisma.PlayerScalarRelationFilter, Prisma.PlayerWhereInput>
+  mvp?: Prisma.XOR<Prisma.PlayerNullableScalarRelationFilter, Prisma.PlayerWhereInput> | null
   registrations?: Prisma.SessionRegistrationListRelationFilter
   teams?: Prisma.TeamListRelationFilter
   matches?: Prisma.MatchListRelationFilter
@@ -294,6 +307,7 @@ export type SessionOrderByWithAggregationInput = {
   lastStatusEmailSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   subjectPrefix?: Prisma.SortOrderInput | Prisma.SortOrder
   maxPlayers?: Prisma.SortOrderInput | Prisma.SortOrder
+  mvpPlayerId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SessionCountOrderByAggregateInput
   _avg?: Prisma.SessionAvgOrderByAggregateInput
   _max?: Prisma.SessionMaxOrderByAggregateInput
@@ -313,6 +327,7 @@ export type SessionScalarWhereWithAggregatesInput = {
   lastStatusEmailSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Session"> | Date | string | null
   subjectPrefix?: Prisma.StringNullableWithAggregatesFilter<"Session"> | string | null
   maxPlayers?: Prisma.IntNullableWithAggregatesFilter<"Session"> | number | null
+  mvpPlayerId?: Prisma.StringNullableWithAggregatesFilter<"Session"> | string | null
 }
 
 export type SessionCreateInput = {
@@ -324,6 +339,7 @@ export type SessionCreateInput = {
   maxPlayers?: number | null
   season: Prisma.SeasonCreateNestedOneWithoutSessionsInput
   organizer: Prisma.PlayerCreateNestedOneWithoutOrganizedSessionsInput
+  mvp?: Prisma.PlayerCreateNestedOneWithoutMvpSessionsInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutSessionInput
   teams?: Prisma.TeamCreateNestedManyWithoutSessionInput
   matches?: Prisma.MatchCreateNestedManyWithoutSessionInput
@@ -339,6 +355,7 @@ export type SessionUncheckedCreateInput = {
   lastStatusEmailSentAt?: Date | string | null
   subjectPrefix?: string | null
   maxPlayers?: number | null
+  mvpPlayerId?: string | null
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutSessionInput
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutSessionInput
   matches?: Prisma.MatchUncheckedCreateNestedManyWithoutSessionInput
@@ -354,6 +371,7 @@ export type SessionUpdateInput = {
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   season?: Prisma.SeasonUpdateOneRequiredWithoutSessionsNestedInput
   organizer?: Prisma.PlayerUpdateOneRequiredWithoutOrganizedSessionsNestedInput
+  mvp?: Prisma.PlayerUpdateOneWithoutMvpSessionsNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutSessionNestedInput
   teams?: Prisma.TeamUpdateManyWithoutSessionNestedInput
   matches?: Prisma.MatchUpdateManyWithoutSessionNestedInput
@@ -369,6 +387,7 @@ export type SessionUncheckedUpdateInput = {
   lastStatusEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  mvpPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutSessionNestedInput
   teams?: Prisma.TeamUncheckedUpdateManyWithoutSessionNestedInput
   matches?: Prisma.MatchUncheckedUpdateManyWithoutSessionNestedInput
@@ -384,6 +403,7 @@ export type SessionCreateManyInput = {
   lastStatusEmailSentAt?: Date | string | null
   subjectPrefix?: string | null
   maxPlayers?: number | null
+  mvpPlayerId?: string | null
 }
 
 export type SessionUpdateManyMutationInput = {
@@ -404,6 +424,7 @@ export type SessionUncheckedUpdateManyInput = {
   lastStatusEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  mvpPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SessionListRelationFilter = {
@@ -425,6 +446,7 @@ export type SessionCountOrderByAggregateInput = {
   lastStatusEmailSentAt?: Prisma.SortOrder
   subjectPrefix?: Prisma.SortOrder
   maxPlayers?: Prisma.SortOrder
+  mvpPlayerId?: Prisma.SortOrder
 }
 
 export type SessionAvgOrderByAggregateInput = {
@@ -440,6 +462,7 @@ export type SessionMaxOrderByAggregateInput = {
   lastStatusEmailSentAt?: Prisma.SortOrder
   subjectPrefix?: Prisma.SortOrder
   maxPlayers?: Prisma.SortOrder
+  mvpPlayerId?: Prisma.SortOrder
 }
 
 export type SessionMinOrderByAggregateInput = {
@@ -451,6 +474,7 @@ export type SessionMinOrderByAggregateInput = {
   lastStatusEmailSentAt?: Prisma.SortOrder
   subjectPrefix?: Prisma.SortOrder
   maxPlayers?: Prisma.SortOrder
+  mvpPlayerId?: Prisma.SortOrder
 }
 
 export type SessionSumOrderByAggregateInput = {
@@ -469,10 +493,24 @@ export type SessionCreateNestedManyWithoutOrganizerInput = {
   connect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
 }
 
+export type SessionCreateNestedManyWithoutMvpInput = {
+  create?: Prisma.XOR<Prisma.SessionCreateWithoutMvpInput, Prisma.SessionUncheckedCreateWithoutMvpInput> | Prisma.SessionCreateWithoutMvpInput[] | Prisma.SessionUncheckedCreateWithoutMvpInput[]
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutMvpInput | Prisma.SessionCreateOrConnectWithoutMvpInput[]
+  createMany?: Prisma.SessionCreateManyMvpInputEnvelope
+  connect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+}
+
 export type SessionUncheckedCreateNestedManyWithoutOrganizerInput = {
   create?: Prisma.XOR<Prisma.SessionCreateWithoutOrganizerInput, Prisma.SessionUncheckedCreateWithoutOrganizerInput> | Prisma.SessionCreateWithoutOrganizerInput[] | Prisma.SessionUncheckedCreateWithoutOrganizerInput[]
   connectOrCreate?: Prisma.SessionCreateOrConnectWithoutOrganizerInput | Prisma.SessionCreateOrConnectWithoutOrganizerInput[]
   createMany?: Prisma.SessionCreateManyOrganizerInputEnvelope
+  connect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+}
+
+export type SessionUncheckedCreateNestedManyWithoutMvpInput = {
+  create?: Prisma.XOR<Prisma.SessionCreateWithoutMvpInput, Prisma.SessionUncheckedCreateWithoutMvpInput> | Prisma.SessionCreateWithoutMvpInput[] | Prisma.SessionUncheckedCreateWithoutMvpInput[]
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutMvpInput | Prisma.SessionCreateOrConnectWithoutMvpInput[]
+  createMany?: Prisma.SessionCreateManyMvpInputEnvelope
   connect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
 }
 
@@ -490,6 +528,20 @@ export type SessionUpdateManyWithoutOrganizerNestedInput = {
   deleteMany?: Prisma.SessionScalarWhereInput | Prisma.SessionScalarWhereInput[]
 }
 
+export type SessionUpdateManyWithoutMvpNestedInput = {
+  create?: Prisma.XOR<Prisma.SessionCreateWithoutMvpInput, Prisma.SessionUncheckedCreateWithoutMvpInput> | Prisma.SessionCreateWithoutMvpInput[] | Prisma.SessionUncheckedCreateWithoutMvpInput[]
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutMvpInput | Prisma.SessionCreateOrConnectWithoutMvpInput[]
+  upsert?: Prisma.SessionUpsertWithWhereUniqueWithoutMvpInput | Prisma.SessionUpsertWithWhereUniqueWithoutMvpInput[]
+  createMany?: Prisma.SessionCreateManyMvpInputEnvelope
+  set?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  disconnect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  delete?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  connect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  update?: Prisma.SessionUpdateWithWhereUniqueWithoutMvpInput | Prisma.SessionUpdateWithWhereUniqueWithoutMvpInput[]
+  updateMany?: Prisma.SessionUpdateManyWithWhereWithoutMvpInput | Prisma.SessionUpdateManyWithWhereWithoutMvpInput[]
+  deleteMany?: Prisma.SessionScalarWhereInput | Prisma.SessionScalarWhereInput[]
+}
+
 export type SessionUncheckedUpdateManyWithoutOrganizerNestedInput = {
   create?: Prisma.XOR<Prisma.SessionCreateWithoutOrganizerInput, Prisma.SessionUncheckedCreateWithoutOrganizerInput> | Prisma.SessionCreateWithoutOrganizerInput[] | Prisma.SessionUncheckedCreateWithoutOrganizerInput[]
   connectOrCreate?: Prisma.SessionCreateOrConnectWithoutOrganizerInput | Prisma.SessionCreateOrConnectWithoutOrganizerInput[]
@@ -501,6 +553,20 @@ export type SessionUncheckedUpdateManyWithoutOrganizerNestedInput = {
   connect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
   update?: Prisma.SessionUpdateWithWhereUniqueWithoutOrganizerInput | Prisma.SessionUpdateWithWhereUniqueWithoutOrganizerInput[]
   updateMany?: Prisma.SessionUpdateManyWithWhereWithoutOrganizerInput | Prisma.SessionUpdateManyWithWhereWithoutOrganizerInput[]
+  deleteMany?: Prisma.SessionScalarWhereInput | Prisma.SessionScalarWhereInput[]
+}
+
+export type SessionUncheckedUpdateManyWithoutMvpNestedInput = {
+  create?: Prisma.XOR<Prisma.SessionCreateWithoutMvpInput, Prisma.SessionUncheckedCreateWithoutMvpInput> | Prisma.SessionCreateWithoutMvpInput[] | Prisma.SessionUncheckedCreateWithoutMvpInput[]
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutMvpInput | Prisma.SessionCreateOrConnectWithoutMvpInput[]
+  upsert?: Prisma.SessionUpsertWithWhereUniqueWithoutMvpInput | Prisma.SessionUpsertWithWhereUniqueWithoutMvpInput[]
+  createMany?: Prisma.SessionCreateManyMvpInputEnvelope
+  set?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  disconnect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  delete?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  connect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  update?: Prisma.SessionUpdateWithWhereUniqueWithoutMvpInput | Prisma.SessionUpdateWithWhereUniqueWithoutMvpInput[]
+  updateMany?: Prisma.SessionUpdateManyWithWhereWithoutMvpInput | Prisma.SessionUpdateManyWithWhereWithoutMvpInput[]
   deleteMany?: Prisma.SessionScalarWhereInput | Prisma.SessionScalarWhereInput[]
 }
 
@@ -614,6 +680,7 @@ export type SessionCreateWithoutOrganizerInput = {
   subjectPrefix?: string | null
   maxPlayers?: number | null
   season: Prisma.SeasonCreateNestedOneWithoutSessionsInput
+  mvp?: Prisma.PlayerCreateNestedOneWithoutMvpSessionsInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutSessionInput
   teams?: Prisma.TeamCreateNestedManyWithoutSessionInput
   matches?: Prisma.MatchCreateNestedManyWithoutSessionInput
@@ -628,6 +695,7 @@ export type SessionUncheckedCreateWithoutOrganizerInput = {
   lastStatusEmailSentAt?: Date | string | null
   subjectPrefix?: string | null
   maxPlayers?: number | null
+  mvpPlayerId?: string | null
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutSessionInput
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutSessionInput
   matches?: Prisma.MatchUncheckedCreateNestedManyWithoutSessionInput
@@ -641,6 +709,46 @@ export type SessionCreateOrConnectWithoutOrganizerInput = {
 
 export type SessionCreateManyOrganizerInputEnvelope = {
   data: Prisma.SessionCreateManyOrganizerInput | Prisma.SessionCreateManyOrganizerInput[]
+  skipDuplicates?: boolean
+}
+
+export type SessionCreateWithoutMvpInput = {
+  id?: string
+  date: Date | string
+  status?: $Enums.SessionStatus
+  lastStatusEmailSentAt?: Date | string | null
+  subjectPrefix?: string | null
+  maxPlayers?: number | null
+  season: Prisma.SeasonCreateNestedOneWithoutSessionsInput
+  organizer: Prisma.PlayerCreateNestedOneWithoutOrganizedSessionsInput
+  registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutSessionInput
+  teams?: Prisma.TeamCreateNestedManyWithoutSessionInput
+  matches?: Prisma.MatchCreateNestedManyWithoutSessionInput
+  comments?: Prisma.SessionCommentCreateNestedManyWithoutSessionInput
+}
+
+export type SessionUncheckedCreateWithoutMvpInput = {
+  id?: string
+  seasonId: string
+  date: Date | string
+  status?: $Enums.SessionStatus
+  organizerId: string
+  lastStatusEmailSentAt?: Date | string | null
+  subjectPrefix?: string | null
+  maxPlayers?: number | null
+  registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutSessionInput
+  teams?: Prisma.TeamUncheckedCreateNestedManyWithoutSessionInput
+  matches?: Prisma.MatchUncheckedCreateNestedManyWithoutSessionInput
+  comments?: Prisma.SessionCommentUncheckedCreateNestedManyWithoutSessionInput
+}
+
+export type SessionCreateOrConnectWithoutMvpInput = {
+  where: Prisma.SessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.SessionCreateWithoutMvpInput, Prisma.SessionUncheckedCreateWithoutMvpInput>
+}
+
+export type SessionCreateManyMvpInputEnvelope = {
+  data: Prisma.SessionCreateManyMvpInput | Prisma.SessionCreateManyMvpInput[]
   skipDuplicates?: boolean
 }
 
@@ -672,6 +780,23 @@ export type SessionScalarWhereInput = {
   lastStatusEmailSentAt?: Prisma.DateTimeNullableFilter<"Session"> | Date | string | null
   subjectPrefix?: Prisma.StringNullableFilter<"Session"> | string | null
   maxPlayers?: Prisma.IntNullableFilter<"Session"> | number | null
+  mvpPlayerId?: Prisma.StringNullableFilter<"Session"> | string | null
+}
+
+export type SessionUpsertWithWhereUniqueWithoutMvpInput = {
+  where: Prisma.SessionWhereUniqueInput
+  update: Prisma.XOR<Prisma.SessionUpdateWithoutMvpInput, Prisma.SessionUncheckedUpdateWithoutMvpInput>
+  create: Prisma.XOR<Prisma.SessionCreateWithoutMvpInput, Prisma.SessionUncheckedCreateWithoutMvpInput>
+}
+
+export type SessionUpdateWithWhereUniqueWithoutMvpInput = {
+  where: Prisma.SessionWhereUniqueInput
+  data: Prisma.XOR<Prisma.SessionUpdateWithoutMvpInput, Prisma.SessionUncheckedUpdateWithoutMvpInput>
+}
+
+export type SessionUpdateManyWithWhereWithoutMvpInput = {
+  where: Prisma.SessionScalarWhereInput
+  data: Prisma.XOR<Prisma.SessionUpdateManyMutationInput, Prisma.SessionUncheckedUpdateManyWithoutMvpInput>
 }
 
 export type SessionCreateWithoutSeasonInput = {
@@ -682,6 +807,7 @@ export type SessionCreateWithoutSeasonInput = {
   subjectPrefix?: string | null
   maxPlayers?: number | null
   organizer: Prisma.PlayerCreateNestedOneWithoutOrganizedSessionsInput
+  mvp?: Prisma.PlayerCreateNestedOneWithoutMvpSessionsInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutSessionInput
   teams?: Prisma.TeamCreateNestedManyWithoutSessionInput
   matches?: Prisma.MatchCreateNestedManyWithoutSessionInput
@@ -696,6 +822,7 @@ export type SessionUncheckedCreateWithoutSeasonInput = {
   lastStatusEmailSentAt?: Date | string | null
   subjectPrefix?: string | null
   maxPlayers?: number | null
+  mvpPlayerId?: string | null
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutSessionInput
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutSessionInput
   matches?: Prisma.MatchUncheckedCreateNestedManyWithoutSessionInput
@@ -737,6 +864,7 @@ export type SessionCreateWithoutRegistrationsInput = {
   maxPlayers?: number | null
   season: Prisma.SeasonCreateNestedOneWithoutSessionsInput
   organizer: Prisma.PlayerCreateNestedOneWithoutOrganizedSessionsInput
+  mvp?: Prisma.PlayerCreateNestedOneWithoutMvpSessionsInput
   teams?: Prisma.TeamCreateNestedManyWithoutSessionInput
   matches?: Prisma.MatchCreateNestedManyWithoutSessionInput
   comments?: Prisma.SessionCommentCreateNestedManyWithoutSessionInput
@@ -751,6 +879,7 @@ export type SessionUncheckedCreateWithoutRegistrationsInput = {
   lastStatusEmailSentAt?: Date | string | null
   subjectPrefix?: string | null
   maxPlayers?: number | null
+  mvpPlayerId?: string | null
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutSessionInput
   matches?: Prisma.MatchUncheckedCreateNestedManyWithoutSessionInput
   comments?: Prisma.SessionCommentUncheckedCreateNestedManyWithoutSessionInput
@@ -781,6 +910,7 @@ export type SessionUpdateWithoutRegistrationsInput = {
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   season?: Prisma.SeasonUpdateOneRequiredWithoutSessionsNestedInput
   organizer?: Prisma.PlayerUpdateOneRequiredWithoutOrganizedSessionsNestedInput
+  mvp?: Prisma.PlayerUpdateOneWithoutMvpSessionsNestedInput
   teams?: Prisma.TeamUpdateManyWithoutSessionNestedInput
   matches?: Prisma.MatchUpdateManyWithoutSessionNestedInput
   comments?: Prisma.SessionCommentUpdateManyWithoutSessionNestedInput
@@ -795,6 +925,7 @@ export type SessionUncheckedUpdateWithoutRegistrationsInput = {
   lastStatusEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  mvpPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   teams?: Prisma.TeamUncheckedUpdateManyWithoutSessionNestedInput
   matches?: Prisma.MatchUncheckedUpdateManyWithoutSessionNestedInput
   comments?: Prisma.SessionCommentUncheckedUpdateManyWithoutSessionNestedInput
@@ -809,6 +940,7 @@ export type SessionCreateWithoutCommentsInput = {
   maxPlayers?: number | null
   season: Prisma.SeasonCreateNestedOneWithoutSessionsInput
   organizer: Prisma.PlayerCreateNestedOneWithoutOrganizedSessionsInput
+  mvp?: Prisma.PlayerCreateNestedOneWithoutMvpSessionsInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutSessionInput
   teams?: Prisma.TeamCreateNestedManyWithoutSessionInput
   matches?: Prisma.MatchCreateNestedManyWithoutSessionInput
@@ -823,6 +955,7 @@ export type SessionUncheckedCreateWithoutCommentsInput = {
   lastStatusEmailSentAt?: Date | string | null
   subjectPrefix?: string | null
   maxPlayers?: number | null
+  mvpPlayerId?: string | null
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutSessionInput
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutSessionInput
   matches?: Prisma.MatchUncheckedCreateNestedManyWithoutSessionInput
@@ -853,6 +986,7 @@ export type SessionUpdateWithoutCommentsInput = {
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   season?: Prisma.SeasonUpdateOneRequiredWithoutSessionsNestedInput
   organizer?: Prisma.PlayerUpdateOneRequiredWithoutOrganizedSessionsNestedInput
+  mvp?: Prisma.PlayerUpdateOneWithoutMvpSessionsNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutSessionNestedInput
   teams?: Prisma.TeamUpdateManyWithoutSessionNestedInput
   matches?: Prisma.MatchUpdateManyWithoutSessionNestedInput
@@ -867,6 +1001,7 @@ export type SessionUncheckedUpdateWithoutCommentsInput = {
   lastStatusEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  mvpPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutSessionNestedInput
   teams?: Prisma.TeamUncheckedUpdateManyWithoutSessionNestedInput
   matches?: Prisma.MatchUncheckedUpdateManyWithoutSessionNestedInput
@@ -881,6 +1016,7 @@ export type SessionCreateWithoutTeamsInput = {
   maxPlayers?: number | null
   season: Prisma.SeasonCreateNestedOneWithoutSessionsInput
   organizer: Prisma.PlayerCreateNestedOneWithoutOrganizedSessionsInput
+  mvp?: Prisma.PlayerCreateNestedOneWithoutMvpSessionsInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutSessionInput
   matches?: Prisma.MatchCreateNestedManyWithoutSessionInput
   comments?: Prisma.SessionCommentCreateNestedManyWithoutSessionInput
@@ -895,6 +1031,7 @@ export type SessionUncheckedCreateWithoutTeamsInput = {
   lastStatusEmailSentAt?: Date | string | null
   subjectPrefix?: string | null
   maxPlayers?: number | null
+  mvpPlayerId?: string | null
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutSessionInput
   matches?: Prisma.MatchUncheckedCreateNestedManyWithoutSessionInput
   comments?: Prisma.SessionCommentUncheckedCreateNestedManyWithoutSessionInput
@@ -925,6 +1062,7 @@ export type SessionUpdateWithoutTeamsInput = {
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   season?: Prisma.SeasonUpdateOneRequiredWithoutSessionsNestedInput
   organizer?: Prisma.PlayerUpdateOneRequiredWithoutOrganizedSessionsNestedInput
+  mvp?: Prisma.PlayerUpdateOneWithoutMvpSessionsNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutSessionNestedInput
   matches?: Prisma.MatchUpdateManyWithoutSessionNestedInput
   comments?: Prisma.SessionCommentUpdateManyWithoutSessionNestedInput
@@ -939,6 +1077,7 @@ export type SessionUncheckedUpdateWithoutTeamsInput = {
   lastStatusEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  mvpPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutSessionNestedInput
   matches?: Prisma.MatchUncheckedUpdateManyWithoutSessionNestedInput
   comments?: Prisma.SessionCommentUncheckedUpdateManyWithoutSessionNestedInput
@@ -953,6 +1092,7 @@ export type SessionCreateWithoutMatchesInput = {
   maxPlayers?: number | null
   season: Prisma.SeasonCreateNestedOneWithoutSessionsInput
   organizer: Prisma.PlayerCreateNestedOneWithoutOrganizedSessionsInput
+  mvp?: Prisma.PlayerCreateNestedOneWithoutMvpSessionsInput
   registrations?: Prisma.SessionRegistrationCreateNestedManyWithoutSessionInput
   teams?: Prisma.TeamCreateNestedManyWithoutSessionInput
   comments?: Prisma.SessionCommentCreateNestedManyWithoutSessionInput
@@ -967,6 +1107,7 @@ export type SessionUncheckedCreateWithoutMatchesInput = {
   lastStatusEmailSentAt?: Date | string | null
   subjectPrefix?: string | null
   maxPlayers?: number | null
+  mvpPlayerId?: string | null
   registrations?: Prisma.SessionRegistrationUncheckedCreateNestedManyWithoutSessionInput
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutSessionInput
   comments?: Prisma.SessionCommentUncheckedCreateNestedManyWithoutSessionInput
@@ -997,6 +1138,7 @@ export type SessionUpdateWithoutMatchesInput = {
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   season?: Prisma.SeasonUpdateOneRequiredWithoutSessionsNestedInput
   organizer?: Prisma.PlayerUpdateOneRequiredWithoutOrganizedSessionsNestedInput
+  mvp?: Prisma.PlayerUpdateOneWithoutMvpSessionsNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutSessionNestedInput
   teams?: Prisma.TeamUpdateManyWithoutSessionNestedInput
   comments?: Prisma.SessionCommentUpdateManyWithoutSessionNestedInput
@@ -1011,6 +1153,7 @@ export type SessionUncheckedUpdateWithoutMatchesInput = {
   lastStatusEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  mvpPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutSessionNestedInput
   teams?: Prisma.TeamUncheckedUpdateManyWithoutSessionNestedInput
   comments?: Prisma.SessionCommentUncheckedUpdateManyWithoutSessionNestedInput
@@ -1024,6 +1167,18 @@ export type SessionCreateManyOrganizerInput = {
   lastStatusEmailSentAt?: Date | string | null
   subjectPrefix?: string | null
   maxPlayers?: number | null
+  mvpPlayerId?: string | null
+}
+
+export type SessionCreateManyMvpInput = {
+  id?: string
+  seasonId: string
+  date: Date | string
+  status?: $Enums.SessionStatus
+  organizerId: string
+  lastStatusEmailSentAt?: Date | string | null
+  subjectPrefix?: string | null
+  maxPlayers?: number | null
 }
 
 export type SessionUpdateWithoutOrganizerInput = {
@@ -1034,6 +1189,7 @@ export type SessionUpdateWithoutOrganizerInput = {
   subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   season?: Prisma.SeasonUpdateOneRequiredWithoutSessionsNestedInput
+  mvp?: Prisma.PlayerUpdateOneWithoutMvpSessionsNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutSessionNestedInput
   teams?: Prisma.TeamUpdateManyWithoutSessionNestedInput
   matches?: Prisma.MatchUpdateManyWithoutSessionNestedInput
@@ -1048,6 +1204,7 @@ export type SessionUncheckedUpdateWithoutOrganizerInput = {
   lastStatusEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  mvpPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutSessionNestedInput
   teams?: Prisma.TeamUncheckedUpdateManyWithoutSessionNestedInput
   matches?: Prisma.MatchUncheckedUpdateManyWithoutSessionNestedInput
@@ -1062,6 +1219,48 @@ export type SessionUncheckedUpdateManyWithoutOrganizerInput = {
   lastStatusEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  mvpPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type SessionUpdateWithoutMvpInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSessionStatusFieldUpdateOperationsInput | $Enums.SessionStatus
+  lastStatusEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  season?: Prisma.SeasonUpdateOneRequiredWithoutSessionsNestedInput
+  organizer?: Prisma.PlayerUpdateOneRequiredWithoutOrganizedSessionsNestedInput
+  registrations?: Prisma.SessionRegistrationUpdateManyWithoutSessionNestedInput
+  teams?: Prisma.TeamUpdateManyWithoutSessionNestedInput
+  matches?: Prisma.MatchUpdateManyWithoutSessionNestedInput
+  comments?: Prisma.SessionCommentUpdateManyWithoutSessionNestedInput
+}
+
+export type SessionUncheckedUpdateWithoutMvpInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  seasonId?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSessionStatusFieldUpdateOperationsInput | $Enums.SessionStatus
+  organizerId?: Prisma.StringFieldUpdateOperationsInput | string
+  lastStatusEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutSessionNestedInput
+  teams?: Prisma.TeamUncheckedUpdateManyWithoutSessionNestedInput
+  matches?: Prisma.MatchUncheckedUpdateManyWithoutSessionNestedInput
+  comments?: Prisma.SessionCommentUncheckedUpdateManyWithoutSessionNestedInput
+}
+
+export type SessionUncheckedUpdateManyWithoutMvpInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  seasonId?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSessionStatusFieldUpdateOperationsInput | $Enums.SessionStatus
+  organizerId?: Prisma.StringFieldUpdateOperationsInput | string
+  lastStatusEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type SessionCreateManySeasonInput = {
@@ -1072,6 +1271,7 @@ export type SessionCreateManySeasonInput = {
   lastStatusEmailSentAt?: Date | string | null
   subjectPrefix?: string | null
   maxPlayers?: number | null
+  mvpPlayerId?: string | null
 }
 
 export type SessionUpdateWithoutSeasonInput = {
@@ -1082,6 +1282,7 @@ export type SessionUpdateWithoutSeasonInput = {
   subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   organizer?: Prisma.PlayerUpdateOneRequiredWithoutOrganizedSessionsNestedInput
+  mvp?: Prisma.PlayerUpdateOneWithoutMvpSessionsNestedInput
   registrations?: Prisma.SessionRegistrationUpdateManyWithoutSessionNestedInput
   teams?: Prisma.TeamUpdateManyWithoutSessionNestedInput
   matches?: Prisma.MatchUpdateManyWithoutSessionNestedInput
@@ -1096,6 +1297,7 @@ export type SessionUncheckedUpdateWithoutSeasonInput = {
   lastStatusEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  mvpPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrations?: Prisma.SessionRegistrationUncheckedUpdateManyWithoutSessionNestedInput
   teams?: Prisma.TeamUncheckedUpdateManyWithoutSessionNestedInput
   matches?: Prisma.MatchUncheckedUpdateManyWithoutSessionNestedInput
@@ -1110,6 +1312,7 @@ export type SessionUncheckedUpdateManyWithoutSeasonInput = {
   lastStatusEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxPlayers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  mvpPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1179,8 +1382,10 @@ export type SessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   lastStatusEmailSentAt?: boolean
   subjectPrefix?: boolean
   maxPlayers?: boolean
+  mvpPlayerId?: boolean
   season?: boolean | Prisma.SeasonDefaultArgs<ExtArgs>
   organizer?: boolean | Prisma.PlayerDefaultArgs<ExtArgs>
+  mvp?: boolean | Prisma.Session$mvpArgs<ExtArgs>
   registrations?: boolean | Prisma.Session$registrationsArgs<ExtArgs>
   teams?: boolean | Prisma.Session$teamsArgs<ExtArgs>
   matches?: boolean | Prisma.Session$matchesArgs<ExtArgs>
@@ -1197,8 +1402,10 @@ export type SessionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   lastStatusEmailSentAt?: boolean
   subjectPrefix?: boolean
   maxPlayers?: boolean
+  mvpPlayerId?: boolean
   season?: boolean | Prisma.SeasonDefaultArgs<ExtArgs>
   organizer?: boolean | Prisma.PlayerDefaultArgs<ExtArgs>
+  mvp?: boolean | Prisma.Session$mvpArgs<ExtArgs>
 }, ExtArgs["result"]["session"]>
 
 export type SessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1210,8 +1417,10 @@ export type SessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   lastStatusEmailSentAt?: boolean
   subjectPrefix?: boolean
   maxPlayers?: boolean
+  mvpPlayerId?: boolean
   season?: boolean | Prisma.SeasonDefaultArgs<ExtArgs>
   organizer?: boolean | Prisma.PlayerDefaultArgs<ExtArgs>
+  mvp?: boolean | Prisma.Session$mvpArgs<ExtArgs>
 }, ExtArgs["result"]["session"]>
 
 export type SessionSelectScalar = {
@@ -1223,12 +1432,14 @@ export type SessionSelectScalar = {
   lastStatusEmailSentAt?: boolean
   subjectPrefix?: boolean
   maxPlayers?: boolean
+  mvpPlayerId?: boolean
 }
 
-export type SessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "seasonId" | "date" | "status" | "organizerId" | "lastStatusEmailSentAt" | "subjectPrefix" | "maxPlayers", ExtArgs["result"]["session"]>
+export type SessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "seasonId" | "date" | "status" | "organizerId" | "lastStatusEmailSentAt" | "subjectPrefix" | "maxPlayers" | "mvpPlayerId", ExtArgs["result"]["session"]>
 export type SessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   season?: boolean | Prisma.SeasonDefaultArgs<ExtArgs>
   organizer?: boolean | Prisma.PlayerDefaultArgs<ExtArgs>
+  mvp?: boolean | Prisma.Session$mvpArgs<ExtArgs>
   registrations?: boolean | Prisma.Session$registrationsArgs<ExtArgs>
   teams?: boolean | Prisma.Session$teamsArgs<ExtArgs>
   matches?: boolean | Prisma.Session$matchesArgs<ExtArgs>
@@ -1238,10 +1449,12 @@ export type SessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type SessionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   season?: boolean | Prisma.SeasonDefaultArgs<ExtArgs>
   organizer?: boolean | Prisma.PlayerDefaultArgs<ExtArgs>
+  mvp?: boolean | Prisma.Session$mvpArgs<ExtArgs>
 }
 export type SessionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   season?: boolean | Prisma.SeasonDefaultArgs<ExtArgs>
   organizer?: boolean | Prisma.PlayerDefaultArgs<ExtArgs>
+  mvp?: boolean | Prisma.Session$mvpArgs<ExtArgs>
 }
 
 export type $SessionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1249,6 +1462,7 @@ export type $SessionPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     season: Prisma.$SeasonPayload<ExtArgs>
     organizer: Prisma.$PlayerPayload<ExtArgs>
+    mvp: Prisma.$PlayerPayload<ExtArgs> | null
     registrations: Prisma.$SessionRegistrationPayload<ExtArgs>[]
     teams: Prisma.$TeamPayload<ExtArgs>[]
     matches: Prisma.$MatchPayload<ExtArgs>[]
@@ -1263,6 +1477,7 @@ export type $SessionPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     lastStatusEmailSentAt: Date | null
     subjectPrefix: string | null
     maxPlayers: number | null
+    mvpPlayerId: string | null
   }, ExtArgs["result"]["session"]>
   composites: {}
 }
@@ -1659,6 +1874,7 @@ export interface Prisma__SessionClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   season<T extends Prisma.SeasonDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SeasonDefaultArgs<ExtArgs>>): Prisma.Prisma__SeasonClient<runtime.Types.Result.GetResult<Prisma.$SeasonPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   organizer<T extends Prisma.PlayerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlayerDefaultArgs<ExtArgs>>): Prisma.Prisma__PlayerClient<runtime.Types.Result.GetResult<Prisma.$PlayerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  mvp<T extends Prisma.Session$mvpArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Session$mvpArgs<ExtArgs>>): Prisma.Prisma__PlayerClient<runtime.Types.Result.GetResult<Prisma.$PlayerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   registrations<T extends Prisma.Session$registrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Session$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teams<T extends Prisma.Session$teamsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Session$teamsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   matches<T extends Prisma.Session$matchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Session$matchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1700,6 +1916,7 @@ export interface SessionFieldRefs {
   readonly lastStatusEmailSentAt: Prisma.FieldRef<"Session", 'DateTime'>
   readonly subjectPrefix: Prisma.FieldRef<"Session", 'String'>
   readonly maxPlayers: Prisma.FieldRef<"Session", 'Int'>
+  readonly mvpPlayerId: Prisma.FieldRef<"Session", 'String'>
 }
     
 
@@ -2098,6 +2315,25 @@ export type SessionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Sessions to delete.
    */
   limit?: number
+}
+
+/**
+ * Session.mvp
+ */
+export type Session$mvpArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Player
+   */
+  select?: Prisma.PlayerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Player
+   */
+  omit?: Prisma.PlayerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlayerInclude<ExtArgs> | null
+  where?: Prisma.PlayerWhereInput
 }
 
 /**

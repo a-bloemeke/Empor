@@ -1,4 +1,5 @@
 import { auth } from "@/auth"
+import { db } from "@/lib/db"
 import { SessionProvider } from "next-auth/react"
 import { Nav } from "@/components/app/nav"
 import { Toaster } from "@/components/ui/sonner"
@@ -8,6 +9,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const session = await auth()
   const isOrganizer = session?.user?.role === "ORGANIZER"
   const env = process.env.APP_ENV ?? process.env.NEXT_PUBLIC_ENV
+
+  const bannersConfig = await db.appConfig.findUnique({ where: { key: "banners" } }).catch(() => null)
+  let banners: { id: string; message: string }[] = []
+  try { banners = bannersConfig ? JSON.parse(bannersConfig.value) : [] } catch { banners = [] }
+  const tickerText = banners.map((b) => b.message).join("   ✦   ")
 
   return (
     <SessionProvider session={session}>
@@ -20,6 +26,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         {env === "preview" && (
           <div className="bg-purple-500 text-white text-xs font-bold text-center py-0.5 tracking-wide uppercase">
             PREVIEW environment
+          </div>
+        )}
+        {banners.length > 0 && (
+          <div className="overflow-hidden border-b border-amber-300 bg-amber-50 dark:bg-amber-950/30 dark:border-amber-700 py-1.5">
+            <span className="animate-ticker text-sm text-amber-800 dark:text-amber-300 font-medium">
+              📢&nbsp;&nbsp;{tickerText}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            </span>
           </div>
         )}
         <Nav isOrganizer={isOrganizer} />
