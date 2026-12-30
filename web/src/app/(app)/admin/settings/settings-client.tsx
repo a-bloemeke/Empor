@@ -5,14 +5,16 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { saveEmailFrom, saveRequireApproval, recomputeBeerStats, recomputeResponseStats } from "./actions"
+import { saveEmailFrom, saveRequireApproval, recomputeBeerStats, recomputeResponseStats, saveBanners } from "./actions"
 import { toast } from "sonner"
 import { useTranslations } from "next-intl"
 
-export function SettingsClient({ emailFrom, requireApproval }: { emailFrom: string; requireApproval: boolean }) {
+export function SettingsClient({ emailFrom, requireApproval, banners: initialBanners }: { emailFrom: string; requireApproval: boolean; banners: { id: string; message: string }[] }) {
   const t = useTranslations("admin.settings")
   const [value, setValue] = useState(emailFrom)
   const [approvalEnabled, setApprovalEnabled] = useState(requireApproval)
+  const [banners, setBanners] = useState(initialBanners)
+  const [newBanner, setNewBanner] = useState("")
   const [pending, startTransition] = useTransition()
 
   function handleSave() {
@@ -35,6 +37,31 @@ export function SettingsClient({ emailFrom, requireApproval }: { emailFrom: stri
       } catch (e) {
         toast.error((e as Error).message)
       }
+    })
+  }
+
+  function handleAddBanner() {
+    const msg = newBanner.trim()
+    if (!msg) return
+    const next = [...banners, { id: crypto.randomUUID(), message: msg }]
+    setNewBanner("")
+    setBanners(next)
+    startTransition(async () => {
+      try {
+        await saveBanners(next)
+        toast.success("Banner gespeichert.")
+      } catch (e) { toast.error((e as Error).message) }
+    })
+  }
+
+  function handleRemoveBanner(id: string) {
+    const next = banners.filter((b) => b.id !== id)
+    setBanners(next)
+    startTransition(async () => {
+      try {
+        await saveBanners(next)
+        toast.success("Banner entfernt.")
+      } catch (e) { toast.error((e as Error).message) }
     })
   }
 
@@ -147,6 +174,41 @@ export function SettingsClient({ emailFrom, requireApproval }: { emailFrom: stri
               })}
             >
               {pending ? "Berechne..." : "Neu berechnen"}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">📢 Laufband-Nachrichten</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <p className="text-xs text-muted-foreground">Nachrichten, die als scrollendes Laufband auf allen Seiten angezeigt werden.</p>
+          {banners.length > 0 && (
+            <ul className="space-y-1.5">
+              {banners.map((b) => (
+                <li key={b.id} className="flex items-center gap-2 text-sm bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded px-3 py-1.5">
+                  <span className="flex-1">{b.message}</span>
+                  <button
+                    onClick={() => handleRemoveBanner(b.id)}
+                    disabled={pending}
+                    className="text-muted-foreground hover:text-destructive shrink-0"
+                    title="Entfernen"
+                  >×</button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="flex gap-2">
+            <Input
+              value={newBanner}
+              onChange={(e) => setNewBanner(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter") handleAddBanner() }}
+              placeholder="Neue Nachricht eingeben…"
+              className="max-w-sm"
+            />
+            <Button onClick={handleAddBanner} disabled={pending || !newBanner.trim()}>
+              Hinzufügen
             </Button>
           </div>
         </CardContent>

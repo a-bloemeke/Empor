@@ -47,3 +47,16 @@ export async function recomputeResponseStats() {
   await rebuildAllResponseStats()
   revalidatePath("/stats")
 }
+
+export async function saveBanners(banners: { id: string; message: string }[]) {
+  const session = await auth()
+  if (session?.user?.role !== "ORGANIZER") throw new Error("Unauthorized")
+
+  await db.appConfig.upsert({
+    where: { key: "banners" },
+    update: { value: JSON.stringify(banners) },
+    create: { key: "banners", value: JSON.stringify(banners) },
+  })
+
+  revalidatePath("/", "layout")
+}

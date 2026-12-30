@@ -204,6 +204,26 @@ export async function computeAndSaveStats(sessionId: string, pointsScope: Points
       })
     }
   }
+
+  // Auto-set MVP: player with highest goals+assists; ties broken by goals
+  if (allPlayerIds.size > 0) {
+    let mvpPlayerId: string | null = null
+    let mvpScore = -1
+    let mvpGoals = -1
+    for (const playerId of allPlayerIds) {
+      const g = playerGoals.get(playerId) ?? 0
+      const a = playerAssists.get(playerId) ?? 0
+      const s = g + a
+      if (s > mvpScore || (s === mvpScore && g > mvpGoals)) {
+        mvpScore = s
+        mvpGoals = g
+        mvpPlayerId = playerId
+      }
+    }
+    if (mvpScore > 0 && mvpPlayerId) {
+      await db.session.update({ where: { id: sessionId }, data: { mvpPlayerId } })
+    }
+  }
 }
 
 // Recomputes beer stats from scratch for the given players across all completed sessions.
