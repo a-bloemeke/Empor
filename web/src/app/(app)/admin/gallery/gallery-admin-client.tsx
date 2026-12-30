@@ -15,6 +15,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { createAlbum, updateAlbum, deleteAlbum } from "./actions"
+import { useTranslations } from "next-intl"
 
 type Album = {
   id: string
@@ -40,6 +41,7 @@ function AlbumForm({
   onCancel: () => void
   submitLabel: string
 }) {
+  const t = useTranslations("gallery.admin")
   const [title, setTitle] = useState(initial?.title ?? "")
   const [description, setDescription] = useState(initial?.description ?? "")
   const [eventId, setEventId] = useState(initial?.eventId ?? "")
@@ -47,28 +49,28 @@ function AlbumForm({
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
-        <Label>Titel</Label>
-        <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Albumname" />
+        <Label>{t("titleLabel")}</Label>
+        <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("titlePlaceholder")} />
       </div>
       <div className="space-y-1.5">
-        <Label>Beschreibung (optional)</Label>
-        <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder="Kurze Beschreibung…" />
+        <Label>{t("descriptionLabel")}</Label>
+        <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder={t("descriptionPlaceholder")} />
       </div>
       <div className="space-y-1.5">
-        <Label>Verknüpftes Event (optional)</Label>
+        <Label>{t("eventLabel")}</Label>
         <select
           value={eventId}
           onChange={(e) => setEventId(e.target.value)}
           className="w-full rounded-md border bg-background px-3 py-2 text-sm"
         >
-          <option value="">— Kein Event —</option>
+          <option value="">{t("noEvent")}</option>
           {events.map((ev) => (
             <option key={ev.id} value={ev.id}>{ev.title}</option>
           ))}
         </select>
       </div>
       <div className="flex justify-end gap-2">
-        <Button variant="ghost" onClick={onCancel}>Abbrechen</Button>
+        <Button variant="ghost" onClick={onCancel}>{t("cancelBtn")}</Button>
         <Button onClick={() => onSubmit(title, description, eventId || null)}>{submitLabel}</Button>
       </div>
     </div>
@@ -76,6 +78,7 @@ function AlbumForm({
 }
 
 export function GalleryAdminClient({ albums: initial, events }: { albums: Album[]; events: Event[] }) {
+  const t = useTranslations("gallery.admin")
   const [albums, setAlbums] = useState(initial)
   const [createOpen, setCreateOpen] = useState(false)
   const [editAlbum, setEditAlbum] = useState<Album | null>(null)
@@ -85,7 +88,7 @@ export function GalleryAdminClient({ albums: initial, events }: { albums: Album[
     try {
       const res = await createAlbum(title, description, eventId)
       if ("error" in res) { toast.error(res.error); return }
-      toast.success("Album erstellt")
+      toast.success(t("albumCreated"))
       setCreateOpen(false)
       window.location.reload()
     } catch (e) { toast.error((e as Error).message) }
@@ -96,20 +99,20 @@ export function GalleryAdminClient({ albums: initial, events }: { albums: Album[
     try {
       const res = await updateAlbum(editAlbum.id, title, description, eventId)
       if ("error" in res) { toast.error(res.error); return }
-      toast.success("Album aktualisiert")
+      toast.success(t("albumUpdated"))
       setEditAlbum(null)
       window.location.reload()
     } catch (e) { toast.error((e as Error).message) }
   }
 
   function handleDelete(albumId: string, title: string) {
-    if (!confirm(`Album "${title}" und alle darin enthaltenen Fotos wirklich löschen?`)) return
+    if (!confirm(t("confirmDelete", { title }))) return
     startTransition(async () => {
       try {
         const res = await deleteAlbum(albumId)
         if ("error" in res) { toast.error(res.error); return }
         setAlbums((prev) => prev.filter((a) => a.id !== albumId))
-        toast.success("Album gelöscht")
+        toast.success(t("albumDeleted"))
       } catch (e) { toast.error((e as Error).message) }
     })
   }
@@ -117,24 +120,24 @@ export function GalleryAdminClient({ albums: initial, events }: { albums: Album[
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Galerie verwalten</h1>
+        <h1 className="text-2xl font-bold">{t("title")}</h1>
         <Dialog open={createOpen} onOpenChange={setCreateOpen}>
           <DialogTrigger>
             <Button size="sm" className="bg-amber-500 hover:bg-amber-600 text-white">
-              <PlusIcon className="mr-1.5 size-4" /> Neues Album
+              <PlusIcon className="mr-1.5 size-4" /> {t("newAlbum")}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Neues Album erstellen</DialogTitle>
+              <DialogTitle>{t("createAlbumTitle")}</DialogTitle>
             </DialogHeader>
-            <AlbumForm events={events} onSubmit={handleCreate} onCancel={() => setCreateOpen(false)} submitLabel="Erstellen" />
+            <AlbumForm events={events} onSubmit={handleCreate} onCancel={() => setCreateOpen(false)} submitLabel={t("createBtn")} />
           </DialogContent>
         </Dialog>
       </div>
 
       {albums.length === 0 ? (
-        <p className="text-muted-foreground">Noch keine Alben vorhanden.</p>
+        <p className="text-muted-foreground">{t("noAlbums")}</p>
       ) : (
         <div className="space-y-3">
           {albums.map((album) => (
@@ -142,7 +145,7 @@ export function GalleryAdminClient({ albums: initial, events }: { albums: Album[
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="font-medium">{album.title}</span>
-                  <span className="text-xs text-muted-foreground">({album.photoCount} Fotos)</span>
+                  <span className="text-xs text-muted-foreground">{t("photoCount", { count: album.photoCount })}</span>
                   {album.event && (
                     <span className="text-xs rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-2 py-0.5">
                       {album.event.title}
@@ -150,7 +153,7 @@ export function GalleryAdminClient({ albums: initial, events }: { albums: Album[
                   )}
                 </div>
                 {album.description && <p className="mt-0.5 text-sm text-muted-foreground line-clamp-1">{album.description}</p>}
-                <p className="mt-0.5 text-xs text-muted-foreground">von {album.createdByName}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{t("createdBy", { name: album.createdByName })}</p>
               </div>
               <div className="flex shrink-0 items-center gap-1">
                 <Button variant="ghost" size="sm" onClick={() => window.open(`/gallery/${album.id}`, "_blank")}>
@@ -172,7 +175,7 @@ export function GalleryAdminClient({ albums: initial, events }: { albums: Album[
       <Dialog open={!!editAlbum} onOpenChange={(o) => { if (!o) setEditAlbum(null) }}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Album bearbeiten</DialogTitle>
+            <DialogTitle>{t("editAlbumTitle")}</DialogTitle>
           </DialogHeader>
           {editAlbum && (
             <AlbumForm
@@ -180,7 +183,7 @@ export function GalleryAdminClient({ albums: initial, events }: { albums: Album[
               events={events}
               onSubmit={handleUpdate}
               onCancel={() => setEditAlbum(null)}
-              submitLabel="Speichern"
+              submitLabel={t("saveBtn")}
             />
           )}
         </DialogContent>

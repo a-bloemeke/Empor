@@ -243,12 +243,11 @@ export async function registerSelf(sessionId: string) {
       return
     }
   } else {
-    const requireApproval = await db.appConfig.findUnique({ where: { key: "requireApproval" } })
-    let status: RegistrationStatus = requireApproval?.value === "true" ? "PENDING" : "REGISTERED"
+    let status: RegistrationStatus = "REGISTERED"
 
-    // Check capacity if not already going to PENDING
+    // Check capacity
     const cap2 = s.maxPlayers ?? 12
-    if (status === "REGISTERED") {
+    {
       const registeredCount = await db.sessionRegistration.count({
         where: { sessionId, status: "REGISTERED" },
       })
@@ -265,10 +264,6 @@ export async function registerSelf(sessionId: string) {
         status,
       },
     })
-    if (status === "PENDING") {
-      revalidatePath("/schedule")
-      return
-    }
     if (status === "WAITLISTED") {
       const player = await db.player.findUnique({
         where: { id: authSession.user.id },

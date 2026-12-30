@@ -29,9 +29,11 @@ export async function POST(req: NextRequest) {
   }
 
   const passwordHash = await bcrypt.hash(password, 12)
+  const requireApproval = await db.appConfig.findUnique({ where: { key: "requireApproval" } })
+  const active = requireApproval?.value === "false"
 
   await db.player.create({
-    data: { firstName, lastName, email, passwordHash, active: false },
+    data: { firstName, lastName, email, passwordHash, active },
   })
 
   await notifyOrganizersNewPlayer({ firstName, lastName, email })

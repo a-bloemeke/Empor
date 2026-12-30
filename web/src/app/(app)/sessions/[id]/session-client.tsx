@@ -450,7 +450,8 @@ function RegistrationPanel({
     setActionId(playerId)
     startTransition(async () => {
       try {
-        await approveRegistration(session.id, playerId)
+        const res = await approveRegistration(session.id, playerId)
+        if (res && "error" in res) { toast.error(res.error); return }
         toast.success("Anmeldung bestätigt.")
       } catch (e) { toast.error((e as Error).message) }
       finally { setActionId(null) }
@@ -461,7 +462,8 @@ function RegistrationPanel({
     setActionId(playerId)
     startTransition(async () => {
       try {
-        await rejectRegistration(session.id, playerId)
+        const res = await rejectRegistration(session.id, playerId)
+        if (res && "error" in res) { toast.error(res.error); return }
         toast.success("Anmeldung abgelehnt.")
       } catch (e) { toast.error((e as Error).message) }
       finally { setActionId(null) }
