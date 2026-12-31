@@ -20,8 +20,18 @@ export type PhotoAlbumModel = runtime.Types.Result.DefaultSelection<Prisma.$Phot
 
 export type AggregatePhotoAlbum = {
   _count: PhotoAlbumCountAggregateOutputType | null
+  _avg: PhotoAlbumAvgAggregateOutputType | null
+  _sum: PhotoAlbumSumAggregateOutputType | null
   _min: PhotoAlbumMinAggregateOutputType | null
   _max: PhotoAlbumMaxAggregateOutputType | null
+}
+
+export type PhotoAlbumAvgAggregateOutputType = {
+  sortOrder: number | null
+}
+
+export type PhotoAlbumSumAggregateOutputType = {
+  sortOrder: number | null
 }
 
 export type PhotoAlbumMinAggregateOutputType = {
@@ -31,6 +41,8 @@ export type PhotoAlbumMinAggregateOutputType = {
   eventId: string | null
   createdById: string | null
   createdAt: Date | null
+  sortOrder: number | null
+  spotlighted: boolean | null
 }
 
 export type PhotoAlbumMaxAggregateOutputType = {
@@ -40,6 +52,8 @@ export type PhotoAlbumMaxAggregateOutputType = {
   eventId: string | null
   createdById: string | null
   createdAt: Date | null
+  sortOrder: number | null
+  spotlighted: boolean | null
 }
 
 export type PhotoAlbumCountAggregateOutputType = {
@@ -49,9 +63,19 @@ export type PhotoAlbumCountAggregateOutputType = {
   eventId: number
   createdById: number
   createdAt: number
+  sortOrder: number
+  spotlighted: number
   _all: number
 }
 
+
+export type PhotoAlbumAvgAggregateInputType = {
+  sortOrder?: true
+}
+
+export type PhotoAlbumSumAggregateInputType = {
+  sortOrder?: true
+}
 
 export type PhotoAlbumMinAggregateInputType = {
   id?: true
@@ -60,6 +84,8 @@ export type PhotoAlbumMinAggregateInputType = {
   eventId?: true
   createdById?: true
   createdAt?: true
+  sortOrder?: true
+  spotlighted?: true
 }
 
 export type PhotoAlbumMaxAggregateInputType = {
@@ -69,6 +95,8 @@ export type PhotoAlbumMaxAggregateInputType = {
   eventId?: true
   createdById?: true
   createdAt?: true
+  sortOrder?: true
+  spotlighted?: true
 }
 
 export type PhotoAlbumCountAggregateInputType = {
@@ -78,6 +106,8 @@ export type PhotoAlbumCountAggregateInputType = {
   eventId?: true
   createdById?: true
   createdAt?: true
+  sortOrder?: true
+  spotlighted?: true
   _all?: true
 }
 
@@ -119,6 +149,18 @@ export type PhotoAlbumAggregateArgs<ExtArgs extends runtime.Types.Extensions.Int
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: PhotoAlbumAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: PhotoAlbumSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: PhotoAlbumMinAggregateInputType
@@ -149,6 +191,8 @@ export type PhotoAlbumGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   _count?: PhotoAlbumCountAggregateInputType | true
+  _avg?: PhotoAlbumAvgAggregateInputType
+  _sum?: PhotoAlbumSumAggregateInputType
   _min?: PhotoAlbumMinAggregateInputType
   _max?: PhotoAlbumMaxAggregateInputType
 }
@@ -160,7 +204,11 @@ export type PhotoAlbumGroupByOutputType = {
   eventId: string | null
   createdById: string
   createdAt: Date
+  sortOrder: number
+  spotlighted: boolean
   _count: PhotoAlbumCountAggregateOutputType | null
+  _avg: PhotoAlbumAvgAggregateOutputType | null
+  _sum: PhotoAlbumSumAggregateOutputType | null
   _min: PhotoAlbumMinAggregateOutputType | null
   _max: PhotoAlbumMaxAggregateOutputType | null
 }
@@ -190,6 +238,8 @@ export type PhotoAlbumWhereInput = {
   eventId?: Prisma.StringNullableFilter<"PhotoAlbum"> | string | null
   createdById?: Prisma.StringFilter<"PhotoAlbum"> | string
   createdAt?: Prisma.DateTimeFilter<"PhotoAlbum"> | Date | string
+  sortOrder?: Prisma.IntFilter<"PhotoAlbum"> | number
+  spotlighted?: Prisma.BoolFilter<"PhotoAlbum"> | boolean
   event?: Prisma.XOR<Prisma.EventNullableScalarRelationFilter, Prisma.EventWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.PlayerScalarRelationFilter, Prisma.PlayerWhereInput>
   photos?: Prisma.PhotoListRelationFilter
@@ -202,6 +252,8 @@ export type PhotoAlbumOrderByWithRelationInput = {
   eventId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
+  spotlighted?: Prisma.SortOrder
   event?: Prisma.EventOrderByWithRelationInput
   createdBy?: Prisma.PlayerOrderByWithRelationInput
   photos?: Prisma.PhotoOrderByRelationAggregateInput
@@ -217,6 +269,8 @@ export type PhotoAlbumWhereUniqueInput = Prisma.AtLeast<{
   eventId?: Prisma.StringNullableFilter<"PhotoAlbum"> | string | null
   createdById?: Prisma.StringFilter<"PhotoAlbum"> | string
   createdAt?: Prisma.DateTimeFilter<"PhotoAlbum"> | Date | string
+  sortOrder?: Prisma.IntFilter<"PhotoAlbum"> | number
+  spotlighted?: Prisma.BoolFilter<"PhotoAlbum"> | boolean
   event?: Prisma.XOR<Prisma.EventNullableScalarRelationFilter, Prisma.EventWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.PlayerScalarRelationFilter, Prisma.PlayerWhereInput>
   photos?: Prisma.PhotoListRelationFilter
@@ -229,9 +283,13 @@ export type PhotoAlbumOrderByWithAggregationInput = {
   eventId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
+  spotlighted?: Prisma.SortOrder
   _count?: Prisma.PhotoAlbumCountOrderByAggregateInput
+  _avg?: Prisma.PhotoAlbumAvgOrderByAggregateInput
   _max?: Prisma.PhotoAlbumMaxOrderByAggregateInput
   _min?: Prisma.PhotoAlbumMinOrderByAggregateInput
+  _sum?: Prisma.PhotoAlbumSumOrderByAggregateInput
 }
 
 export type PhotoAlbumScalarWhereWithAggregatesInput = {
@@ -244,6 +302,8 @@ export type PhotoAlbumScalarWhereWithAggregatesInput = {
   eventId?: Prisma.StringNullableWithAggregatesFilter<"PhotoAlbum"> | string | null
   createdById?: Prisma.StringWithAggregatesFilter<"PhotoAlbum"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PhotoAlbum"> | Date | string
+  sortOrder?: Prisma.IntWithAggregatesFilter<"PhotoAlbum"> | number
+  spotlighted?: Prisma.BoolWithAggregatesFilter<"PhotoAlbum"> | boolean
 }
 
 export type PhotoAlbumCreateInput = {
@@ -251,6 +311,8 @@ export type PhotoAlbumCreateInput = {
   title: string
   description?: string | null
   createdAt?: Date | string
+  sortOrder?: number
+  spotlighted?: boolean
   event?: Prisma.EventCreateNestedOneWithoutPhotoAlbumsInput
   createdBy: Prisma.PlayerCreateNestedOneWithoutCreatedAlbumsInput
   photos?: Prisma.PhotoCreateNestedManyWithoutAlbumInput
@@ -263,6 +325,8 @@ export type PhotoAlbumUncheckedCreateInput = {
   eventId?: string | null
   createdById: string
   createdAt?: Date | string
+  sortOrder?: number
+  spotlighted?: boolean
   photos?: Prisma.PhotoUncheckedCreateNestedManyWithoutAlbumInput
 }
 
@@ -271,6 +335,8 @@ export type PhotoAlbumUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  spotlighted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   event?: Prisma.EventUpdateOneWithoutPhotoAlbumsNestedInput
   createdBy?: Prisma.PlayerUpdateOneRequiredWithoutCreatedAlbumsNestedInput
   photos?: Prisma.PhotoUpdateManyWithoutAlbumNestedInput
@@ -283,6 +349,8 @@ export type PhotoAlbumUncheckedUpdateInput = {
   eventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  spotlighted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   photos?: Prisma.PhotoUncheckedUpdateManyWithoutAlbumNestedInput
 }
 
@@ -293,6 +361,8 @@ export type PhotoAlbumCreateManyInput = {
   eventId?: string | null
   createdById: string
   createdAt?: Date | string
+  sortOrder?: number
+  spotlighted?: boolean
 }
 
 export type PhotoAlbumUpdateManyMutationInput = {
@@ -300,6 +370,8 @@ export type PhotoAlbumUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  spotlighted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type PhotoAlbumUncheckedUpdateManyInput = {
@@ -309,6 +381,8 @@ export type PhotoAlbumUncheckedUpdateManyInput = {
   eventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  spotlighted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type PhotoAlbumListRelationFilter = {
@@ -328,6 +402,12 @@ export type PhotoAlbumCountOrderByAggregateInput = {
   eventId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
+  spotlighted?: Prisma.SortOrder
+}
+
+export type PhotoAlbumAvgOrderByAggregateInput = {
+  sortOrder?: Prisma.SortOrder
 }
 
 export type PhotoAlbumMaxOrderByAggregateInput = {
@@ -337,6 +417,8 @@ export type PhotoAlbumMaxOrderByAggregateInput = {
   eventId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
+  spotlighted?: Prisma.SortOrder
 }
 
 export type PhotoAlbumMinOrderByAggregateInput = {
@@ -346,6 +428,12 @@ export type PhotoAlbumMinOrderByAggregateInput = {
   eventId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
+  spotlighted?: Prisma.SortOrder
+}
+
+export type PhotoAlbumSumOrderByAggregateInput = {
+  sortOrder?: Prisma.SortOrder
 }
 
 export type PhotoAlbumScalarRelationFilter = {
@@ -456,6 +544,8 @@ export type PhotoAlbumCreateWithoutCreatedByInput = {
   title: string
   description?: string | null
   createdAt?: Date | string
+  sortOrder?: number
+  spotlighted?: boolean
   event?: Prisma.EventCreateNestedOneWithoutPhotoAlbumsInput
   photos?: Prisma.PhotoCreateNestedManyWithoutAlbumInput
 }
@@ -466,6 +556,8 @@ export type PhotoAlbumUncheckedCreateWithoutCreatedByInput = {
   description?: string | null
   eventId?: string | null
   createdAt?: Date | string
+  sortOrder?: number
+  spotlighted?: boolean
   photos?: Prisma.PhotoUncheckedCreateNestedManyWithoutAlbumInput
 }
 
@@ -505,6 +597,8 @@ export type PhotoAlbumScalarWhereInput = {
   eventId?: Prisma.StringNullableFilter<"PhotoAlbum"> | string | null
   createdById?: Prisma.StringFilter<"PhotoAlbum"> | string
   createdAt?: Prisma.DateTimeFilter<"PhotoAlbum"> | Date | string
+  sortOrder?: Prisma.IntFilter<"PhotoAlbum"> | number
+  spotlighted?: Prisma.BoolFilter<"PhotoAlbum"> | boolean
 }
 
 export type PhotoAlbumCreateWithoutEventInput = {
@@ -512,6 +606,8 @@ export type PhotoAlbumCreateWithoutEventInput = {
   title: string
   description?: string | null
   createdAt?: Date | string
+  sortOrder?: number
+  spotlighted?: boolean
   createdBy: Prisma.PlayerCreateNestedOneWithoutCreatedAlbumsInput
   photos?: Prisma.PhotoCreateNestedManyWithoutAlbumInput
 }
@@ -522,6 +618,8 @@ export type PhotoAlbumUncheckedCreateWithoutEventInput = {
   description?: string | null
   createdById: string
   createdAt?: Date | string
+  sortOrder?: number
+  spotlighted?: boolean
   photos?: Prisma.PhotoUncheckedCreateNestedManyWithoutAlbumInput
 }
 
@@ -556,6 +654,8 @@ export type PhotoAlbumCreateWithoutPhotosInput = {
   title: string
   description?: string | null
   createdAt?: Date | string
+  sortOrder?: number
+  spotlighted?: boolean
   event?: Prisma.EventCreateNestedOneWithoutPhotoAlbumsInput
   createdBy: Prisma.PlayerCreateNestedOneWithoutCreatedAlbumsInput
 }
@@ -567,6 +667,8 @@ export type PhotoAlbumUncheckedCreateWithoutPhotosInput = {
   eventId?: string | null
   createdById: string
   createdAt?: Date | string
+  sortOrder?: number
+  spotlighted?: boolean
 }
 
 export type PhotoAlbumCreateOrConnectWithoutPhotosInput = {
@@ -590,6 +692,8 @@ export type PhotoAlbumUpdateWithoutPhotosInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  spotlighted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   event?: Prisma.EventUpdateOneWithoutPhotoAlbumsNestedInput
   createdBy?: Prisma.PlayerUpdateOneRequiredWithoutCreatedAlbumsNestedInput
 }
@@ -601,6 +705,8 @@ export type PhotoAlbumUncheckedUpdateWithoutPhotosInput = {
   eventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  spotlighted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type PhotoAlbumCreateManyCreatedByInput = {
@@ -609,6 +715,8 @@ export type PhotoAlbumCreateManyCreatedByInput = {
   description?: string | null
   eventId?: string | null
   createdAt?: Date | string
+  sortOrder?: number
+  spotlighted?: boolean
 }
 
 export type PhotoAlbumUpdateWithoutCreatedByInput = {
@@ -616,6 +724,8 @@ export type PhotoAlbumUpdateWithoutCreatedByInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  spotlighted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   event?: Prisma.EventUpdateOneWithoutPhotoAlbumsNestedInput
   photos?: Prisma.PhotoUpdateManyWithoutAlbumNestedInput
 }
@@ -626,6 +736,8 @@ export type PhotoAlbumUncheckedUpdateWithoutCreatedByInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  spotlighted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   photos?: Prisma.PhotoUncheckedUpdateManyWithoutAlbumNestedInput
 }
 
@@ -635,6 +747,8 @@ export type PhotoAlbumUncheckedUpdateManyWithoutCreatedByInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  spotlighted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type PhotoAlbumCreateManyEventInput = {
@@ -643,6 +757,8 @@ export type PhotoAlbumCreateManyEventInput = {
   description?: string | null
   createdById: string
   createdAt?: Date | string
+  sortOrder?: number
+  spotlighted?: boolean
 }
 
 export type PhotoAlbumUpdateWithoutEventInput = {
@@ -650,6 +766,8 @@ export type PhotoAlbumUpdateWithoutEventInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  spotlighted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdBy?: Prisma.PlayerUpdateOneRequiredWithoutCreatedAlbumsNestedInput
   photos?: Prisma.PhotoUpdateManyWithoutAlbumNestedInput
 }
@@ -660,6 +778,8 @@ export type PhotoAlbumUncheckedUpdateWithoutEventInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  spotlighted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   photos?: Prisma.PhotoUncheckedUpdateManyWithoutAlbumNestedInput
 }
 
@@ -669,6 +789,8 @@ export type PhotoAlbumUncheckedUpdateManyWithoutEventInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  spotlighted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -709,6 +831,8 @@ export type PhotoAlbumSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   eventId?: boolean
   createdById?: boolean
   createdAt?: boolean
+  sortOrder?: boolean
+  spotlighted?: boolean
   event?: boolean | Prisma.PhotoAlbum$eventArgs<ExtArgs>
   createdBy?: boolean | Prisma.PlayerDefaultArgs<ExtArgs>
   photos?: boolean | Prisma.PhotoAlbum$photosArgs<ExtArgs>
@@ -722,6 +846,8 @@ export type PhotoAlbumSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   eventId?: boolean
   createdById?: boolean
   createdAt?: boolean
+  sortOrder?: boolean
+  spotlighted?: boolean
   event?: boolean | Prisma.PhotoAlbum$eventArgs<ExtArgs>
   createdBy?: boolean | Prisma.PlayerDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["photoAlbum"]>
@@ -733,6 +859,8 @@ export type PhotoAlbumSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   eventId?: boolean
   createdById?: boolean
   createdAt?: boolean
+  sortOrder?: boolean
+  spotlighted?: boolean
   event?: boolean | Prisma.PhotoAlbum$eventArgs<ExtArgs>
   createdBy?: boolean | Prisma.PlayerDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["photoAlbum"]>
@@ -744,9 +872,11 @@ export type PhotoAlbumSelectScalar = {
   eventId?: boolean
   createdById?: boolean
   createdAt?: boolean
+  sortOrder?: boolean
+  spotlighted?: boolean
 }
 
-export type PhotoAlbumOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "eventId" | "createdById" | "createdAt", ExtArgs["result"]["photoAlbum"]>
+export type PhotoAlbumOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "eventId" | "createdById" | "createdAt" | "sortOrder" | "spotlighted", ExtArgs["result"]["photoAlbum"]>
 export type PhotoAlbumInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   event?: boolean | Prisma.PhotoAlbum$eventArgs<ExtArgs>
   createdBy?: boolean | Prisma.PlayerDefaultArgs<ExtArgs>
@@ -776,6 +906,8 @@ export type $PhotoAlbumPayload<ExtArgs extends runtime.Types.Extensions.Internal
     eventId: string | null
     createdById: string
     createdAt: Date
+    sortOrder: number
+    spotlighted: boolean
   }, ExtArgs["result"]["photoAlbum"]>
   composites: {}
 }
@@ -1208,6 +1340,8 @@ export interface PhotoAlbumFieldRefs {
   readonly eventId: Prisma.FieldRef<"PhotoAlbum", 'String'>
   readonly createdById: Prisma.FieldRef<"PhotoAlbum", 'String'>
   readonly createdAt: Prisma.FieldRef<"PhotoAlbum", 'DateTime'>
+  readonly sortOrder: Prisma.FieldRef<"PhotoAlbum", 'Int'>
+  readonly spotlighted: Prisma.FieldRef<"PhotoAlbum", 'Boolean'>
 }
     
 

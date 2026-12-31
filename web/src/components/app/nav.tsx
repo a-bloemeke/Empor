@@ -29,6 +29,7 @@ const ADMIN_LINKS = [
   { href: "/admin/events", label: "Events" },
   { href: "/admin/gallery", label: "Galerie" },
   { href: "/admin/quotes", label: "Zitate" },
+  { href: "/admin/historical-stats", label: "Hist. Stats" },
   { href: "/admin/data", label: "Daten" },
   { href: "/admin/settings", label: "Einstellungen" },
 ]

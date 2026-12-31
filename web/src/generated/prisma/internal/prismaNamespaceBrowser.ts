@@ -463,7 +463,9 @@ export const PhotoAlbumScalarFieldEnum = {
   description: 'description',
   eventId: 'eventId',
   createdById: 'createdById',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  sortOrder: 'sortOrder',
+  spotlighted: 'spotlighted'
 } as const
 
 export type PhotoAlbumScalarFieldEnum = (typeof PhotoAlbumScalarFieldEnum)[keyof typeof PhotoAlbumScalarFieldEnum]
